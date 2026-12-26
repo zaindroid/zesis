@@ -1,0 +1,621 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Quantum-safe handshake story</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Red+Hat+Display:wght@500;700;900&family=Red+Hat+Text:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#f3f5fb,#070f26);--panel:light-dark(#ffffff,#0f1d42);--ink:light-dark(#0b1f4b,#e9eefc);--soft:light-dark(#4a5a80,#a9b6da);
+--band:#0b1f4b;--bandink:#ffffff;--mag:#e0115f;--mag2:light-dark(#fde6ef,#3a0f24);--line:light-dark(#d9dfee,#24345f);
+--cl:#7f8aa6;--hy:#4f8de0;--pq:#e0115f}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 "Red Hat Text",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Red Hat Display",system-ui,sans-serif;line-height:1.08;margin:0 0 .5em}
+h1{font-size:clamp(32px,5.2vw,52px);font-weight:900}
+h2{font-size:clamp(26px,3.6vw,40px);font-weight:900}
+h3{font-size:20px;font-weight:700}
+p{margin:0 0 1em;max-width:68ch}
+.band{padding-block:clamp(28px,4vw,64px);padding-left:max(5vw,16px);padding-right:max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+.dark{background:var(--band);color:var(--bandink)}
+.dark p,.dark li{color:#d7def3}
+.panel{background:var(--panel);border-radius:14px;padding:clamp(16px,2.4vw,28px);border:1px solid var(--line)}
+.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));gap:24px;align-items:start}
+.grid3{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));gap:18px}
+.kicker{font-weight:700;color:var(--mag);margin-bottom:.4em;font-size:15px}
+.dark .kicker{color:#ff7aa9}
+button{font:inherit;cursor:pointer}
+.btn{min-height:44px;padding:8px 18px;border-radius:999px;border:2px solid currentColor;background:transparent;color:inherit;font-weight:700}
+.btn.on,.btn:hover{background:var(--mag);border-color:var(--mag);color:#fff}
+.btn:focus-visible,.t:focus-visible,.seg button:focus-visible,input:focus-visible{outline:3px solid var(--mag);outline-offset:2px}
+.t{background:none;border:0;padding:0;color:inherit;font-weight:700;border-bottom:2px dotted var(--mag);cursor:help}
+.dark .t{border-bottom-color:#ff7aa9}
+nav.scroll{display:flex;gap:8px;overflow-x:auto;padding:10px max(5vw,16px);background:var(--panel);border-bottom:1px solid var(--line);position:sticky;top:0;z-index:5}
+nav.scroll a{flex:none;color:var(--ink);text-decoration:none;font-weight:700;font-size:15px;padding:8px 14px;border-radius:999px;border:1px solid var(--line)}
+nav.scroll a:hover{border-color:var(--mag);color:var(--mag)}
+@media(max-width:900px){nav.scroll{position:static}}
+/* hero */
+.hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.25fr);gap:clamp(20px,4vw,56px);align-items:center}
+@media(max-width:860px){.hero{grid-template-columns:minmax(0,1fr)}}
+.hero p.lead{font-size:19px;color:#d7def3}
+.stage{background:#0f2a63;border-radius:18px;padding:14px;border:1px solid #284a94}
+.stage svg{width:100%;height:auto;display:block}
+.ctrl{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:12px}
+.seg{display:inline-flex;border:2px solid #8fa6dc;border-radius:999px;overflow:hidden}
+.seg button{min-height:44px;padding:6px 16px;border:0;background:transparent;color:inherit;font-weight:700}
+.seg button.on{background:var(--mag);color:#fff}
+.stepbox{margin-top:12px;background:#0b1f4b;border-radius:12px;padding:14px 16px;min-height:150px}
+.stepbox h3{color:#fff;margin-bottom:.3em}
+.stepbox p{color:#d7def3;margin:0 0 .4em;font-size:16px}
+.stepbox .size{color:#ff7aa9;font-weight:700}
+/* chapters */
+.story{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:18px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:20px}
+.card h3{margin-bottom:.35em}
+.card p{font-size:16px}
+.card .fix{border-top:1px solid var(--line);padding-top:10px;margin-top:10px;font-size:15.5px}
+.card .fix b{color:var(--mag)}
+.tag{display:inline-block;font-size:13px;font-weight:700;padding:2px 10px;border-radius:999px;background:var(--mag2);color:var(--mag);margin-bottom:8px}
+/* recipe cards */
+.recipes{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));gap:14px}
+.rec{border-radius:12px;padding:16px;border:2px solid var(--line);background:var(--panel)}
+.rec .dot{display:inline-block;width:12px;height:12px;border-radius:50%;margin-right:6px;vertical-align:middle}
+/* explorer */
+.bars{display:grid;gap:10px;margin-top:14px}
+.row{display:grid;grid-template-columns:minmax(0,230px) minmax(0,1fr);gap:12px;align-items:center}
+@media(max-width:600px){.row{grid-template-columns:minmax(0,1fr)}}
+.row .lab{font-size:15px;font-weight:500}
+.track{background:light-dark(#eef1f8,#13244d);border-radius:8px;height:30px;position:relative}
+.fill{height:100%;border-radius:8px;display:flex;align-items:center;justify-content:flex-end;padding-right:8px;color:#fff;font-weight:700;font-size:14px;white-space:nowrap;transition:width .45s ease}
+.fill.out{justify-content:flex-start}
+.fill.out span{position:absolute;left:calc(var(--w) + 8px);color:var(--ink)}
+@media (prefers-reduced-motion:reduce){.fill{transition:none}}
+.legend{display:flex;flex-wrap:wrap;gap:14px;font-size:14px;margin-top:8px;color:var(--soft)}
+.big{font-family:"Red Hat Display";font-weight:900;font-size:clamp(34px,5vw,56px);color:var(--mag);line-height:1}
+.facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:16px;margin-top:20px}
+.fact{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:18px}
+.fact p{font-size:15.5px;margin:.4em 0 0}
+.note{font-size:14px;color:var(--soft)}
+/* glossary */
+.gtools{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-bottom:14px}
+#q{font:inherit;font-size:16px;min-height:44px;padding:8px 14px;border-radius:10px;border:2px solid var(--line);background:var(--panel);color:var(--ink);width:min(100%,360px)}
+.gl{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:12px}
+.gl div{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:14px 16px}
+.gl b{font-family:"Red Hat Display";font-size:17px}
+.gl p{font-size:15.5px;margin:.25em 0 0}
+.gl div.hit{border-color:var(--mag);box-shadow:0 0 0 2px var(--mag)}
+/* word card */
+#wc{position:fixed;right:16px;bottom:16px;width:min(380px,calc(100vw - 32px));background:var(--panel);color:var(--ink);border:2px solid var(--mag);border-radius:14px;padding:16px 18px;box-shadow:0 12px 40px rgba(0,0,0,.25);z-index:20;display:none}
+#wc.show{display:block}
+#wc h3{margin:0 0 .3em}
+#wc p{font-size:15.5px;margin:0}
+#wc .x{position:absolute;top:6px;right:6px;min-width:44px;min-height:44px;border:0;background:none;color:var(--ink);font-size:22px}
+/* quiz */
+.qz{display:grid;gap:16px}
+.qz .opts{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}
+.qz .opt{min-height:44px;padding:8px 14px;border-radius:10px;border:2px solid var(--line);background:var(--panel);color:var(--ink);text-align:left}
+.qz .opt.right{border-color:#1f9d55;background:light-dark(#e6f6ec,#0f3322)}
+.qz .opt.wrong{border-color:var(--mag);background:var(--mag2)}
+.qz .why{font-size:15.5px;margin-top:8px;color:var(--soft)}
+ol.path{padding-left:1.2em}
+ol.path li{margin-bottom:.5em}
+footer{font-size:14px}
+</style>
+</head>
+<body>
+
+<header class="band dark">
+<div class="wrap hero">
+ <div>
+  <div class="kicker">A thesis explained, one chapter at a time</div>
+  <h1>Can a tiny chip keep a secret from a quantum computer?</h1>
+  <p class="lead">Two small computers want to talk privately. Before they say anything, they do a quick "secret handshake" to agree on a key. This project tested the new <button class="t" data-k="pqc">quantum-safe</button> version of that handshake on a chip the size of a fingernail, and measured how much time and battery it costs.</p>
+  <p class="lead">Press <b>Next step</b> to watch a handshake happen, then switch between the old and the new kind to see what changes.</p>
+ </div>
+ <div>
+  <div class="stage">
+   <svg id="hs" viewBox="0 0 640 300" role="img" aria-label="Animated TLS handshake between a client chip and a server chip">
+    <defs>
+     <linearGradient id="chipg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2a3550"/><stop offset="1" stop-color="#151c2e"/></linearGradient>
+     <linearGradient id="boardg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1d6b4a"/><stop offset="1" stop-color="#11462f"/></linearGradient>
+    </defs>
+    <g id="left">
+     <ellipse cx="90" cy="258" rx="78" ry="10" fill="#08183c"/>
+     <rect x="22" y="80" width="136" height="170" rx="12" fill="url(#boardg)"/>
+     <rect x="22" y="80" width="136" height="6" rx="3" fill="#2f9468"/>
+     <rect x="52" y="125" width="76" height="76" rx="6" fill="url(#chipg)"/>
+     <rect x="52" y="125" width="76" height="4" fill="#4a5677"/>
+     <g fill="#c9b37a">
+      <rect x="44" y="134" width="8" height="4"/><rect x="44" y="148" width="8" height="4"/><rect x="44" y="162" width="8" height="4"/><rect x="44" y="176" width="8" height="4"/><rect x="44" y="190" width="8" height="4"/>
+      <rect x="128" y="134" width="8" height="4"/><rect x="128" y="148" width="8" height="4"/><rect x="128" y="162" width="8" height="4"/><rect x="128" y="176" width="8" height="4"/><rect x="128" y="190" width="8" height="4"/>
+     </g>
+     <text x="90" y="168" text-anchor="middle" fill="#b8c4e6" font-size="11" font-family="Red Hat Text">Cortex-M33</text>
+     <text x="90" y="64" text-anchor="middle" fill="#fff" font-size="17" font-weight="700" font-family="Red Hat Display">Client</text>
+     <text x="90" y="232" text-anchor="middle" fill="#bfe8d4" font-size="11" font-family="Red Hat Text">"I want to connect"</text>
+    </g>
+    <g id="right">
+     <ellipse cx="550" cy="258" rx="78" ry="10" fill="#08183c"/>
+     <rect x="482" y="80" width="136" height="170" rx="12" fill="url(#boardg)"/>
+     <rect x="482" y="80" width="136" height="6" rx="3" fill="#2f9468"/>
+     <rect x="512" y="125" width="76" height="76" rx="6" fill="url(#chipg)"/>
+     <rect x="512" y="125" width="76" height="4" fill="#4a5677"/>
+     <g fill="#c9b37a">
+      <rect x="504" y="134" width="8" height="4"/><rect x="504" y="148" width="8" height="4"/><rect x="504" y="162" width="8" height="4"/><rect x="504" y="176" width="8" height="4"/><rect x="504" y="190" width="8" height="4"/>
+      <rect x="588" y="134" width="8" height="4"/><rect x="588" y="148" width="8" height="4"/><rect x="588" y="162" width="8" height="4"/><rect x="588" y="176" width="8" height="4"/><rect x="588" y="190" width="8" height="4"/>
+     </g>
+     <text x="550" y="168" text-anchor="middle" fill="#b8c4e6" font-size="11" font-family="Red Hat Text">Cortex-M33</text>
+     <text x="550" y="64" text-anchor="middle" fill="#fff" font-size="17" font-weight="700" font-family="Red Hat Display">Server</text>
+     <text x="550" y="232" text-anchor="middle" fill="#bfe8d4" font-size="11" font-family="Red Hat Text">"Prove who you are"</text>
+    </g>
+    <line x1="168" y1="165" x2="472" y2="165" stroke="#3a5aa8" stroke-width="2" stroke-dasharray="6 6"/>
+    <g id="pkt"></g>
+    <text id="lock" x="320" y="40" text-anchor="middle" fill="#ff7aa9" font-size="14" font-weight="700" font-family="Red Hat Display"></text>
+   </svg>
+  </div>
+  <div class="ctrl" style="color:#fff">
+   <div class="seg" role="group" aria-label="Handshake kind">
+    <button id="kc" class="on" type="button">Old (classical)</button>
+    <button id="kq" type="button">New (quantum-safe)</button>
+   </div>
+   <button class="btn" id="prev" type="button">Back</button>
+   <button class="btn on" id="next" type="button">Next step</button>
+  </div>
+  <div class="stepbox" aria-live="polite"><h3 id="st"></h3><p id="sd"></p><p class="size" id="ss"></p></div>
+ </div>
+</div>
+</header>
+
+<nav class="scroll" aria-label="Chapters">
+ <a href="#why">1 · Why</a><a href="#built">2 · What we built</a><a href="#recipes">3 · The recipes</a><a href="#problems">4 · Problems we solved</a><a href="#results">5 · Results</a><a href="#grid">6 · Every size, three libraries</a><a href="#meaning">7 · What it tells us</a><a href="#words">Word list</a><a href="#quiz">Check yourself</a>
+</nav>
+
+<section class="band" id="why">
+<div class="wrap grid2">
+ <div>
+  <div class="kicker">Chapter 1</div>
+  <h2>Today's locks will one day be pickable</h2>
+  <p>Every time your phone talks to a website, it uses <button class="t" data-k="tls">TLS</button>, the protocol behind the padlock in your browser. TLS starts with a <button class="t" data-k="handshake">handshake</button>: the two sides agree on a secret <button class="t" data-k="key">key</button> and check each other's identity, and then they <button class="t" data-k="encryption">encrypt</button> everything with that key.</p>
+  <p>The maths that protects the handshake today (<button class="t" data-k="ecc">elliptic curves</button>, used by <button class="t" data-k="x25519">X25519</button> and <button class="t" data-k="ecdsa">ECDSA</button>) is safe against normal computers. A large enough <button class="t" data-k="qc">quantum computer</button> could break it. Nobody has one yet, but an attacker can record encrypted traffic now and decrypt it later. That is called <button class="t" data-k="hndl">"harvest now, decrypt later"</button>.</p>
+  <p>So in 2024 the US standards agency <button class="t" data-k="nist">NIST</button> published new algorithms that quantum computers cannot break: <button class="t" data-k="mlkem">ML-KEM</button> for agreeing on a key and <button class="t" data-k="mldsa">ML-DSA</button> for signatures. This is <button class="t" data-k="pqc">post-quantum cryptography</button>.</p>
+ </div>
+ <div class="panel">
+  <h3>The question of the thesis</h3>
+  <p>Big servers can afford the new algorithms. But billions of small devices (sensors, smart locks, car parts) run on tiny <button class="t" data-k="mcu">microcontrollers</button> with little memory and a battery.</p>
+  <p style="font-size:20px;font-weight:700;margin-bottom:.6em">How much slower, bigger and more battery-hungry is a quantum-safe handshake on such a chip, and why?</p>
+  <p class="note">The thesis is about "certified anytime perception under post-quantum cryptographic load": a device that must keep sensing on time while it also does this heavy cryptography. Knowing the exact cost of a handshake is the first building block.</p>
+ </div>
+</div>
+</section>
+
+<section class="band dark" id="built">
+<div class="wrap">
+ <div class="kicker">Chapter 2</div>
+ <h2>A whole conversation inside one chip</h2>
+ <div class="grid2">
+  <div>
+   <p>We used an <button class="t" data-k="board">FRDM-MCXN947 board</button>. Its brain is an Arm <button class="t" data-k="m33">Cortex-M33</button> running at 150 <button class="t" data-k="mhz">MHz</button> with about 312 KB of working memory, roughly 25 000 times less than a laptop.</p>
+   <p>On it runs our <button class="t" data-k="firmware">firmware</button> with the <button class="t" data-k="wolfssl">wolfSSL</button> <button class="t" data-k="library">library</button>, which contains a full TLS 1.3 implementation with ML-KEM and ML-DSA.</p>
+   <p>The trick: the <b>client and the server both run on the same chip</b> and pass their messages through memory. There is no radio or cable in between, so we measure only the computing, cleanly and repeatably. One "handshake" in our numbers is the work of both sides together.</p>
+  </div>
+  <div class="grid3" style="grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr))">
+   <div class="card"><span class="tag">Stopwatch</span><h3>Cycle counter</h3><p>The chip counts its own clock ticks (<button class="t" data-k="dwt">DWT</button>). 150 million ticks = 1 second, so timing is exact to a few nanoseconds.</p></div>
+   <div class="card"><span class="tag">Battery meter</span><h3>PPK2</h3><p>A <button class="t" data-k="ppk2">power profiler</button> sits in the chip's power line like an <button class="t" data-k="ammeter">ammeter</button> and measures the current 100 000 times per second. Current × voltage × time = <button class="t" data-k="energy">energy</button>.</p></div>
+   <div class="card"><span class="tag">X-ray</span><h3>Profiler</h3><p>A special <button class="t" data-k="profiling">profiling</button> build notes 20 000 times per second which function the chip is running, so we can see where the time goes.</p></div>
+  </div>
+ </div>
+</div>
+</section>
+
+<section class="band" id="recipes">
+<div class="wrap">
+ <div class="kicker">Chapter 3</div>
+ <h2>Nine recipes for the same handshake</h2>
+ <p>A handshake needs two ingredients: a way to <b>agree on a key</b> (<button class="t" data-k="kex">key exchange</button>) and a way to <b>prove identity</b> (a <button class="t" data-k="sig">signature</button> inside a <button class="t" data-k="cert">certificate</button>). We first tried nine combinations in three families. The hybrid family mixes old and new; it is what browsers deploy, but our main question is pure quantum-safe against classical, which Chapter 6 answers for every size.</p>
+ <div class="recipes" id="rec"></div>
+ <p class="note" style="margin-top:14px">Every handshake used the same encryption afterwards (<button class="t" data-k="suite">cipher suite</button> TLS_AES_128_GCM_SHA256) and ended with a check that 64 bytes could be sent each way.</p>
+</div>
+</section>
+
+<section class="band dark" id="problems">
+<div class="wrap">
+ <div class="kicker">Chapter 4</div>
+ <h2>Ten problems we had to solve first</h2>
+ <p>Real experiments rarely work the first time. Each of these could have produced wrong numbers without anyone noticing. Finding them is part of the result.</p>
+ <div class="story" id="probs"></div>
+</div>
+</section>
+
+<section class="band" id="results">
+<div class="wrap">
+ <div class="kicker">Chapter 5</div>
+ <h2>The results, and how the build changes them</h2>
+ <p>Pick what to compare. "Build" means how the wolfSSL library was compiled: in plain C or with hand-written <button class="t" data-k="asm">assembly</button>, and with all hash functions or only <button class="t" data-k="sha256">SHA-256</button>. Energy was measured with the PPK2 for the C, all-hashes build.</p>
+ <div class="ctrl">
+  <div class="seg" role="group" aria-label="Measure" id="mset">
+   <button type="button" data-m="t" class="on">Time</button><button type="button" data-m="e">Energy</button><button type="button" data-m="b">Bytes sent</button><button type="button" data-m="h">Memory</button>
+  </div>
+ </div>
+ <div class="ctrl" id="bwrap">
+  <div class="seg" role="group" aria-label="Build" id="bset">
+   <button type="button" data-b="0" class="on">C, all hashes</button><button type="button" data-b="1">C, SHA-256 only</button><button type="button" data-b="2">Assembly, all hashes</button><button type="button" data-b="3">Assembly, SHA-256 only</button>
+  </div>
+ </div>
+ <div class="panel" style="margin-top:14px">
+  <h3 id="ctitle"></h3>
+  <div class="bars" id="bars"></div>
+  <div class="legend"><span><i class="dot" style="background:var(--cl);display:inline-block;width:12px;height:12px;border-radius:50%"></i> classical</span><span><i style="background:var(--hy);display:inline-block;width:12px;height:12px;border-radius:50%"></i> hybrid</span><span><i style="background:var(--pq);display:inline-block;width:12px;height:12px;border-radius:50%"></i> pure quantum-safe</span></div>
+  <p class="note" id="cnote" style="margin-top:10px"></p>
+ </div>
+ <div class="facts">
+  <div class="fact"><div class="big" id="f1"></div><p id="f1t"></p></div>
+  <div class="fact"><div class="big" id="f2"></div><p id="f2t"></p></div>
+  <div class="fact"><div class="big">16.4 mA</div><p>In this build the chip draws about the same current in every recipe, so <b>energy follows time</b>. Chapter 6 shows the one exception: hand-written assembly code draws a little less current than plain C.</p></div>
+  <div class="fact"><div class="big">10×</div><p>more bytes in a quantum-safe handshake (about 11.6 KB instead of 1.2 KB). On a radio link, sending them may cost more battery than computing them.</p></div>
+ </div>
+</div>
+</section>
+
+
+<section class="band" id="grid">
+<div class="wrap">
+ <div class="kicker">Chapter 6</div>
+ <h2>Three cooks, every size</h2>
+ <p>So far we used one <button class="t" data-k="library">library</button>, wolfSSL, and only some sizes. But ML-KEM comes in three sizes (512, 768, 1024) and ML-DSA in three (44, 65, 87): bigger numbers mean stronger, and heavier. And there are other "cooks" who wrote the same recipes: <button class="t" data-k="pqclean">PQClean</button>, a clean reference version, and <button class="t" data-k="pqm4">pqm4</button>, hand-tuned for chips like ours. So we tried all <b>9 size pairs × 3 libraries</b>, against the two classical handshakes, and compared only <b>pure quantum-safe</b> with <b>classical</b>.</p>
+ <p>The trick: wolfSSL still runs the handshake, but at each ML-KEM or ML-DSA step it hands the maths to the other library through a <button class="t" data-k="callback">crypto callback</button>, like a chef who borrows another cook's sauce. A test with an empty callback showed the hand-over itself costs less than half a millisecond.</p>
+ <div class="ctrl">
+  <div class="seg" role="group" aria-label="Library" id="glib">
+   <button type="button" data-l="wolfssl" class="on">wolfSSL</button><button type="button" data-l="pqclean">PQClean</button><button type="button" data-l="pqm4">pqm4</button>
+  </div>
+  <div class="seg" role="group" aria-label="Measure" id="gmet" style="margin-left:10px">
+   <button type="button" data-m="t" class="on">Time</button><button type="button" data-m="e">Energy</button>
+  </div>
+  <div class="seg" role="group" aria-label="Compare with" id="gref" style="margin-left:10px">
+   <button type="button" data-r="x" class="on">vs X25519</button><button type="button" data-r="p">vs P-256</button>
+  </div>
+ </div>
+ <div class="panel" style="margin-top:14px">
+  <h3 id="gtitle"></h3>
+  <div id="gtab" style="overflow-x:auto"></div>
+  <p class="note" id="gnote" style="margin-top:10px"></p>
+ </div>
+ <div class="facts">
+  <div class="fact"><div class="big" id="gf1"></div><p id="gf1t"></p></div>
+  <div class="fact"><div class="big" id="gf2"></div><p id="gf2t"></p></div>
+  <div class="fact"><div class="big" id="gf3"></div><p id="gf3t"></p></div>
+  <div class="fact"><div class="big" id="gf4"></div><p id="gf4t"></p></div>
+ </div>
+</div>
+</section>
+
+<section class="band dark" id="meaning">
+<div class="wrap grid2">
+ <div>
+  <div class="kicker">Chapter 7</div>
+  <h2>What the results tell us</h2>
+  <ol class="path">
+   <li><b>Quantum-safe TLS works on a fingernail-sized chip.</b> Every size of ML-KEM and ML-DSA, with three different libraries, ran thousands of handshakes without a single failure.</li>
+   <li><b>The new key exchange is not the problem.</b> ML-KEM is about as fast as X25519 and faster than P-256. The extra cost comes from ML-DSA signatures and from the bigger messages.</li>
+   <li><b>The lightest pure quantum-safe handshake costs about 1.5× the classical X25519 one</b>, and only about 1.2× the P-256 one. The strongest sizes cost about 3×.</li>
+   <li><b>The library matters as much as the size.</b> Hand-tuned pqm4 and wolfSSL's assembly are close; the clean reference PQClean is about 1.6× slower. Fast code also draws less current.</li>
+   <li><b>Lesson for science:</b> a number is only true together with how it was measured: which build, which library, which size. Three of our earlier claims had to be corrected because of that.</li>
+  </ol>
+ </div>
+ <div class="panel" style="color:var(--ink)">
+  <h3>Still open</h3>
+  <p>• Put client and server on two separate boards and use a real two-level <button class="t" data-k="cert">certificate</button> chain.</p>
+  <p>• Measure the radio: on a wireless link, sending 10–14 KB may cost more battery than computing it.</p>
+  <p>• Repeat the energy runs more often, to resolve differences smaller than about 3%.</p>
+  <p>• Fit everything into the next version of the <button class="t" data-k="securemark">SecureMark</button> benchmark that Prof. Tschofenig is drafting.</p>
+ </div>
+</div>
+</section>
+
+<section class="band" id="words">
+<div class="wrap">
+ <div class="kicker">Word list</div>
+ <h2>Every term, in plain words</h2>
+ <div class="gtools"><input id="q" type="search" placeholder="Search a word, e.g. hash" aria-label="Search the word list"><span class="note" id="qn"></span></div>
+ <div class="gl" id="gl"></div>
+</div>
+</section>
+
+<section class="band dark" id="quiz">
+<div class="wrap">
+ <div class="kicker">Check yourself</div>
+ <h2>Five quick questions</h2>
+ <div class="qz" id="qz"></div>
+</div>
+</section>
+
+<footer class="band"><div class="wrap note">Numbers measured on a FRDM-MCXN947 (Cortex-M33, 150 MHz) with wolfSSL 5.9.2 in December 2026: medians over 60–310 handshakes per recipe. The full technical version is the report "TLS 1.3 with post-quantum key exchange and certificates on the FRDM-MCXN947".</div></footer>
+
+<div id="wc" role="dialog" aria-modal="false" aria-labelledby="wct"><button class="x" id="wcx" type="button" aria-label="Close">×</button><h3 id="wct"></h3><p id="wcd"></p></div>
+
+<script>
+{
+const G = {
+ tls:["TLS","Transport Layer Security: the rules two computers follow to talk privately over a network. It is the padlock in your browser. TLS 1.3 is the newest version (2018), now also published as RFC 9846."],
+ handshake:["Handshake","The opening of a TLS connection: the two sides agree on a secret key and check identities before any real data is sent. It happens once per connection and takes the most computing."],
+ key:["Key","A secret number used to lock (encrypt) and unlock (decrypt) data. Whoever has the key can read the messages."],
+ encryption:["Encryption","Scrambling data with a key so only someone with the key can read it. Decryption is the reverse."],
+ ecc:["Elliptic-curve cryptography","Today's popular public-key maths, based on points on a special curve. Hard for normal computers, but a big quantum computer could break it."],
+ x25519:["X25519","A fast elliptic-curve key exchange used in most TLS connections today. Its key share is only 32 bytes."],
+ ecdsa:["ECDSA","Elliptic Curve Digital Signature Algorithm: today's common way to sign certificates. We used it on the P-256 curve."],
+ p256:["P-256 (secp256r1)","A standard elliptic curve. 'P-256 ECDHE' means a key exchange on this curve; it is slower than X25519 on our chip."],
+ qc:["Quantum computer","A computer that uses quantum physics. For a few special problems, such as breaking elliptic-curve and RSA keys, it would be enormously faster than any normal computer."],
+ hndl:["Harvest now, decrypt later","An attacker records encrypted traffic today and stores it, hoping to decrypt it once quantum computers exist. This is why the switch has to start now."],
+ nist:["NIST","The US National Institute of Standards and Technology. It ran a worldwide competition and in 2024 published the first post-quantum standards (FIPS 203 and FIPS 204)."],
+ mlkem:["ML-KEM","Module-Lattice Key Encapsulation Mechanism (FIPS 203), formerly called Kyber. A quantum-safe way to agree on a key: one side sends a public 'lockbox', the other puts a secret inside and sends it back. ML-KEM-768 and -1024 are bigger, stronger sizes."],
+ mldsa:["ML-DSA","Module-Lattice Digital Signature Algorithm (FIPS 204), formerly called Dilithium. A quantum-safe signature. ML-DSA-44, -65 and -87 are increasing security levels; a ML-DSA-65 signature is 3309 bytes, against about 72 for ECDSA."],
+ pqc:["Post-quantum cryptography","Cryptography designed to stay secure even against quantum computers, but that runs on normal computers and chips. Also called quantum-safe."],
+ hybrid:["Hybrid key exchange","Doing an old and a new key exchange together (for example X25519 + ML-KEM-768 = X25519MLKEM768) and mixing the results. An attacker must break both. Standardised for TLS as RFC 10024."],
+ mcu:["Microcontroller (MCU)","A whole small computer on one chip: processor, memory and inputs/outputs. Found in sensors, appliances, cars and toys. Much slower and smaller than a phone, but very cheap and frugal."],
+ board:["FRDM-MCXN947","The development board from NXP that we used: it holds the MCXN947 microcontroller, a USB debugger (MCU-Link) and connectors, including jumper J24 in the chip's power line."],
+ m33:["Cortex-M33","The Arm processor core inside our microcontroller. It is a 32-bit core, which matters: 64-bit maths like SHA-512 is slow on it."],
+ mhz:["MHz (clock speed)","Million ticks per second. At 150 MHz the processor does up to 150 million simple steps per second. A laptop runs at several thousand MHz on several cores."],
+ firmware:["Firmware","The program that lives on the chip and runs from the moment it gets power. We write it in C, compile it and 'flash' it onto the chip."],
+ flash:["Flashing","Copying firmware into the chip's flash memory through the debugger, so it runs after the next reset."],
+ wolfssl:["wolfSSL","A small TLS and cryptography library written for embedded devices. Version 5.9.2 includes ML-KEM, ML-DSA and the hybrid groups."],
+ library:["Library","Ready-made code that a program uses, so you do not write everything yourself. wolfSSL is our cryptography library; PQClean and pqm4 are others we compared."],
+ config:["Configuration flag","A switch set before compiling a library, like WOLFSSL_HAVE_SP_ECC, that turns features on or off. Different flags give different, sometimes very different, speed."],
+ dwt:["DWT cycle counter","A hardware counter inside the Cortex-M33 that goes up by one every clock tick. Reading it before and after an operation gives exact timing."],
+ ppk2:["PPK2 (Power Profiler Kit II)","A measurement box from Nordic Semiconductor that measures the current flowing into a device 100 000 times per second, from microamps to amps."],
+ ammeter:["Ammeter mode","Measuring current by putting the meter in series with the power line, so all current flows through it. We removed jumper J24 and let the current flow through the PPK2."],
+ current:["Current (mA)","How much electric charge flows per second, measured in amperes (A). Our chip uses about 16 milliamperes (mA) while it computes and about 2.5 mA when slowed down."],
+ energy:["Energy (mJ)","Power × time. Power = voltage × current. At 3.3 V and 16.4 mA for 131 ms, that is about 7.2 millijoules (mJ). A coin cell battery holds about 2400 joules."],
+ profiling:["Profiling","Measuring where a program spends its time, function by function. We did it with timers around functions and by sampling the program counter."],
+ pcsample:["PC sampling","Interrupting the processor many times per second and noting which instruction it was at (the program counter). Functions that run longer get more samples."],
+ kex:["Key exchange","The part of the handshake where both sides end up with the same secret key without ever sending it. X25519, P-256 ECDHE and ML-KEM are key exchanges."],
+ keyshare:["Key share","The public piece each side sends during the key exchange. For X25519 it is 32 bytes, for ML-KEM-768 1184 bytes from the client and 1088 back from the server."],
+ sig:["Digital signature","A value only the owner of a private key can make, but anyone with the public key can check. It proves a message really comes from that owner and was not changed."],
+ pubkey:["Public and private key","A matching pair: the private key stays secret, the public key can be shared with everyone. What one locks or signs, the other opens or checks."],
+ cert:["Certificate","A digital ID card: a public key plus a name, signed by someone trusted. The server sends it so the client can check who it is talking to."],
+ ca:["Certificate authority (CA)","The trusted organisation that signs certificates. Your browser has a built-in list of CAs it trusts."],
+ suite:["Cipher suite","The set of algorithms used after the handshake. TLS_AES_128_GCM_SHA256 means AES-128 in GCM mode for encryption and SHA-256 for hashing."],
+ aesgcm:["AES-GCM","The encryption used for the actual messages (records). AES scrambles data in 16-byte blocks; GCM adds a check that nothing was changed. Fast, but every byte costs a little time."],
+ hash:["Hash function","A function that turns any data into a short fixed 'fingerprint'. Change one bit of the input and the fingerprint changes completely. SHA-256, SHA-384 and SHA-512 are hash functions."],
+ sha256:["SHA-256","A hash function with a 32-byte fingerprint, built from 32-bit operations, so it is fast on our chip. TLS_AES_128_GCM_SHA256 needs only this one."],
+ sha512:["SHA-384 / SHA-512","Hash functions built from 64-bit operations. On a 32-bit chip they are slow. wolfSSL was running them on every handshake byte even though our cipher suite never needed them."],
+ transcript:["Transcript hash","A running fingerprint of every handshake message. At the end both sides compare it, so any tampering is detected. Its cost grows with the number of handshake bytes."],
+ hkdf:["HKDF","A recipe for turning the shared secret into the actual encryption keys, using a hash function."],
+ asm:["Assembly","Code written directly in the processor's own instructions instead of C. Done well, it can be 2–5× faster. wolfSSL has assembly for AES, SHA, X25519, P-256 and ML-KEM on Cortex-M, but not for ML-DSA."],
+ cc:["C language and compiler","Most firmware is written in C. A compiler translates C into the chip's instructions. Portable C runs everywhere but is not as fast as hand-tuned assembly."],
+ heap:["Heap and stack","Two kinds of working memory. The stack holds short-lived values, the heap holds bigger buffers that are borrowed and given back (malloc and free). Quantum-safe handshakes need much more heap."],
+ median:["Median","The middle value when all results are sorted. Unlike the average, one odd measurement does not pull it far."],
+ baseline:["Baseline","A reference to compare against. Here, the classical X25519 + ECDSA handshake is the baseline that everything is compared with ('1.43× the classical')."],
+ testvec:["Test vectors","Official inputs with known correct outputs. Running them proves the code computes the right answer, not just the same answer on both sides."],
+ pqclean:["PQClean","A collection of clean, portable C code for post-quantum algorithms, used as a reference."],
+ callback:["Crypto callback","A hook in wolfSSL: before it does a cryptographic step itself, it asks a function you registered whether you want to do it. We used it to hand ML-KEM and ML-DSA to PQClean or pqm4 while wolfSSL ran the rest of the handshake."],
+ stack:["Stack","The memory a program uses for the working variables of the function it is running. It grows and shrinks with every call. On a microcontroller it has a fixed size, and running out of it crashes the program."],
+ pqm4:["pqm4","A project with post-quantum code hand-optimised for Arm Cortex-M4 chips."],
+ securemark:["SecureMark (EEMBC)","An industry benchmark from EEMBC that scores how fast a chip does security tasks. We ported version 2 earlier; a version 3 with post-quantum TLS is being drafted."],
+ jumper:["Jumper","A tiny plug that connects two pins. Jumper J24 normally connects the chip to its power; removing it lets the power flow through the PPK2 instead."],
+ bytes:["Bytes and KB","A byte is 8 bits, enough for one letter. 1 KB is about 1000 bytes. A classical handshake sends about 1.2 KB, a quantum-safe one about 11.6 KB."]
+};
+
+/* ---------- word card ---------- */
+const wc = document.getElementById("wc"), wct = document.getElementById("wct"), wcd = document.getElementById("wcd");
+function showWord(k) {
+  const g = G[k]; if (!g) return;
+  wct.textContent = g[0]; wcd.textContent = g[1]; wc.classList.add("show");
+}
+document.addEventListener("click", e => {
+  const b = e.target.closest(".t"); if (b) showWord(b.dataset.k);
+});
+document.getElementById("wcx").addEventListener("click", () => wc.classList.remove("show"));
+document.addEventListener("keydown", e => { if (e.key === "Escape") wc.classList.remove("show"); });
+
+/* ---------- handshake player ---------- */
+const STEPS = [
+ {t:"Step 1 · ClientHello", d:"The client says hello, lists the algorithms it knows and sends its key share: its public half of the key exchange.", dir:1, c:[32,"X25519 key share: 32 bytes"], q:[1184,"ML-KEM-768 'lockbox' (public key): 1184 bytes"], k:"keyshare"},
+ {t:"Step 2 · ServerHello", d:"The server answers with its own key share. Now both sides can compute the same secret key. From here on, everything is encrypted.", dir:-1, c:[32,"X25519 key share: 32 bytes"], q:[1088,"ML-KEM-768 ciphertext (the filled lockbox): 1088 bytes"], k:"kex", lock:"Encrypted from here on"},
+ {t:"Step 3 · Certificate", d:"The server sends its certificate: its ID card with its public key, signed by an authority the client trusts. The client checks that signature.", dir:-1, c:[600,"ECDSA certificate: well under 1 KB"], q:[5300,"ML-DSA-65 certificate: 1952-byte public key + 3309-byte signature"], k:"cert", lock:"Encrypted"},
+ {t:"Step 4 · CertificateVerify", d:"The server signs a fingerprint of the whole conversation so far, proving it owns the private key in the certificate. This signing is the slowest single job in a quantum-safe handshake.", dir:-1, c:[72,"ECDSA signature: about 72 bytes"], q:[3309,"ML-DSA-65 signature: 3309 bytes"], k:"sig", lock:"Encrypted"},
+ {t:"Step 5 · Finished", d:"Both sides send a check value over the transcript. If anyone changed a single byte on the way, the values would not match. Done: the secure connection is open.", dir:0, c:[32,"Finished: 32 bytes each way"], q:[32,"Finished: 32 bytes each way"], k:"transcript", lock:"Secure connection ready"}
+];
+const TOT = {c:"Whole handshake: about 1.2 KB sent, 131 ms of computing", q:"Whole handshake: about 11.6 KB sent, 187 ms of computing (C build)"};
+let step = 0, kind = "c";
+const pkt = document.getElementById("pkt"), lock = document.getElementById("lock");
+const st = document.getElementById("st"), sd = document.getElementById("sd"), ss = document.getElementById("ss");
+const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+function drawStep() {
+  const s = STEPS[step], v = s[kind];
+  const w = Math.max(24, Math.min(280, 24 + v[0] / 5300 * 256));
+  const col = kind === "q" ? "#e0115f" : "#9fb0d8";
+  const mk = (x, y, ww, flip) => {
+    const tip = flip ? `${-ww/2 - 12},0 ${-ww/2},-9 ${-ww/2},9` : `${ww/2 + 12},0 ${ww/2},-9 ${ww/2},9`;
+    return `<g transform="translate(${x},${y})"><g class="pk" data-from="${flip ? 110 : -110}"><rect x="${-ww/2}" y="-16" width="${ww}" height="32" rx="7" fill="${col}"/><rect x="${-ww/2}" y="-16" width="${ww}" height="6" rx="3" fill="#ffffff" opacity=".25"/><polygon points="${tip}" fill="${col}"/><text x="0" y="5" text-anchor="middle" fill="${kind==='q'?'#fff':'#0b1f4b'}" font-size="12" font-weight="700" font-family="Red Hat Text">${v[0]} B</text></g></g>`;
+  };
+  let html = "";
+  if (s.dir === 0) {
+    html = mk(250, 140, w, false) + mk(390, 192, w, true);
+  } else {
+    html = mk(320, 165, w, s.dir < 0);
+  }
+  pkt.innerHTML = html;
+  if (!reduce) {
+    pkt.querySelectorAll(".pk").forEach(g => {
+      g.animate([{transform: `translateX(${g.dataset.from}px)`, opacity: 0}, {transform: "translateX(0px)", opacity: 1}], {duration: 650, easing: "ease-out"});
+    });
+  }
+  lock.textContent = s.lock || "";
+  st.textContent = s.t;
+  sd.textContent = s.d;
+  ss.textContent = v[1] + (step === STEPS.length - 1 ? " · " + TOT[kind] : "");
+  document.getElementById("prev").disabled = step === 0;
+  document.getElementById("next").textContent = step === STEPS.length - 1 ? "Start again" : "Next step";
+}
+document.getElementById("next").addEventListener("click", () => { step = step === STEPS.length - 1 ? 0 : step + 1; drawStep(); });
+document.getElementById("prev").addEventListener("click", () => { if (step) { step--; drawStep(); } });
+const kc = document.getElementById("kc"), kq = document.getElementById("kq");
+kc.addEventListener("click", () => { kind = "c"; kc.classList.add("on"); kq.classList.remove("on"); drawStep(); });
+kq.addEventListener("click", () => { kind = "q"; kq.classList.add("on"); kc.classList.remove("on"); drawStep(); });
+drawStep();
+
+/* ---------- recipes ---------- */
+const FAM = {c:["Classical","var(--cl)","Today's algorithms only. Fast and small, but not quantum-safe."],
+             h:["Hybrid","var(--hy)","Old and new key exchange together, so an attacker must break both. This is what browsers are rolling out now."],
+             q:["Pure quantum-safe","var(--pq)","Only new algorithms: ML-KEM for the key, ML-DSA for the signature."]};
+const R = [
+ ["c","X25519 + ECDSA","the reference: what most of the internet uses today"],
+ ["c","P-256 + ECDSA","the older curve, slower on this chip"],
+ ["h","X25519MLKEM768 + ECDSA","quantum-safe key, classical ID card"],
+ ["h","X25519MLKEM768 + ML-DSA-44","the recommended first step: everything quantum-safe"],
+ ["h","X25519MLKEM768 + ML-DSA-65","stronger signature"],
+ ["h","SecP256r1MLKEM768 + ML-DSA-65","hybrid with the P-256 curve"],
+ ["q","ML-KEM-768 + ML-DSA-44","lightest pure option"],
+ ["q","ML-KEM-768 + ML-DSA-65","medium strength"],
+ ["q","ML-KEM-1024 + ML-DSA-87","strongest, heaviest"]
+];
+document.getElementById("rec").innerHTML = ["c","h","q"].map(f =>
+  `<div class="rec" style="border-color:${FAM[f][1]}"><h3><span class="dot" style="background:${FAM[f][1]}"></span>${FAM[f][0]}</h3><p style="font-size:15.5px">${FAM[f][2]}</p>` +
+  R.filter(r => r[0] === f).map(r => `<p style="font-size:15.5px;margin:.4em 0"><b>${r[1]}</b><br><span class="note">${r[2]}</span></p>`).join("") + `</div>`).join("");
+
+/* ---------- problems ---------- */
+const P = [
+ ["The chip that looked busy but was asleep","The meter showed a steady 4.2 mA with a regular pattern, which looked like real work. But the program never started: the chip was stuck before its reset. It got a little power through the debugger's signal wires and never woke up properly.","Re-plug the board's USB while the PPK2 already supplies power, and always confirm on the serial port that the program booted.","ppk2"],
+ ["Hybrid recipes refused to start","All four hybrid recipes failed with an error. The official example configuration of wolfSSL simply leaves out the switch for hybrid groups.","Add the one flag WOLFSSL_PQC_HYBRIDS, which wolfSSL's normal build turns on by default.","config"],
+ ["An unfair race","The classical handshakes took 550–1100 ms, 5–7× slower than they should. The example configuration also leaves out the fast elliptic-curve code, which would have made quantum-safe look 3× better than it is.","Build with WOLFSSL_HAVE_SP_ECC, the same fast code as in all our other benchmarks, and report both versions.","p256"],
+ ["A stopwatch that started too late","In the battery trace, every handshake lasted 3–19 ms longer than our stopwatch said. wolfSSL creates the client's key share before the handshake officially starts, so that work was not timed.","Time that step too. Afterwards the stopwatch and the battery trace agree within 0.7 ms.","keyshare"],
+ ["The wrong version in an old benchmark","An earlier comparison said one library was 2.41× faster than another. Checking the code showed the 'slow' library had been measured with the bigger ML-KEM-1024 instead of ML-KEM-768.","Measure the right version: the real difference is 1.58×. Correct every document that quoted the old number.","pqclean"],
+ ["70 milliseconds nobody could explain","Quantum-safe handshakes took about 70 ms longer than the sum of their ML-KEM and ML-DSA parts. The profiler found the reason: wolfSSL fingerprints every handshake byte with SHA-256, SHA-384 and SHA-512, although only SHA-256 is needed. With 10× more bytes, that waste grows 10×.","Build without SHA-384/512: quantum-safe handshakes get 10–15 % faster, classical ones only 2 %.","sha512"],
+ ["The race changed when everyone got faster shoes","With wolfSSL's hand-written assembly turned on, the classical handshake became 2.2× faster but the quantum-safe ones only 1.2×, because ML-DSA has no assembly code yet.","Report every comparison together with its build, and use the assembly + SHA-256-only build as the realistic one.","asm"],
+ ["Two programs that read the same note differently","PQClean and pqm4 were never called, although the handshakes worked. The wolfSSL library and our firmware were compiled with different C language versions, and wolfSSL lays out one of its data structures differently in each. So the hand-over message was read in the wrong order.","Pin the layout with one setting (HAVE_ANONYMOUS_INLINE_AGGREGATES) so both sides agree, then check that every handshake really calls the other library once per step.","callback"],
+ ["A recipe that needed a giant mixing bowl","PQClean's ML-DSA-87 needs about 120 KB of working memory on the stack, more than a third of the chip. The firmware had no room left, and the strongest pairings crashed.","Lend PQClean and pqm4 a temporary stack from the same memory pool wolfSSL uses, only for the length of each call. Every library then had exactly the same memory to work with.","stack"],
+ ["The library that 'crashed' on our chip","An earlier report said pqm4's code crashes on the Cortex-M33 and was slower than wolfSSL. Rebuilding it properly told a different story: two tables needed 8-byte alignment, and the old builds used slow plain-C hashing, and the first one also had compiler optimisation switched off.","Build pqm4 the way its authors do, then check every result against wolfSSL and PQClean (36 cross-checks, no failure). pqm4 runs everything and is the fastest of the three.","pqm4"]
+];
+document.getElementById("probs").innerHTML = P.map((p, i) =>
+  `<div class="card" style="color:var(--ink)"><span class="tag">Problem ${i + 1}</span><h3>${p[0]}</h3><p>${p[1]}</p><div class="fix"><b>How we solved it:</b> ${p[2]} <button class="t" data-k="${p[3]}" type="button">What is this?</button></div></div>`).join("");
+
+
+/* ---------- chapter 6: three libraries, every size ---------- */
+const GRID = {"t": {"wolfssl": [[87.2, 126.8, 179.7], [94.9, 129.2, 188.2], [105.4, 150.6, 190.5]], "pqclean": [[131.7, 195.3, 267.8], [153.0, 204.6, 284.1], [161.4, 224.4, 301.8]], "pqm4": [[86.9, 115.4, 169.7], [90.7, 127.7, 176.1], [105.1, 137.8, 186.6]]}, "e": {"wolfssl": [[4.42, 6.18, 9.11], [4.82, 6.53, 9.51], [5.33, 7.41, 9.63]], "pqclean": [[6.91, 10.55, 14.06], [8.17, 10.89, 15.29], [8.63, 11.79, 16.26]], "pqm4": [[4.46, 5.82, 8.41], [4.66, 6.5, 8.81], [5.37, 7.01, 9.47]]}, "tX": 58.1, "tP": 76.2, "eX": 2.98, "eP": 3.92, "kem": {"pqm4": [9.4, 15.4, 23.9], "pqclean": [18.8, 30.5, 46.5], "wolfssl": [10.0, 16.1, 24.9]}, "sig": {"pqm4": [38.6, 69.1, 94.8], "pqclean": [68.8, 133.6, 169.3], "wolfssl": [43.6, 69.6, 105.4]}, "x25519": 16.5, "ecdsa": 19.1, "cur": {"wolfssl C": 16.8, "wolfssl asm": 15.2, "pqclean": 16.2, "pqm4": 15.3}, "nhs": 4453};
+let gLib = "wolfssl", gMet = "t", gRef = "x";
+function gDraw() {
+  const v = gMet === "t" ? GRID.t[gLib] : GRID.e[gLib];
+  const ref = gMet === "t" ? (gRef === "x" ? GRID.tX : GRID.tP) : (gRef === "x" ? GRID.eX : GRID.eP);
+  const unit = gMet === "t" ? " ms" : " mJ";
+  const K = [512, 768, 1024], D = [44, 65, 87];
+  let h = '<table style="border-collapse:collapse;width:100%;font-size:15px"><tr><th style="text-align:left;padding:6px">ML-KEM ↓ / ML-DSA →</th>' +
+          D.map(d => `<th style="padding:6px">ML-DSA-${d}</th>`).join("") + "</tr>";
+  K.forEach((k, i) => {
+    h += `<tr><th style="text-align:left;padding:6px">ML-KEM-${k}</th>`;
+    D.forEach((d, j) => {
+      const x = v[i][j], r = x / ref;
+      const a = Math.min(1, Math.max(0, (r - 1) / 3));
+      h += `<td style="padding:8px;text-align:center;border-radius:8px;background:rgba(197,90,17,${0.12 + 0.55 * a})"><b>${r.toFixed(2)}×</b><br><span class="note">${x}${unit}</span></td>`;
+    });
+    h += "</tr>";
+  });
+  document.getElementById("gtab").innerHTML = h + "</table>";
+  const ln = {wolfssl: "wolfSSL", pqclean: "PQClean", pqm4: "pqm4"}[gLib];
+  document.getElementById("gtitle").textContent = `${gMet === "t" ? "Time" : "Energy"} of a pure quantum-safe handshake with ${ln}, compared with ${gRef === "x" ? "X25519 + ECDSA" : "P-256 + ECDSA"} (= 1.00×)`;
+  document.getElementById("gnote").textContent = `Classical reference in the same build: ${gRef === "x" ? "X25519 + ECDSA" : "P-256 + ECDSA"} takes ${gMet === "t" ? (gRef === "x" ? GRID.tX : GRID.tP) + " ms" : (gRef === "x" ? GRID.eX : GRID.eP) + " mJ"}. Each cell is the median of many handshakes (client plus server on one chip). Darker means more expensive.`;
+}
+document.querySelectorAll("#glib button").forEach(b => b.addEventListener("click", () => { gLib = b.dataset.l; document.querySelectorAll("#glib button").forEach(x => x.classList.toggle("on", x === b)); gDraw(); }));
+document.querySelectorAll("#gmet button").forEach(b => b.addEventListener("click", () => { gMet = b.dataset.m; document.querySelectorAll("#gmet button").forEach(x => x.classList.toggle("on", x === b)); gDraw(); }));
+document.querySelectorAll("#gref button").forEach(b => b.addEventListener("click", () => { gRef = b.dataset.r; document.querySelectorAll("#gref button").forEach(x => x.classList.toggle("on", x === b)); gDraw(); }));
+gDraw();
+document.getElementById("gf1").textContent = GRID.kem.pqm4[1] + " ms";
+document.getElementById("gf1t").innerHTML = `for a whole ML-KEM-768 key exchange with pqm4, against ${GRID.x25519} ms for the classical X25519 exchange. <b>The new key exchange is not the expensive part.</b>`;
+document.getElementById("gf2").textContent = (GRID.sig.pqm4[0] / GRID.ecdsa).toFixed(1) + "×";
+document.getElementById("gf2t").innerHTML = `as long for one ML-DSA-44 signature plus check (${GRID.sig.pqm4[0]} ms) as for ECDSA (${GRID.ecdsa} ms). <b>Signatures are where quantum-safe costs extra.</b>`;
+document.getElementById("gf3").textContent = (GRID.t.pqclean[1][0] / GRID.t.pqm4[1][0]).toFixed(1) + "×";
+document.getElementById("gf3t").innerHTML = `slower with PQClean than with pqm4 for the same handshake (ML-KEM-768 + ML-DSA-44). <b>Who wrote the code matters as much as which size you pick.</b>`;
+document.getElementById("gf4").textContent = GRID.cur.pqm4 + " mA";
+document.getElementById("gf4t").innerHTML = `while pqm4's hand-written assembly runs, against ${GRID.cur["wolfssl C"]} mA for plain C code. <b>Fast code also sips less power</b>, so it saves battery twice. All ${GRID.nhs.toLocaleString("en")} handshakes worked.`;
+
+/* ---------- results explorer ---------- */
+const N = ["X25519 + ECDSA","P-256 + ECDSA","X25519MLKEM768 + ECDSA","X25519MLKEM768 + ML-DSA-44","X25519MLKEM768 + ML-DSA-65","SecP256r1MLKEM768 + ML-DSA-65","ML-KEM-768 + ML-DSA-44","ML-KEM-768 + ML-DSA-65","ML-KEM-1024 + ML-DSA-87"];
+const F = ["c","c","h","h","h","h","q","q","q"];
+const T = [[131.2,161.8,164.3,192.9,244.3,274.6,144.0,186.5,289.7],
+           [128.3,158.8,155.0,163.4,211.9,241.4,124.0,167.7,251.3],
+           [60.6,78.8,86.1,134.0,175.2,198.1,118.5,156.1,234.2],
+           [58.0,76.0,77.8,111.6,150.9,169.4,99.2,134.4,200.8]];
+const E = [7.16,8.77,8.95,10.23,13.25,14.84,7.76,10.74,15.77];
+const BY = [1200,1266,3472,9256,11674,11740,9192,11610,15750];
+const HP = [25,26,35,75,103,106,75,102,148];
+const BN = ["C, all hashes","C, SHA-256 only","assembly, all hashes","assembly, SHA-256 only"];
+let m = "t", b = 0;
+function render() {
+  let vals, unit, title, note;
+  if (m === "t") { vals = T[b]; unit = " ms"; title = "Time per handshake (" + BN[b] + ")"; note = "Client + server together, median. Lower is better."; }
+  if (m === "e") { vals = E; unit = " mJ"; title = "Energy per handshake (C, all hashes, measured with the PPK2)"; note = "At 3.3 V. Energy was measured for this build only; it follows time almost exactly."; }
+  if (m === "b") { vals = BY; unit = " B"; title = "Bytes sent in one handshake (both directions)"; note = "The same in every build. Quantum-safe keys and signatures are much bigger."; }
+  if (m === "h") { vals = HP; unit = " KB"; title = "Peak working memory (heap) during a handshake"; note = "The chip has about 312 KB of RAM in total, so ML-KEM-1024 + ML-DSA-87 uses almost half."; }
+  document.getElementById("bwrap").style.display = m === "t" ? "" : "none";
+  const max = Math.max(...vals) * 1.08, base = vals[0];
+  document.getElementById("ctitle").textContent = title;
+  document.getElementById("cnote").textContent = note;
+  document.getElementById("bars").innerHTML = vals.map((v, i) => {
+    const w = (v / max * 100).toFixed(1), col = F[i] === "c" ? "var(--cl)" : F[i] === "h" ? "var(--hy)" : "var(--pq)";
+    const lab = (m === "e" ? v.toFixed(2) : m === "b" ? v.toLocaleString("en") : String(v)) + unit + (i ? "  (" + (v / base).toFixed(2) + "×)" : "");
+    const out = w < 42;
+    return `<div class="row"><div class="lab">${N[i]}</div><div class="track"><div class="fill${out ? " out" : ""}" style="width:${w}%;--w:${w}%;background:${col}"><span>${lab}</span></div></div></div>`;
+  }).join("");
+  const r1 = T[b][6] / T[b][0], r2 = T[b][3] / T[b][0];
+  document.getElementById("f1").textContent = r1.toFixed(2) + "×";
+  document.getElementById("f1t").innerHTML = "<b>Pure quantum-safe</b> (ML-KEM-768 + ML-DSA-44) compared with today's X25519 + ECDSA, in the <b>" + BN[b] + "</b> build. Switch builds above and watch it change.";
+  document.getElementById("f2").textContent = r2.toFixed(2) + "×";
+  document.getElementById("f2t").innerHTML = "<b>The recommended hybrid</b> (X25519MLKEM768 + ML-DSA-44) compared with X25519 + ECDSA, same build.";
+}
+document.getElementById("mset").addEventListener("click", e => {
+  const x = e.target.closest("button"); if (!x) return; m = x.dataset.m;
+  document.querySelectorAll("#mset button").forEach(y => y.classList.toggle("on", y === x)); render();
+});
+document.getElementById("bset").addEventListener("click", e => {
+  const x = e.target.closest("button"); if (!x) return; b = +x.dataset.b;
+  document.querySelectorAll("#bset button").forEach(y => y.classList.toggle("on", y === x)); render();
+});
+render();
+
+/* ---------- glossary ---------- */
+const keys = Object.keys(G).sort((a, b2) => G[a][0].localeCompare(G[b2][0]));
+const gl = document.getElementById("gl"), q = document.getElementById("q"), qn = document.getElementById("qn");
+function drawG() {
+  const s = q.value.trim().toLowerCase();
+  const list = keys.filter(k => !s || (G[k][0] + " " + G[k][1]).toLowerCase().includes(s));
+  gl.innerHTML = list.map(k => `<div id="w-${k}"><b>${G[k][0]}</b><p>${G[k][1]}</p></div>`).join("");
+  qn.textContent = list.length + " of " + keys.length + " words";
+}
+q.addEventListener("input", drawG);
+drawG();
+
+/* ---------- quiz ---------- */
+const QZ = [
+ ["Why start using quantum-safe cryptography now, before big quantum computers exist?",
+  ["Because today's chips are too slow for the old algorithms","Because recorded traffic could be decrypted later","Because TLS 1.3 forbids elliptic curves"],1,
+  "\"Harvest now, decrypt later\": messages recorded today could be read once a quantum computer exists."],
+ ["In our measurements, why does a quantum-safe handshake use more battery?",
+  ["It draws a much higher current","It takes longer, at about the same current","The PPK2 adds extra load"],1,
+  "Current stayed at about 16.4 mA in every recipe. Energy = power × time, so more time means more energy."],
+ ["What was the biggest hidden cost in the quantum-safe handshake?",
+  ["ML-KEM being slow","Hashing and encrypting 10× more bytes","The radio"],1,
+  "ML-KEM is fast. The extra time came from processing much bigger messages, mostly extra SHA-384/512 hashing."],
+ ["Why must every result say which build it came from?",
+  ["Builds change the ratio from about 1.0× to about 1.9×","Because the chip changes speed at random","It is only a formality"],0,
+  "Assembly made the classical code 2.2× faster but ML-DSA did not speed up, so the comparison changed a lot."],
+ ["Which change made the biggest difference to a quantum-safe handshake on our chip?",
+  ["Switching from ML-KEM-512 to ML-KEM-1024","Switching the library from PQClean to pqm4","Changing the cipher suite"],1,
+  "Swapping PQClean for pqm4 makes the same handshake about 1.6× faster. Going from ML-KEM-512 to 1024 adds only about 18 ms; the signature size (ML-DSA-44 to 87) matters more."]
+];
+const qz = document.getElementById("qz");
+qz.innerHTML = QZ.map((x, i) => `<div class="panel" style="color:var(--ink)"><h3>${i + 1}. ${x[0]}</h3><div class="opts">` +
+  x[1].map((o, j) => `<button class="opt" type="button" data-q="${i}" data-a="${j}">${o}</button>`).join("") + `</div><p class="why" id="why${i}"></p></div>`).join("");
+qz.addEventListener("click", e => {
+  const o = e.target.closest(".opt"); if (!o) return;
+  const i = +o.dataset.q, a = +o.dataset.a, ok = a === QZ[i][2];
+  qz.querySelectorAll(`.opt[data-q="${i}"]`).forEach(y => y.classList.remove("right", "wrong"));
+  o.classList.add(ok ? "right" : "wrong");
+  if (!ok) qz.querySelector(`.opt[data-q="${i}"][data-a="${QZ[i][2]}"]`).classList.add("right");
+  document.getElementById("why" + i).textContent = (ok ? "Right. " : "Not quite. ") + QZ[i][3];
+});
+}
+</script>
+</body>
+</html>
