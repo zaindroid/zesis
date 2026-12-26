@@ -1,0 +1,133 @@
+1798206252.604	[open]
+1798206254.234	M,op,4,44,pqm4_mlkem1024_decaps,ops=241,cycles=300849486,min=1248305,max=1248799,sd=31,stack=7496,heap=0,rc=0,chk=7b00a871
+1798206256.468	M,boot,core_hz=150000000,n_ops=60,wolf_asm=0,set=0,burst_s=2,rng_rc=0
+1798206260.126	M,boot,core_hz=150000000,n_ops=24,wolf_asm=1,set=1,burst_s=2,rng_rc=0
+1798206260.331	M,xcheck,mlkem512_wolf_self,fail=0/20,rc=0
+1798206260.531	M,xcheck,mlkem512_wolf_kp_pqclean_enc,fail=0/20,rc=0
+1798206260.935	M,xcheck,mlkem512_pqclean_kp_wolf_enc,fail=0/20,rc=0
+1798206261.136	M,xcheck,mlkem768_wolf_self,fail=0/20,rc=0
+1798206261.758	M,xcheck,mlkem768_wolf_kp_pqclean_enc,fail=0/20,rc=0
+1798206262.163	M,xcheck,mlkem768_pqclean_kp_wolf_enc,fail=0/20,rc=0
+1798206262.768	M,xcheck,mlkem1024_wolf_self,fail=0/20,rc=0
+1798206263.386	M,xcheck,mlkem1024_wolf_kp_pqclean_enc,fail=0/20,rc=0
+1798206264.194	M,xcheck,mlkem1024_pqclean_kp_wolf_enc,fail=0/20,rc=0
+1798206265.411	M,xcheck,mldsa44_wolf_sign_pqclean_verify,fail=0/20,rc=0
+1798206267.032	M,xcheck,mldsa44_pqclean_sign_wolf_verify,fail=0/20,rc=0
+1798206269.283	M,xcheck,mldsa65_wolf_sign_pqclean_verify,fail=0/20,rc=0
+1798206271.524	M,xcheck,mldsa65_pqclean_sign_wolf_verify,fail=0/20,rc=0
+1798206274.766	M,xcheck,mldsa87_wolf_sign_pqclean_verify,fail=0/20,rc=0
+1798206278.623	M,xcheck,mldsa87_pqclean_sign_wolf_verify,fail=0/20,rc=0
+1798206281.267	M,op,1,0,wolf_mlkem512_keypair,ops=578,cycles=300337337,min=518840,max=533660,sd=2357,stack=5808,heap=3616,rc=0,chk= 61fda86
+1798206284.724	M,op,1,1,wolf_mlkem512_encaps,ops=684,cycles=300105841,min=438709,max=438813,sd=4,stack=968,heap=7200,rc=0,chk=715281f9
+1798206288.372	M,op,1,2,wolf_mlkem512_decaps,ops=529,cycles=300131503,min=567312,max=568546,sd=53,stack=944,heap=7984,rc=0,chk=c825ae13
+1798206291.813	M,op,1,3,wolf_mlkem768_keypair,ops=368,cycles=300300419,min=814213,max=843380,sd=4226,stack=5976,heap=6688,rc=0,chk=cc490362
+1798206295.462	M,op,1,4,wolf_mlkem768_encaps,ops=428,cycles=300349196,min=701708,max=701881,sd=8,stack=968,heap=11296,rc=0,chk=ca0335eb
+1798206298.918	M,op,1,5,wolf_mlkem768_decaps,ops=338,cycles=300707816,min=889622,max=891003,sd=75,stack=944,heap=12400,rc=0,chk=689ecef0
+1798206302.574	M,op,1,6,wolf_mlkem1024_keypair,ops=237,cycles=300135091,min=1264092,max=1293647,sd=4882,stack=5976,heap=10784,rc=0,chk=d3240a6c
+1798206306.026	M,op,1,7,wolf_mlkem1024_encaps,ops=271,cycles=301048395,min=1110837,max=1111010,sd=10,stack=968,heap=16416,rc=0,chk=435752ee
+1798206309.672	M,op,1,8,wolf_mlkem1024_decaps,ops=221,cycles=300326226,min=1358895,max=1360041,sd=76,stack=944,heap=18000,rc=0,chk=224732ef
+1798206313.129	M,op,1,9,wolf_mldsa44_keygen,ops=165,cycles=301073499,min=1824324,max=1825552,sd=150,stack=8608,heap=29552,rc=0,chk=c1e0631a
+1798206316.791	M,op,1,10,wolf_mldsa44_sign,ops=67,cycles=303726270,min=2429488,max=15879270,sd=2689397,stack=824,heap=51392,rc=0,chk=40ea9318
+1798206320.251	M,op,1,11,wolf_mldsa44_verify,ops=166,cycles=300227174,min=1808546,max=1810109,sd=120,stack=728,heap=30576,rc=0,chk=       0
+1798206323.905	M,op,1,12,wolf_mldsa65_keygen,ops=96,cycles=301241395,min=3136380,max=3139258,sd=661,stack=8608,heap=49008,rc=0,chk=67918231
+1798206327.544	M,op,1,13,wolf_mldsa65_sign,ops=39,cycles=309465787,min=3873806,max=22705744,sd=4339592,stack=824,heap=79040,rc=0,chk=adfe1b27
+1798206331.007	M,op,1,14,wolf_mldsa65_verify,ops=99,cycles=302976457,min=3060311,max=3061818,sd=150,stack=728,heap=50032,rc=0,chk=       0
+1798206334.653	M,op,1,15,wolf_mldsa87_keygen,ops=56,cycles=300125605,min=5358878,max=5360396,sd=226,stack=8608,heap=81776,rc=0,chk=a123d104
+1798206338.295	M,op,1,16,wolf_mldsa87_sign,ops=30,cycles=302518259,min=6382755,max=33691115,sd=6042825,stack=824,heap=122048,rc=0,chk=e24950b0
+1798206341.754	M,op,1,17,wolf_mldsa87_verify,ops=57,cycles=300543685,min=5272627,max=5274176,sd=203,stack=728,heap=82800,rc=0,chk=       0
+1798206345.417	M,op,1,18,wolf_x25519_keygen,ops=482,cycles=300537758,min=623496,max=625508,sd=91,stack=752,heap=176,rc=0,chk=       0
+1798206348.876	M,op,1,19,wolf_x25519_shared,ops=492,cycles=300465112,min=610679,max=610880,sd=9,stack=416,heap=0,rc=0,chk=755372a0
+1798206352.530	M,op,1,20,wolf_p256_keygen,ops=261,cycles=300117928,min=1149835,max=1149845,sd=1,stack=3912,heap=1088,rc=0,chk=       0
+1798206355.986	M,op,1,21,wolf_p256_ecdh,ops=214,cycles=300290357,min=1403197,max=1404669,sd=100,stack=440,heap=4256,rc=0,chk=41983128
+1798206359.641	M,op,1,22,wolf_p256_ecdsa_sign,ops=220,cycles=301061553,min=1368405,max=1368522,sd=22,stack=944,heap=1696,rc=0,chk=f04d7d4a
+1798206363.088	M,op,1,23,wolf_p256_ecdsa_verify,ops=201,cycles=300143076,min=1493205,max=1493631,sd=29,stack=672,heap=5184,rc=0,chk=       0
+1798206364.098	M,end,1
+1798206366.743	M,op,2,0,wolf_mlkem512_keypair,ops=578,cycles=300498375,min=518876,max=533594,sd=3016,stack=5808,heap=3616,rc=0,chk=30d4f903
+1798206370.181	M,op,2,1,wolf_mlkem512_encaps,ops=707,cycles=300113840,min=424447,max=424551,sd=3,stack=968,heap=7200,rc=0,chk=a460f25c
+1798206373.829	M,op,2,2,wolf_mlkem512_decaps,ops=543,cycles=300330193,min=553050,max=554284,sd=52,stack=944,heap=7984,rc=0,chk=b36939fb
+1798206377.291	M,op,2,3,wolf_mlkem768_keypair,ops=368,cycles=300096468,min=814241,max=829301,sd=3178,stack=5976,heap=6688,rc=0,chk=d0018dc5
+1798206380.944	M,op,2,4,wolf_mlkem768_encaps,ops=428,cycles=300328224,min=701659,max=701832,sd=8,stack=968,heap=11296,rc=0,chk= 905e2aa
+1798206384.390	M,op,2,5,wolf_mlkem768_decaps,ops=338,cycles=300691254,min=889573,max=890954,sd=75,stack=944,heap=12400,rc=0,chk= 3ce90e0
+1798206387.857	M,op,2,6,wolf_mlkem1024_keypair,ops=237,cycles=300181095,min=1263976,max=1294043,sd=5063,stack=5976,heap=10784,rc=0,chk=5c95a880
+1798206391.523	M,op,2,7,wolf_mlkem1024_encaps,ops=267,cycles=300491321,min=1125393,max=1125566,sd=10,stack=968,heap=16416,rc=0,chk=a63a5c65
+1798206394.974	M,op,2,8,wolf_mlkem1024_decaps,ops=219,cycles=300796116,min=1373451,max=1374597,sd=77,stack=944,heap=18000,rc=0,chk=7a35b507
+1798206398.633	M,op,2,9,wolf_mldsa44_keygen,ops=165,cycles=301070823,min=1824320,max=1825415,sd=142,stack=8608,heap=29552,rc=0,chk=f72f8283
+1798206402.094	M,op,2,10,wolf_mldsa44_sign,ops=61,cycles=300008439,min=2429534,max=14883756,sd=2854809,stack=824,heap=51392,rc=0,chk=7a6f68b1
+1798206405.741	M,op,2,11,wolf_mldsa44_verify,ops=166,cycles=300212566,min=1808458,max=1810021,sd=120,stack=728,heap=30576,rc=0,chk=       0
+1798206409.188	M,op,2,12,wolf_mldsa65_keygen,ops=96,cycles=301247624,min=3136427,max=3151947,sd=1541,stack=8608,heap=49008,rc=0,chk=5bd65280
+1798206412.840	M,op,2,13,wolf_mldsa65_sign,ops=43,cycles=300043583,min=3873964,max=27331191,sd=4019528,stack=824,heap=79040,rc=0,chk=5d04c04a
+1798206416.511	M,op,2,14,wolf_mldsa65_verify,ops=99,cycles=302986258,min=3060410,max=3061917,sd=150,stack=728,heap=50032,rc=0,chk=       0
+1798206419.961	M,op,2,15,wolf_mldsa87_keygen,ops=56,cycles=300123787,min=5358867,max=5360050,sd=194,stack=8608,heap=81776,rc=0,chk=3169040b
+1798206423.624	M,op,2,16,wolf_mldsa87_sign,ops=29,cycles=316005946,min=6382628,max=20583875,sd=3864394,stack=824,heap=122048,rc=0,chk=e38f4bda
+1798206427.267	M,op,2,17,wolf_mldsa87_verify,ops=57,cycles=300576517,min=5273203,max=5274752,sd=203,stack=728,heap=82800,rc=0,chk=       0
+1798206430.704	M,op,2,18,wolf_x25519_keygen,ops=482,cycles=300537768,min=623496,max=625523,sd=92,stack=752,heap=176,rc=0,chk=       0
+1798206434.359	M,op,2,19,wolf_x25519_shared,ops=492,cycles=300465112,min=610679,max=610880,sd=9,stack=416,heap=0,rc=0,chk=edfb3e38
+1798206437.816	M,op,2,20,wolf_p256_keygen,ops=261,cycles=300117908,min=1149835,max=1149843,sd=0,stack=3912,heap=1088,rc=0,chk=       0
+1798206441.468	M,op,2,21,wolf_p256_ecdh,ops=214,cycles=300290357,min=1403197,max=1404669,sd=100,stack=440,heap=4256,rc=0,chk=c391e940
+1798206444.918	M,op,2,22,wolf_p256_ecdsa_sign,ops=220,cycles=301061083,min=1368405,max=1368534,sd=19,stack=944,heap=1696,rc=0,chk=3ae4e726
+1798206448.590	M,op,2,23,wolf_p256_ecdsa_verify,ops=202,cycles=301211846,min=1491104,max=1491455,sd=24,stack=672,heap=5184,rc=0,chk=       0
+1798206449.605	M,end,2
+1798206452.040	M,op,3,0,wolf_mlkem512_keypair,ops=578,cycles=300310537,min=518806,max=533718,sd=2205,stack=5808,heap=3616,rc=0,chk=21f88573
+1798206455.694	M,op,3,1,wolf_mlkem512_encaps,ops=708,cycles=300296921,min=424106,max=424210,sd=3,stack=968,heap=7200,rc=0,chk=2ed980b5
+1798206459.152	M,op,3,2,wolf_mlkem512_decaps,ops=543,cycles=300145030,min=552709,max=553943,sd=52,stack=944,heap=7984,rc=0,chk=cfc4c4bf
+1798206462.816	M,op,3,3,wolf_mlkem768_keypair,ops=368,cycles=300100622,min=814141,max=843485,sd=3513,stack=5976,heap=6688,rc=0,chk=9e759514
+1798206466.256	M,op,3,4,wolf_mlkem768_encaps,ops=428,cycles=300516962,min=702100,max=702273,sd=8,stack=968,heap=11296,rc=0,chk=91f6bc1a
+1798206469.910	M,op,3,5,wolf_mlkem768_decaps,ops=338,cycles=300840312,min=890014,max=891395,sd=75,stack=944,heap=12400,rc=0,chk=1ce3f5c4
+1798206473.364	M,op,3,6,wolf_mlkem1024_keypair,ops=237,cycles=300239145,min=1264239,max=1293496,sd=5298,stack=5976,heap=10784,rc=0,chk=f24af022
+1798206477.014	M,op,3,7,wolf_mlkem1024_encaps,ops=271,cycles=301035126,min=1110788,max=1110961,sd=10,stack=968,heap=16416,rc=0,chk=19ee1ca7
+1798206480.460	M,op,3,8,wolf_mlkem1024_decaps,ops=221,cycles=300315397,min=1358846,max=1359992,sd=76,stack=944,heap=18000,rc=0,chk=e1a59eca
+1798206484.129	M,op,3,9,wolf_mldsa44_keygen,ops=165,cycles=301070041,min=1824165,max=1825825,sd=168,stack=8608,heap=29552,rc=0,chk=dc602f12
+1798206487.571	M,op,3,10,wolf_mldsa44_sign,ops=61,cycles=303634104,min=2429518,max=22809138,sd=3340444,stack=824,heap=51392,rc=0,chk=c1392141
+1798206491.216	M,op,3,11,wolf_mldsa44_verify,ops=166,cycles=300144340,min=1808047,max=1809610,sd=120,stack=728,heap=30576,rc=0,chk=       0
+1798206494.667	M,op,3,12,wolf_mldsa65_keygen,ops=96,cycles=301232426,min=3136343,max=3139153,sd=630,stack=8608,heap=49008,rc=0,chk=39553290
+1798206498.312	M,op,3,13,wolf_mldsa65_sign,ops=39,cycles=312060065,min=3873873,max=20196873,sd=3887640,stack=824,heap=79040,rc=0,chk=e24200c6
+1798206501.957	M,op,3,14,wolf_mldsa65_verify,ops=99,cycles=302835283,min=3058885,max=3060392,sd=150,stack=728,heap=50032,rc=0,chk=       0
+1798206505.654	M,op,3,15,wolf_mldsa87_keygen,ops=56,cycles=300126343,min=5359018,max=5360219,sd=185,stack=8608,heap=81776,rc=0,chk=2d15874f
+1798206509.305	M,op,3,16,wolf_mldsa87_sign,ops=29,cycles=312026985,min=6382675,max=23934284,sd=4148599,stack=824,heap=122048,rc=0,chk=9d797212
+1798206512.759	M,op,3,17,wolf_mldsa87_verify,ops=57,cycles=300588829,min=5273419,max=5274968,sd=203,stack=728,heap=82800,rc=0,chk=       0
+1798206516.403	M,op,3,18,wolf_x25519_keygen,ops=482,cycles=300537777,min=623496,max=625508,sd=91,stack=752,heap=176,rc=0,chk=       0
+1798206519.855	M,op,3,19,wolf_x25519_shared,ops=492,cycles=300465112,min=610679,max=610880,sd=9,stack=416,heap=0,rc=0,chk=10acadd8
+1798206523.518	M,op,3,20,wolf_p256_keygen,ops=261,cycles=300117918,min=1149835,max=1149845,sd=0,stack=3912,heap=1088,rc=0,chk=       0
+1798206526.972	M,op,3,21,wolf_p256_ecdh,ops=214,cycles=300290357,min=1403197,max=1404669,sd=100,stack=440,heap=4256,rc=0,chk=7b90ad00
+1798206530.621	M,op,3,22,wolf_p256_ecdsa_sign,ops=220,cycles=301061707,min=1368405,max=1368570,sd=22,stack=944,heap=1696,rc=0,chk=51fd758d
+1798206534.086	M,op,3,23,wolf_p256_ecdsa_verify,ops=201,cycles=300070331,min=1492843,max=1493286,sd=31,stack=672,heap=5184,rc=0,chk=       0
+1798206535.099	M,end,3
+1798206537.738	M,op,4,0,wolf_mlkem512_keypair,ops=578,cycles=300468124,min=518822,max=533767,sd=2918,stack=5808,heap=3616,rc=0,chk=59777fa2
+1798206541.184	M,op,4,1,wolf_mlkem512_encaps,ops=708,cycles=300405235,min=424259,max=424363,sd=3,stack=968,heap=7200,rc=0,chk=8367b0d4
+1798206544.831	M,op,4,2,wolf_mlkem512_decaps,ops=543,cycles=300228109,min=552862,max=554096,sd=52,stack=944,heap=7984,rc=0,chk=36e8c9e8
+1798206548.272	M,op,4,3,wolf_mlkem768_keypair,ops=368,cycles=300214789,min=814154,max=829542,sd=3739,stack=5976,heap=6688,rc=0,chk=c8150129
+1798206551.913	M,op,4,4,wolf_mlkem768_encaps,ops=428,cycles=300615402,min=702330,max=702503,sd=8,stack=968,heap=11296,rc=0,chk=c03252cc
+1798206555.356	M,op,4,5,wolf_mlkem768_decaps,ops=337,cycles=300027766,min=890244,max=891625,sd=75,stack=944,heap=12400,rc=0,chk=31e61ec2
+1798206559.002	M,op,4,6,wolf_mlkem1024_keypair,ops=237,cycles=300277278,min=1264203,max=1293491,sd=5324,stack=5976,heap=10784,rc=0,chk=a2c38611
+1798206562.444	M,op,4,7,wolf_mlkem1024_encaps,ops=271,cycles=301007735,min=1110687,max=1110860,sd=10,stack=968,heap=16416,rc=0,chk=7644b13a
+1798206566.083	M,op,4,8,wolf_mlkem1024_decaps,ops=221,cycles=300293076,min=1358745,max=1359891,sd=76,stack=944,heap=18000,rc=0,chk=e006596e
+1798206569.536	M,op,4,9,wolf_mldsa44_keygen,ops=165,cycles=301071491,min=1824306,max=1825572,sd=152,stack=8608,heap=29552,rc=0,chk=  8ad7d0
+1798206573.181	M,op,4,10,wolf_mldsa44_sign,ops=65,cycles=301061917,min=2429592,max=11157153,sd=2125850,stack=824,heap=51392,rc=0,chk=7821bc20
+1798206576.854	M,op,4,11,wolf_mldsa44_verify,ops=166,cycles=300210242,min=1808444,max=1810007,sd=120,stack=728,heap=30576,rc=0,chk=       0
+1798206580.298	M,op,4,12,wolf_mldsa65_keygen,ops=96,cycles=301228418,min=3136326,max=3139457,sd=644,stack=8608,heap=49008,rc=0,chk=7b59ca2e
+1798206583.943	M,op,4,13,wolf_mldsa65_sign,ops=46,cycles=300318578,min=3873924,max=15317133,sd=2751154,stack=824,heap=79040,rc=0,chk=455e2da0
+1798206587.616	M,op,4,14,wolf_mldsa65_verify,ops=99,cycles=302867854,min=3059214,max=3060721,sd=150,stack=728,heap=50032,rc=0,chk=       0
+1798206591.065	M,op,4,15,wolf_mldsa87_keygen,ops=56,cycles=300131467,min=5358978,max=5360343,sd=226,stack=8608,heap=81776,rc=0,chk=f01fa878
+1798206594.710	M,op,4,16,wolf_mldsa87_sign,ops=29,cycles=302408651,min=6382693,max=35774715,sd=5510181,stack=824,heap=122048,rc=0,chk=fd960db8
+1798206598.370	M,op,4,17,wolf_mldsa87_verify,ops=57,cycles=300578056,min=5273230,max=5274779,sd=203,stack=728,heap=82800,rc=0,chk=       0
+1798206601.831	M,op,4,18,wolf_x25519_keygen,ops=482,cycles=300537786,min=623496,max=625508,sd=91,stack=752,heap=176,rc=0,chk=       0
+1798206605.273	M,op,4,19,wolf_x25519_shared,ops=492,cycles=300465112,min=610679,max=610880,sd=9,stack=416,heap=0,rc=0,chk=c0fe0988
+1798206608.930	M,op,4,20,wolf_p256_keygen,ops=261,cycles=300117928,min=1149835,max=1149845,sd=1,stack=3912,heap=1088,rc=0,chk=       0
+1798206612.392	M,op,4,21,wolf_p256_ecdh,ops=214,cycles=300290357,min=1403197,max=1404669,sd=100,stack=440,heap=4256,rc=0,chk=83186028
+1798206616.045	M,op,4,22,wolf_p256_ecdsa_sign,ops=220,cycles=301060922,min=1368405,max=1368521,sd=19,stack=944,heap=1696,rc=0,chk=e9d0e250
+1798206619.489	M,op,4,23,wolf_p256_ecdsa_verify,ops=201,cycles=300591923,min=1495438,max=1495878,sd=30,stack=672,heap=5184,rc=0,chk=       0
+1798206620.503	M,end,4
+1798206623.149	M,op,5,0,wolf_mlkem512_keypair,ops=578,cycles=300336558,min=518813,max=533726,sd=2354,stack=5808,heap=3616,rc=0,chk=a44841a2
+1798206626.594	M,op,5,1,wolf_mlkem512_encaps,ops=707,cycles=300007790,min=424297,max=424401,sd=3,stack=968,heap=7200,rc=0,chk=30a01242
+1798206630.244	M,op,5,2,wolf_mlkem512_decaps,ops=543,cycles=300248743,min=552900,max=554134,sd=52,stack=944,heap=7984,rc=0,chk=e255bffd
+1798206633.687	M,op,5,3,wolf_mlkem768_keypair,ops=368,cycles=300114802,min=814180,max=843400,sd=3403,stack=5976,heap=6688,rc=0,chk=477dcbdd
+1798206637.363	M,op,5,4,wolf_mlkem768_encaps,ops=428,cycles=300423230,min=701881,max=702054,sd=8,stack=968,heap=11296,rc=0,chk= 3f4fe86
+1798206640.817	M,op,5,5,wolf_mlkem768_decaps,ops=338,cycles=300766290,min=889795,max=891176,sd=75,stack=944,heap=12400,rc=0,chk=92d85170
+1798206644.457	M,op,5,6,wolf_mlkem1024_keypair,ops=237,cycles=300180725,min=1264266,max=1279656,sd=4717,stack=5976,heap=10784,rc=0,chk=495781c4
+1798206647.909	M,op,5,7,wolf_mlkem1024_encaps,ops=271,cycles=301059506,min=1110878,max=1111051,sd=10,stack=968,heap=16416,rc=0,chk=1b5f6f84
+1798206651.551	M,op,5,8,wolf_mlkem1024_decaps,ops=221,cycles=300335287,min=1358936,max=1360082,sd=76,stack=944,heap=18000,rc=0,chk=d87ec2ae
+1798206655.003	M,op,5,9,wolf_mldsa44_keygen,ops=165,cycles=301072593,min=1824310,max=1825371,sd=150,stack=8608,heap=29552,rc=0,chk=3d60b4fb
+1798206658.660	M,op,5,10,wolf_mldsa44_sign,ops=65,cycles=300797849,min=2429542,max=10865958,sd=2254693,stack=824,heap=51392,rc=0,chk=2442f26a
+1798206662.114	M,op,5,11,wolf_mldsa44_verify,ops=166,cycles=300211902,min=1808454,max=1810017,sd=120,stack=728,heap=30576,rc=0,chk=       0
+1798206665.762	M,op,5,12,wolf_mldsa65_keygen,ops=96,cycles=301232202,min=3136490,max=3139818,sd=660,stack=8608,heap=49008,rc=0,chk=a0f5518e
+1798206669.433	M,op,5,13,wolf_mldsa65_sign,ops=40,cycles=304656924,min=3873924,max=22173547,sd=4193543,stack=824,heap=79040,rc=0,chk=35819873

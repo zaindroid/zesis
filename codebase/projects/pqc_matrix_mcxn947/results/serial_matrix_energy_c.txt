@@ -1,0 +1,483 @@
+1798205387.791	[open]
+1798205387.938	T,hs,5,mlkem512+mldsa44@pqm4,5,rc=0,err_c=0,err_s=0,cli_cyc=6728661,srv_cyc=10225408,c2s=955,s2c=7517,c2s_rec=2,s2c_rec=5,iters=2,heap_peak=78512,group=ML_KEM_512,suite=TLS_AES_128_GCM_SHA256
+1798205387.938	T,pq,5,mlkem512+mldsa44@pqm4,5,kg=1,enc=1,dec=1,sign=1,verify=2,pass=0,cb_cyc=12889181,lib_cyc=12722652
+1798205387.938	T,pqdbg,5,last_type=23,sub=4294967295,lv=1632,rc=0
+1798205388.083	T,hs,5,mlkem512+mldsa44@pqm4,6,rc=0,err_c=0,err_s=0,cli_cyc=6702379,srv_cyc=5856924,c2s=955,s2c=7517,c2s_rec=2,s2c_rec=5,iters=2,heap_peak=78512,group=ML_KEM_512,suite=TLS_AES_128_GCM_SHA256
+1798205388.085	T,pq,5,mlkem512+mldsa44@pqm4,6,kg=1,enc=1,dec=1,sign=1,verify=2,pass=0,cb_cyc=8494423,lib_cyc=8327894
+1798205388.085	T,pqdbg,5,last_type=23,sub=4294967295,lv=1632,rc=0
+1798205388.085	T,hs,5,mlkem512+mldsa44@pqm4,7,rc=0,err_c=0,err_s=0,cli_cyc=6703135,srv_cyc=7639797,c2s=955,s2c=7517,c2s_rec=2,s2c_rec=5,iters=2,heap_peak=78512,group=ML_KEM_512,suite=TLS_AES_128_GCM_SHA256
+1798205388.085	T,pq,5,mlkem512+mldsa44@pqm4,7,kg=1,enc=1,dec=1,sign=1,verify=2,pass=0,cb_cyc=10278086,lib_cyc=10111557
+1798205388.294	T,pqdbg,5,last_type=23,sub=4294967295,lv=1632,rc=0
+1798205388.294	T,hs,5,mlkem512+mldsa44@pqm4,8,rc=0,err_c=0,err_s=0,cli_cyc=6702653,srv_cyc=9160727,c2s=955,s2c=7517,c2s_rec=2,s2c_rec=5,iters=2,heap_peak=78512,group=ML_KEM_512,suite=TLS_AES_128_GCM_SHA256
+1798205388.294	T,pq,5,mlkem512+mldsa44@pqm4,8,kg=1,enc=1,dec=1,sign=1,verify=2,pass=0,cb_cyc=11798509,lib_cyc=11631980
+1798205388.294	T,pqdbg,5,last_type=23,sub=4294967295,lv=1632,rc=0
+1798205388.496	T,hs,5,mlkem512+mldsa44@pqm4,9,rc=0,err_c=0,err_s=0,cli_cyc=6702370,srv_cyc=9780068,c2s=955,s2c=7517,c2s_rec=2,s2c_rec=5,iters=2,heap_peak=78512,group=ML_KEM_512,suite=TLS_AES_128_GCM_SHA256
+1798205388.496	T,pq,5,mlkem512+mldsa44@pqm4,9,kg=1,enc=1,dec=1,sign=1,verify=2,pass=0,cb_cyc=12417533,lib_cyc=12251004
+1798205388.496	T,pqdbg,5,last_type=23,sub=4294967295,lv=1632,rc=0
+1798205388.496	T,cfg,5,mlkem512+mldsa44@pqm4,stack_peak=1524
+1798205388.496	T,ctx,6,mlkem512+mldsa65@wolfssl,rc=0,heap_after_ctx=13616
+1798205388.675	T,hs,6,mlkem512+mldsa65@wolfssl,0,rc=0,err_c=0,err_s=0,cli_cyc=10025671,srv_cyc=8213310,c2s=955,s2c=9935,c2s_rec=2,s2c_rec=5,iters=2,heap_peak=102112,group=ML_KEM_512,suite=TLS_AES_128_GCM_SHA256
+1798205388.675	T,pq,6,mlkem512+mldsa65@wolfssl,0,kg=0,enc=0,dec=0,sign=0,verify=0,pass=0,cb_cyc=73,lib_cyc=0
+1798205388.675	T,pqdbg,6,last_type=0,sub=0,lv=0,rc=0
+1798205388.884	T,hs,6,mlkem512+mldsa65@wolfssl,1,rc=0,err_c=0,err_s=0,cli_cyc=10025846,srv_cyc=8264443,c2s=955,s2c=9935,c2s_rec=2,s2c_rec=5,iters=2,heap_peak=102112,group=ML_KEM_512,suite=TLS_AES_128_GCM_SHA256
+1798205388.884	T,pq,6,mlkem512+mldsa65@wolfssl,1,kg=0,enc=0,dec=0,sign=0,verify=0,pass=0,cb_cyc=73,lib_cyc=0
+1798205388.884	T,pqdbg,6,last_type=0,sub=0,lv=0,rc=0
+1798205388.884	T,hs,6,mlkem512+mldsa65@wolfssl,2,rc=0,err_c=0,err_s=0,cli_cyc=10025269,srv_cyc=6488632,c2s=955,s2c=9935,c2s_rec=2,s2c_rec=5,iters=2,heap_peak=102112,group=ML_KEM_512,suite=TLS_AES_128_GCM_SHA256
+1798205388.884	T,pq,6,mlkem512+mldsa65@wolfssl,2,kg=0,enc=0,dec=0,sign=0,verify=0,pass=0,cb_cyc=73,lib_cyc=0
+1798205388.884	T,pqdbg,6,last_type=0,sub=0,lv=0,rc=0
+1798205389.089	T,hs,6,mlkem512+mldsa65@wolfssl,3,rc=0,err_c=0,err_s=0,cli_cyc=10025190,srv_cyc=14336728,c2s=955,s2c=9935,c2s_rec=2,s2c_rec=5,iters=2,heap_peak=102112,group=ML_KEM_512,suite=TLS_AES_128_GCM_SHA256
+1798205389.089	T,pq,6,mlkem512+mldsa65@wolfssl,3,kg=0,enc=0,dec=0,sign=0,verify=0,pass=0,cb_cyc=73,lib_cyc=0
+1798205389.089	T,pqdbg,6,last_type=0,sub=0,lv=0,rc=0
+1798205389.304	T,hs,6,mlkem512+mldsa65@wolfssl,4,rc=0,err_c=0,err_s=0,cli_cyc=10025252,srv_cyc=9913145,c2s=955,s2c=9935,c2s_rec=2,s2c_rec=5,iters=2,heap_peak=102112,group=ML_KEM_512,suite=TLS_AES_128_GCM_SHA256
+1798205389.304	T,pq,6,mlkem512+mldsa65@wolfssl,4,kg=0,enc=0,dec=0,sign=0,verify=0,pass=0,cb_cyc=73,lib_cyc=0
+1798205389.304	T,pqdbg,6,last_type=0,sub=0,lv=0,rc=0
+1798205389.469	T,hs,6,mlkem512+mldsa65@wolfssl,5,rc=0,err_c=0,err_s=0,cli_cyc=10053628,srv_cyc=7341109,c2s=955,s2c=9935,c2s_rec=2,s2c_rec=5,iters=2,heap_peak=102112,group=ML_KEM_512,suite=TLS_AES_128_GCM_SHA256
+1798205389.469	T,pq,6,mlkem512+mldsa65@wolfssl,5,kg=0,enc=0,dec=0,sign=0,verify=0,pass=0,cb_cyc=73,lib_cyc=0
+1798205389.469	T,pqdbg,6,last_type=0,sub=0,lv=0,rc=0
+1798205389.679	T,hs,6,mlkem512+mldsa65@wolfssl,6,rc=0,err_c=0,err_s=0,cli_cyc=10025412,srv_cyc=6488686,c2s=955,s2c=9935,c2s_rec=2,s2c_rec=5,iters=2,heap_peak=102112,group=ML_KEM_512,suite=TLS_AES_128_GCM_SHA256
+1798205389.679	T,pq,6,mlkem512+mldsa65@wolfssl,6,kg=0,enc=0,dec=0,sign=0,verify=0,pass=0,cb_cyc=73,lib_cyc=0
+1798205389.679	T,pqdbg,6,last_type=0,sub=0,lv=0,rc=0
+1798205389.679	T,hs,6,mlkem512+mldsa65@wolfssl,7,rc=0,err_c=0,err_s=0,cli_cyc=10025497,srv_cyc=13367350,c2s=955,s2c=9935,c2s_rec=2,s2c_rec=5,iters=2,heap_peak=102112,group=ML_KEM_512,suite=TLS_AES_128_GCM_SHA256
+1798205389.679	T,pq,6,mlkem512+mldsa65@wolfssl,7,kg=0,enc=0,dec=0,sign=0,verify=0,pass=0,cb_cyc=73,lib_cyc=0
+1798205389.679	T,pqdbg,6,last_type=0,sub=0,lv=0,rc=0
+1798205389.881	T,hs,6,mlkem512+mldsa65@wolfssl,8,rc=0,err_c=0,err_s=0,cli_cyc=10024707,srv_cyc=6488604,c2s=955,s2c=9935,c2s_rec=2,s2c_rec=5,iters=2,heap_peak=102112,group=ML_KEM_512,suite=TLS_AES_128_GCM_SHA256
+1798205389.881	T,pq,6,mlkem512+mldsa65@wolfssl,8,kg=0,enc=0,dec=0,sign=0,verify=0,pass=0,cb_cyc=73,lib_cyc=0
+1798205389.881	T,pqdbg,6,last_type=0,sub=0,lv=0,rc=0
+1798205390.088	T,hs,6,mlkem512+mldsa65@wolfssl,9,rc=0,err_c=0,err_s=0,cli_cyc=10025479,srv_cyc=6488900,c2s=955,s2c=9935,c2s_rec=2,s2c_rec=5,iters=2,heap_peak=102112,group=ML_KEM_512,suite=TLS_AES_128_GCM_SHA256
+1798205390.088	T,pq,6,mlkem512+mldsa65@wolfssl,9,kg=0,enc=0,dec=0,sign=0,verify=0,pass=0,cb_cyc=73,lib_cyc=0
+1798205390.088	T,pqdbg,6,last_type=0,sub=0,lv=0,rc=0
+1798205390.088	T,cfg,6,mlkem512+mldsa65@wolfssl,stack_peak=1880
+1798205390.088	T,ctx,7,mlkem512+mldsa65@wolfssl_cb,rc=0,heap_after_ctx=13616
+1798205390.289	T,hs,7,mlkem512+mldsa65@wolfssl_cb,0,rc=0,err_c=0,err_s=0,cli_cyc=10083709,srv_cyc=10982327,c2s=955,s2c=9935,c2s_rec=2,s2c_rec=5,iters=2,heap_peak=102112,group=ML_KEM_512,suite=TLS_AES_128_GCM_SHA256
+1798205390.289	T,pq,7,mlkem512+mldsa65@wolfssl_cb,0,kg=0,enc=0,dec=0,sign=0,verify=0,pass=6,cb_cyc=10419,lib_cyc=0
+1798205390.289	T,pqdbg,7,last_type=23,sub=4294967295,lv=0,rc=4294967025
+1798205390.473	T,hs,7,mlkem512+mldsa65@wolfssl_cb,1,rc=0,err_c=0,err_s=0,cli_cyc=10083854,srv_cyc=9245747,c2s=955,s2c=9935,c2s_rec=2,s2c_rec=5,iters=2,heap_peak=102112,group=ML_KEM_512,suite=TLS_AES_128_GCM_SHA256
+1798205390.473	T,pq,7,mlkem512+mldsa65@wolfssl_cb,1,kg=0,enc=0,dec=0,sign=0,verify=0,pass=6,cb_cyc=10419,lib_cyc=0
+1798205390.473	T,pqdbg,7,last_type=23,sub=4294967295,lv=0,rc=4294967025
+1798205390.473	T,hs,7,mlkem512+mldsa65@wolfssl_cb,2,rc=0,err_c=0,err_s=0,cli_cyc=10083703,srv_cyc=10119922,c2s=955,s2c=9935,c2s_rec=2,s2c_rec=5,iters=2,heap_peak=102112,group=ML_KEM_512,suite=TLS_AES_128_GCM_SHA256
+1798205390.473	T,pq,7,mlkem512+mldsa65@wolfssl_cb,2,kg=0,enc=0,dec=0,sign=0,verify=0,pass=6,cb_cyc=10419,lib_cyc=0
+1798205390.678	T,pqdbg,7,last_type=23,sub=4294967295,lv=0,rc=4294967025
+1798205390.678	T,hs,7,mlkem512+mldsa65@wolfssl_cb,3,rc=0,err_c=0,err_s=0,cli_cyc=10083148,srv_cyc=7483395,c2s=955,s2c=9935,c2s_rec=2,s2c_rec=5,iters=2,heap_peak=102112,group=ML_KEM_512,suite=TLS_AES_128_GCM_SHA256
+1798205390.678	T,pq,7,mlkem512+mldsa65@wolfssl_cb,3,kg=0,enc=0,dec=0,sign=0,verify=0,pass=6,cb_cyc=10419,lib_cyc=0
+1798205390.678	T,pqdbg,7,last_type=23,sub=4294967295,lv=0,rc=4294967025
+1798205390.878	T,hs,7,mlkem512+mldsa65@wolfssl_cb,4,rc=0,err_c=0,err_s=0,cli_cyc=10083484,srv_cyc=7360222,c2s=955,s2c=9935,c2s_rec=2,s2c_rec=5,iters=2,heap_peak=102112,group=ML_KEM_512,suite=TLS_AES_128_GCM_SHA256
+1798205390.879	T,pq,7,mlkem512+mldsa65@wolfssl_cb,4,kg=0,enc=0,dec=0,sign=0,verify=0,pass=6,cb_cyc=10419,lib_cyc=0
+1798205390.879	T,pqdbg,7,last_type=23,sub=4294967295,lv=0,rc=4294967025
+1798205391.071	T,hs,7,mlkem512+mldsa65@wolfssl_cb,5,rc=0,err_c=0,err_s=0,cli_cyc=10083239,srv_cyc=8297200,c2s=955,s2c=9935,c2s_rec=2,s2c_rec=5,iters=2,heap_peak=102112,group=ML_KEM_512,suite=TLS_AES_128_GCM_SHA256
+1798205391.072	T,pq,7,mlkem512+mldsa65@wolfssl_cb,5,kg=0,enc=0,dec=0,sign=0,verify=0,pass=6,cb_cyc=10419,lib_cyc=0
+1798205391.072	T,pqdbg,7,last_type=23,sub=4294967295,lv=0,rc=4294967025
+1798205391.232	T,hs,7,mlkem512+mldsa65@wolfssl_cb,6,rc=0,err_c=0,err_s=0,cli_cyc=10082406,srv_cyc=7384226,c2s=955,s2c=9935,c2s_rec=2,s2c_rec=5,iters=2,heap_peak=102112,group=ML_KEM_512,suite=TLS_AES_128_GCM_SHA256
+1798205391.232	T,pq,7,mlkem512+mldsa65@wolfssl_cb,6,kg=0,enc=0,dec=0,sign=0,verify=0,pass=6,cb_cyc=10419,lib_cyc=0
+1798205391.232	T,pqdbg,7,last_type=23,sub=4294967295,lv=0,rc=4294967025
+1798205391.232	T,hs,7,mlkem512+mldsa65@wolfssl_cb,7,rc=0,err_c=0,err_s=0,cli_cyc=10083861,srv_cyc=6546735,c2s=955,s2c=9935,c2s_rec=2,s2c_rec=5,iters=2,heap_peak=102112,group=ML_KEM_512,suite=TLS_AES_128_GCM_SHA256
+1798205391.232	T,pq,7,mlkem512+mldsa65@wolfssl_cb,7,kg=0,enc=0,dec=0,sign=0,verify=0,pass=6,cb_cyc=10419,lib_cyc=0
+1798205391.438	T,pqdbg,7,last_type=23,sub=4294967295,lv=0,rc=4294967025
+1798205391.438	T,hs,7,mlkem512+mldsa65@wolfssl_cb,8,rc=0,err_c=0,err_s=0,cli_cyc=10111880,srv_cyc=10247606,c2s=955,s2c=9935,c2s_rec=2,s2c_rec=5,iters=2,heap_peak=102112,group=ML_KEM_512,suite=TLS_AES_128_GCM_SHA256
+1798205391.438	T,pq,7,mlkem512+mldsa65@wolfssl_cb,8,kg=0,enc=0,dec=0,sign=0,verify=0,pass=6,cb_cyc=10419,lib_cyc=0
+1798205391.438	T,pqdbg,7,last_type=23,sub=4294967295,lv=0,rc=4294967025
+1798205391.641	T,hs,7,mlkem512+mldsa65@wolfssl_cb,9,rc=0,err_c=0,err_s=0,cli_cyc=10084051,srv_cyc=9036151,c2s=955,s2c=9935,c2s_rec=2,s2c_rec=5,iters=2,heap_peak=102112,group=ML_KEM_512,suite=TLS_AES_128_GCM_SHA256
+1798205391.641	T,pq,7,mlkem512+mldsa65@wolfssl_cb,9,kg=0,enc=0,dec=0,sign=0,verify=0,pass=6,cb_cyc=10419,lib_cyc=0
+1798205391.641	T,pqdbg,7,last_type=23,sub=4294967295,lv=0,rc=4294967025
+1798205391.641	T,cfg,7,mlkem512+mldsa65@wolfssl_cb,stack_peak=1880
+1798205391.641	T,ctx,8,mlkem512+mldsa65@pqclean,rc=0,heap_after_ctx=13616
+1798205392.044	T,hs,8,mlkem512+mldsa65@pqclean,0,rc=0,err_c=0,err_s=0,cli_cyc=14311570,srv_cyc=21678666,c2s=955,s2c=9935,c2s_rec=2,s2c_rec=5,iters=2,heap_peak=107280,group=ML_KEM_512,suite=TLS_AES_128_GCM_SHA256
+1798205392.044	T,pq,8,mlkem512+mldsa65@pqclean,0,kg=1,enc=1,dec=1,sign=1,verify=2,pass=0,cb_cyc=31204507,lib_cyc=31036501
+1798205392.044	T,pqdbg,8,last_type=23,sub=4294967295,lv=1632,rc=0
+1798205392.246	T,hs,8,mlkem512+mldsa65@pqclean,1,rc=0,err_c=0,err_s=0,cli_cyc=14309603,srv_cyc=14999651,c2s=955,s2c=9935,c2s_rec=2,s2c_rec=5,iters=2,heap_peak=107280,group=ML_KEM_512,suite=TLS_AES_128_GCM_SHA256
+1798205392.246	T,pq,8,mlkem512+mldsa65@pqclean,1,kg=1,enc=1,dec=1,sign=1,verify=2,pass=0,cb_cyc=24523590,lib_cyc=24355584
+1798205392.246	T,pqdbg,8,last_type=23,sub=4294967295,lv=1632,rc=0
+1798205392.447	T,hs,8,mlkem512+mldsa65@pqclean,2,rc=0,err_c=0,err_s=0,cli_cyc=14309682,srv_cyc=18327873,c2s=955,s2c=9935,c2s_rec=2,s2c_rec=5,iters=2,heap_peak=107280,group=ML_KEM_512,suite=TLS_AES_128_GCM_SHA256
+1798205392.447	T,pq,8,mlkem512+mldsa65@pqclean,2,kg=1,enc=1,dec=1,sign=1,verify=2,pass=0,cb_cyc=27851947,lib_cyc=27683941
+1798205392.447	T,pqdbg,8,last_type=23,sub=4294967295,lv=1632,rc=0
+1798205392.652	T,hs,8,mlkem512+mldsa65@pqclean,3,rc=0,err_c=0,err_s=0,cli_cyc=14309839,srv_cyc=15307195,c2s=955,s2c=9935,c2s_rec=2,s2c_rec=5,iters=2,heap_peak=107280,group=ML_KEM_512,suite=TLS_AES_128_GCM_SHA256
+1798205392.652	T,pq,8,mlkem512+mldsa65@pqclean,3,kg=1,enc=1,dec=1,sign=1,verify=2,pass=0,cb_cyc=24831406,lib_cyc=24663400
+1798205392.652	T,pqdbg,8,last_type=23,sub=4294967295,lv=1632,rc=0
+1798205392.855	T,hs,8,mlkem512+mldsa65@pqclean,4,rc=0,err_c=0,err_s=0,cli_cyc=14310509,srv_cyc=9347766,c2s=955,s2c=9935,c2s_rec=2,s2c_rec=5,iters=2,heap_peak=107280,group=ML_KEM_512,suite=TLS_AES_128_GCM_SHA256
+1798205392.855	T,pq,8,mlkem512+mldsa65@pqclean,4,kg=1,enc=1,dec=1,sign=1,verify=2,pass=0,cb_cyc=18872691,lib_cyc=18704685
+1798205392.855	T,pqdbg,8,last_type=23,sub=4294967295,lv=1632,rc=0
+1798205393.060	T,hs,8,mlkem512+mldsa65@pqclean,5,rc=0,err_c=0,err_s=0,cli_cyc=14309968,srv_cyc=13329704,c2s=955,s2c=9935,c2s_rec=2,s2c_rec=5,iters=2,heap_peak=107280,group=ML_KEM_512,suite=TLS_AES_128_GCM_SHA256
+1798205393.060	T,pq,8,mlkem512+mldsa65@pqclean,5,kg=1,enc=1,dec=1,sign=1,verify=2,pass=0,cb_cyc=22854112,lib_cyc=22686106
+1798205393.060	T,pqdbg,8,last_type=23,sub=4294967295,lv=1632,rc=0
+1798205393.263	T,hs,8,mlkem512+mldsa65@pqclean,6,rc=0,err_c=0,err_s=0,cli_cyc=14309729,srv_cyc=22630692,c2s=955,s2c=9935,c2s_rec=2,s2c_rec=5,iters=2,heap_peak=107280,group=ML_KEM_512,suite=TLS_AES_128_GCM_SHA256
+1798205393.264	T,pq,8,mlkem512+mldsa65@pqclean,6,kg=1,enc=1,dec=1,sign=1,verify=2,pass=0,cb_cyc=32154754,lib_cyc=31986748
+1798205393.465	T,pqdbg,8,last_type=23,sub=4294967295,lv=1632,rc=0
+1798205393.667	T,hs,8,mlkem512+mldsa65@pqclean,7,rc=0,err_c=0,err_s=0,cli_cyc=14310023,srv_cyc=16343542,c2s=955,s2c=9935,c2s_rec=2,s2c_rec=5,iters=2,heap_peak=107280,group=ML_KEM_512,suite=TLS_AES_128_GCM_SHA256
+1798205393.667	T,pq,8,mlkem512+mldsa65@pqclean,7,kg=1,enc=1,dec=1,sign=1,verify=2,pass=0,cb_cyc=25868002,lib_cyc=25699996
+1798205393.667	T,pqdbg,8,last_type=23,sub=4294967295,lv=1632,rc=0
+1798205393.870	T,hs,8,mlkem512+mldsa65@pqclean,8,rc=0,err_c=0,err_s=0,cli_cyc=14310127,srv_cyc=11021975,c2s=955,s2c=9935,c2s_rec=2,s2c_rec=5,iters=2,heap_peak=107280,group=ML_KEM_512,suite=TLS_AES_128_GCM_SHA256
+1798205393.870	T,pq,8,mlkem512+mldsa65@pqclean,8,kg=1,enc=1,dec=1,sign=1,verify=2,pass=0,cb_cyc=20546479,lib_cyc=20378473
+1798205393.870	T,pqdbg,8,last_type=23,sub=4294967295,lv=1632,rc=0
+1798205394.048	T,hs,8,mlkem512+mldsa65@pqclean,9,rc=0,err_c=0,err_s=0,cli_cyc=14309976,srv_cyc=9347573,c2s=955,s2c=9935,c2s_rec=2,s2c_rec=5,iters=2,heap_peak=107280,group=ML_KEM_512,suite=TLS_AES_128_GCM_SHA256
+1798205394.048	T,pq,8,mlkem512+mldsa65@pqclean,9,kg=1,enc=1,dec=1,sign=1,verify=2,pass=0,cb_cyc=18871989,lib_cyc=18703983
+1798205394.048	T,pqdbg,8,last_type=23,sub=4294967295,lv=1632,rc=0
+1798205394.048	T,cfg,8,mlkem512+mldsa65@pqclean,stack_peak=1524
+1798205394.048	T,ctx,9,mlkem512+mldsa65@pqm4,rc=0,heap_after_ctx=13616
+1798205394.207	T,hs,9,mlkem512+mldsa65@pqm4,0,rc=0,err_c=0,err_s=0,cli_cyc=9511300,srv_cyc=9504595,c2s=955,s2c=9935,c2s_rec=2,s2c_rec=5,iters=2,heap_peak=107056,group=ML_KEM_512,suite=TLS_AES_128_GCM_SHA256
+1798205394.207	T,pq,9,mlkem512+mldsa65@pqm4,0,kg=1,enc=1,dec=1,sign=1,verify=2,pass=0,cb_cyc=14224353,lib_cyc=14055869
+1798205394.207	T,pqdbg,9,last_type=23,sub=4294967295,lv=1632,rc=0
+1798205394.207	T,hs,9,mlkem512+mldsa65@pqm4,1,rc=0,err_c=0,err_s=0,cli_cyc=9511029,srv_cyc=6834851,c2s=955,s2c=9935,c2s_rec=2,s2c_rec=5,iters=2,heap_peak=107056,group=ML_KEM_512,suite=TLS_AES_128_GCM_SHA256
+1798205394.411	T,pq,9,mlkem512+mldsa65@pqm4,1,kg=1,enc=1,dec=1,sign=1,verify=2,pass=0,cb_cyc=11554325,lib_cyc=11385841
+1798205394.411	T,pqdbg,9,last_type=23,sub=4294967295,lv=1632,rc=0
+1798205394.412	T,hs,9,mlkem512+mldsa65@pqm4,2,rc=0,err_c=0,err_s=0,cli_cyc=9511312,srv_cyc=11367998,c2s=955,s2c=9935,c2s_rec=2,s2c_rec=5,iters=2,heap_peak=107056,group=ML_KEM_512,suite=TLS_AES_128_GCM_SHA256
+1798205394.413	T,pq,9,mlkem512+mldsa65@pqm4,2,kg=1,enc=1,dec=1,sign=1,verify=2,pass=0,cb_cyc=16087743,lib_cyc=15919259
+1798205394.413	T,pqdbg,9,last_type=23,sub=4294967295,lv=1632,rc=0
+1798205394.614	T,hs,9,mlkem512+mldsa65@pqm4,3,rc=0,err_c=0,err_s=0,cli_cyc=9512039,srv_cyc=8621994,c2s=955,s2c=9935,c2s_rec=2,s2c_rec=5,iters=2,heap_peak=107056,group=ML_KEM_512,suite=TLS_AES_128_GCM_SHA256
+1798205394.614	T,pq,9,mlkem512+mldsa65@pqm4,3,kg=1,enc=1,dec=1,sign=1,verify=2,pass=0,cb_cyc=13342474,lib_cyc=13173990
+1798205394.614	T,pqdbg,9,last_type=23,sub=4294967295,lv=1632,rc=0
+1798205394.816	T,hs,9,mlkem512+mldsa65@pqm4,4,rc=0,err_c=0,err_s=0,cli_cyc=9511166,srv_cyc=6803316,c2s=955,s2c=9935,c2s_rec=2,s2c_rec=5,iters=2,heap_peak=107056,group=ML_KEM_512,suite=TLS_AES_128_GCM_SHA256
+1798205394.816	T,pq,9,mlkem512+mldsa65@pqm4,4,kg=1,enc=1,dec=1,sign=1,verify=2,pass=0,cb_cyc=11522945,lib_cyc=11354461
+1798205394.816	T,pqdbg,9,last_type=23,sub=4294967295,lv=1632,rc=0
+1798205394.969	T,hs,9,mlkem512+mldsa65@pqm4,5,rc=0,err_c=0,err_s=0,cli_cyc=9510440,srv_cyc=6795687,c2s=955,s2c=9935,c2s_rec=2,s2c_rec=5,iters=2,heap_peak=107056,group=ML_KEM_512,suite=TLS_AES_128_GCM_SHA256
+1798205394.969	T,pq,9,mlkem512+mldsa65@pqm4,5,kg=1,enc=1,dec=1,sign=1,verify=2,pass=0,cb_cyc=11514498,lib_cyc=11346014
+1798205394.969	T,pqdbg,9,last_type=23,sub=4294967295,lv=1632,rc=0
+1798205394.969	T,hs,9,mlkem512+mldsa65@pqm4,6,rc=0,err_c=0,err_s=0,cli_cyc=9511683,srv_cyc=5990502,c2s=955,s2c=9935,c2s_rec=2,s2c_rec=5,iters=2,heap_peak=107056,group=ML_KEM_512,suite=TLS_AES_128_GCM_SHA256
+1798205394.969	T,pq,9,mlkem512+mldsa65@pqm4,6,kg=1,enc=1,dec=1,sign=1,verify=2,pass=0,cb_cyc=10710669,lib_cyc=10542185
+1798205395.172	T,pqdbg,9,last_type=23,sub=4294967295,lv=1632,rc=0
+1798205395.172	T,hs,9,mlkem512+mldsa65@pqm4,7,rc=0,err_c=0,err_s=0,cli_cyc=9511288,srv_cyc=5990161,c2s=955,s2c=9935,c2s_rec=2,s2c_rec=5,iters=2,heap_peak=107056,group=ML_KEM_512,suite=TLS_AES_128_GCM_SHA256
+1798205395.172	T,pq,9,mlkem512+mldsa65@pqm4,7,kg=1,enc=1,dec=1,sign=1,verify=2,pass=0,cb_cyc=10709873,lib_cyc=10541389
+1798205395.172	T,pqdbg,9,last_type=23,sub=4294967295,lv=1632,rc=0
+1798205395.375	T,hs,9,mlkem512+mldsa65@pqm4,8,rc=0,err_c=0,err_s=0,cli_cyc=9563430,srv_cyc=6991272,c2s=955,s2c=9935,c2s_rec=2,s2c_rec=5,iters=2,heap_peak=107056,group=ML_KEM_512,suite=TLS_AES_128_GCM_SHA256
+1798205395.375	T,pq,9,mlkem512+mldsa65@pqm4,8,kg=1,enc=1,dec=1,sign=1,verify=2,pass=0,cb_cyc=11763120,lib_cyc=11594636
+1798205395.375	T,pqdbg,9,last_type=23,sub=4294967295,lv=1632,rc=0
+1798205395.578	T,hs,9,mlkem512+mldsa65@pqm4,9,rc=0,err_c=0,err_s=0,cli_cyc=9511030,srv_cyc=6834163,c2s=955,s2c=9935,c2s_rec=2,s2c_rec=5,iters=2,heap_peak=107056,group=ML_KEM_512,suite=TLS_AES_128_GCM_SHA256
+1798205395.578	T,pq,9,mlkem512+mldsa65@pqm4,9,kg=1,enc=1,dec=1,sign=1,verify=2,pass=0,cb_cyc=11553603,lib_cyc=11385119
+1798205395.578	T,pqdbg,9,last_type=23,sub=4294967295,lv=1632,rc=0
+1798205395.578	T,cfg,9,mlkem512+mldsa65@pqm4,stack_peak=1524
+1798205395.578	T,ctx,10,mlkem512+mldsa87@wolfssl,rc=0,heap_after_ctx=17088
+1798205395.781	T,hs,10,mlkem512+mldsa87@wolfssl,0,rc=0,err_c=0,err_s=0,cli_cyc=15162638,srv_cyc=9516415,c2s=955,s2c=13211,c2s_rec=2,s2c_rec=5,iters=2,heap_peak=146432,group=ML_KEM_512,suite=TLS_AES_128_GCM_SHA256
+1798205395.781	T,pq,10,mlkem512+mldsa87@wolfssl,0,kg=0,enc=0,dec=0,sign=0,verify=0,pass=0,cb_cyc=73,lib_cyc=0
+1798205395.781	T,pqdbg,10,last_type=0,sub=0,lv=0,rc=0
+1798205395.984	T,hs,10,mlkem512+mldsa87@wolfssl,1,rc=0,err_c=0,err_s=0,cli_cyc=15134831,srv_cyc=19405575,c2s=955,s2c=13211,c2s_rec=2,s2c_rec=5,iters=2,heap_peak=146432,group=ML_KEM_512,suite=TLS_AES_128_GCM_SHA256
+1798205395.984	T,pq,10,mlkem512+mldsa87@wolfssl,1,kg=0,enc=0,dec=0,sign=0,verify=0,pass=0,cb_cyc=73,lib_cyc=0
+1798205395.984	T,pqdbg,10,last_type=0,sub=0,lv=0,rc=0
+1798205396.186	T,hs,10,mlkem512+mldsa87@wolfssl,2,rc=0,err_c=0,err_s=0,cli_cyc=15134172,srv_cyc=12931421,c2s=955,s2c=13211,c2s_rec=2,s2c_rec=5,iters=2,heap_peak=146432,group=ML_KEM_512,suite=TLS_AES_128_GCM_SHA256
+1798205396.187	T,pq,10,mlkem512+mldsa87@wolfssl,2,kg=0,enc=0,dec=0,sign=0,verify=0,pass=0,cb_cyc=73,lib_cyc=0
+1798205396.187	T,pqdbg,10,last_type=0,sub=0,lv=0,rc=0
+1798205396.388	T,hs,10,mlkem512+mldsa87@wolfssl,3,rc=0,err_c=0,err_s=0,cli_cyc=15134594,srv_cyc=14336537,c2s=955,s2c=13211,c2s_rec=2,s2c_rec=5,iters=2,heap_peak=146432,group=ML_KEM_512,suite=TLS_AES_128_GCM_SHA256
+1798205396.388	T,pq,10,mlkem512+mldsa87@wolfssl,3,kg=0,enc=0,dec=0,sign=0,verify=0,pass=0,cb_cyc=73,lib_cyc=0
+1798205396.388	T,pqdbg,10,last_type=0,sub=0,lv=0,rc=0
+1798205396.592	T,hs,10,mlkem512+mldsa87@wolfssl,4,rc=0,err_c=0,err_s=0,cli_cyc=15135165,srv_cyc=12007711,c2s=955,s2c=13211,c2s_rec=2,s2c_rec=5,iters=2,heap_peak=146432,group=ML_KEM_512,suite=TLS_AES_128_GCM_SHA256
+1798205396.592	T,pq,10,mlkem512+mldsa87@wolfssl,4,kg=0,enc=0,dec=0,sign=0,verify=0,pass=0,cb_cyc=73,lib_cyc=0
+1798205396.592	T,pqdbg,10,last_type=0,sub=0,lv=0,rc=0
+1798205396.795	T,hs,10,mlkem512+mldsa87@wolfssl,5,rc=0,err_c=0,err_s=0,cli_cyc=15134588,srv_cyc=10653196,c2s=955,s2c=13211,c2s_rec=2,s2c_rec=5,iters=2,heap_peak=146432,group=ML_KEM_512,suite=TLS_AES_128_GCM_SHA256
+1798205396.795	T,pq,10,mlkem512+mldsa87@wolfssl,5,kg=0,enc=0,dec=0,sign=0,verify=0,pass=0,cb_cyc=73,lib_cyc=0
+1798205396.795	T,pqdbg,10,last_type=0,sub=0,lv=0,rc=0
+1798205396.998	T,hs,10,mlkem512+mldsa87@wolfssl,6,rc=0,err_c=0,err_s=0,cli_cyc=15135419,srv_cyc=9502503,c2s=955,s2c=13211,c2s_rec=2,s2c_rec=5,iters=2,heap_peak=146432,group=ML_KEM_512,suite=TLS_AES_128_GCM_SHA256
+1798205396.999	T,pq,10,mlkem512+mldsa87@wolfssl,6,kg=0,enc=0,dec=0,sign=0,verify=0,pass=0,cb_cyc=73,lib_cyc=0
+1798205396.999	T,pqdbg,10,last_type=0,sub=0,lv=0,rc=0
+1798205397.201	T,hs,10,mlkem512+mldsa87@wolfssl,7,rc=0,err_c=0,err_s=0,cli_cyc=15133743,srv_cyc=9502240,c2s=955,s2c=13211,c2s_rec=2,s2c_rec=5,iters=2,heap_peak=146432,group=ML_KEM_512,suite=TLS_AES_128_GCM_SHA256
+1798205397.201	T,pq,10,mlkem512+mldsa87@wolfssl,7,kg=0,enc=0,dec=0,sign=0,verify=0,pass=0,cb_cyc=73,lib_cyc=0
+1798205397.201	T,pqdbg,10,last_type=0,sub=0,lv=0,rc=0
+1798205397.403	T,hs,10,mlkem512+mldsa87@wolfssl,8,rc=0,err_c=0,err_s=0,cli_cyc=15135023,srv_cyc=9502322,c2s=955,s2c=13211,c2s_rec=2,s2c_rec=5,iters=2,heap_peak=146432,group=ML_KEM_512,suite=TLS_AES_128_GCM_SHA256
+1798205397.403	T,pq,10,mlkem512+mldsa87@wolfssl,8,kg=0,enc=0,dec=0,sign=0,verify=0,pass=0,cb_cyc=73,lib_cyc=0
+1798205397.403	T,pqdbg,10,last_type=0,sub=0,lv=0,rc=0
+1798205397.607	T,hs,10,mlkem512+mldsa87@wolfssl,9,rc=0,err_c=0,err_s=0,cli_cyc=15134803,srv_cyc=10832725,c2s=955,s2c=13211,c2s_rec=2,s2c_rec=5,iters=2,heap_peak=146432,group=ML_KEM_512,suite=TLS_AES_128_GCM_SHA256
+1798205397.607	T,pq,10,mlkem512+mldsa87@wolfssl,9,kg=0,enc=0,dec=0,sign=0,verify=0,pass=0,cb_cyc=73,lib_cyc=0
+1798205397.607	T,pqdbg,10,last_type=0,sub=0,lv=0,rc=0
+1798205397.607	T,cfg,10,mlkem512+mldsa87@wolfssl,stack_peak=1880
+1798205397.607	T,ctx,11,mlkem512+mldsa87@wolfssl_cb,rc=0,heap_after_ctx=17088
+1798205397.810	T,hs,11,mlkem512+mldsa87@wolfssl_cb,0,rc=0,err_c=0,err_s=0,cli_cyc=15192136,srv_cyc=15985267,c2s=955,s2c=13211,c2s_rec=2,s2c_rec=5,iters=2,heap_peak=146432,group=ML_KEM_512,suite=TLS_AES_128_GCM_SHA256
+1798205397.810	T,pq,11,mlkem512+mldsa87@wolfssl_cb,0,kg=0,enc=0,dec=0,sign=0,verify=0,pass=6,cb_cyc=10398,lib_cyc=0
+1798205397.810	T,pqdbg,11,last_type=23,sub=4294967295,lv=0,rc=4294967025
+1798205398.014	T,hs,11,mlkem512+mldsa87@wolfssl_cb,1,rc=0,err_c=0,err_s=0,cli_cyc=15192825,srv_cyc=11000189,c2s=955,s2c=13211,c2s_rec=2,s2c_rec=5,iters=2,heap_peak=146432,group=ML_KEM_512,suite=TLS_AES_128_GCM_SHA256
+1798205398.014	T,pq,11,mlkem512+mldsa87@wolfssl_cb,1,kg=0,enc=0,dec=0,sign=0,verify=0,pass=6,cb_cyc=10398,lib_cyc=0
+1798205398.014	T,pqdbg,11,last_type=23,sub=4294967295,lv=0,rc=4294967025
+1798205398.219	T,hs,11,mlkem512+mldsa87@wolfssl_cb,2,rc=0,err_c=0,err_s=0,cli_cyc=15192891,srv_cyc=9560241,c2s=955,s2c=13211,c2s_rec=2,s2c_rec=5,iters=2,heap_peak=146432,group=ML_KEM_512,suite=TLS_AES_128_GCM_SHA256
+1798205398.219	T,pq,11,mlkem512+mldsa87@wolfssl_cb,2,kg=0,enc=0,dec=0,sign=0,verify=0,pass=6,cb_cyc=10398,lib_cyc=0
+1798205398.219	T,pqdbg,11,last_type=23,sub=4294967295,lv=0,rc=4294967025
+1798205398.422	T,hs,11,mlkem512+mldsa87@wolfssl_cb,3,rc=0,err_c=0,err_s=0,cli_cyc=15191839,srv_cyc=9560328,c2s=955,s2c=13211,c2s_rec=2,s2c_rec=5,iters=2,heap_peak=146432,group=ML_KEM_512,suite=TLS_AES_128_GCM_SHA256
+1798205398.422	T,pq,11,mlkem512+mldsa87@wolfssl_cb,3,kg=0,enc=0,dec=0,sign=0,verify=0,pass=6,cb_cyc=10398,lib_cyc=0
+1798205398.422	T,pqdbg,11,last_type=23,sub=4294967295,lv=0,rc=4294967025
+1798205398.626	T,hs,11,mlkem512+mldsa87@wolfssl_cb,4,rc=0,err_c=0,err_s=0,cli_cyc=15192221,srv_cyc=10889827,c2s=955,s2c=13211,c2s_rec=2,s2c_rec=5,iters=2,heap_peak=146432,group=ML_KEM_512,suite=TLS_AES_128_GCM_SHA256
+1798205398.626	T,pq,11,mlkem512+mldsa87@wolfssl_cb,4,kg=0,enc=0,dec=0,sign=0,verify=0,pass=6,cb_cyc=10398,lib_cyc=0
+1798205398.626	T,pqdbg,11,last_type=23,sub=4294967295,lv=0,rc=4294967025
+1798205398.828	T,hs,11,mlkem512+mldsa87@wolfssl_cb,5,rc=0,err_c=0,err_s=0,cli_cyc=15192699,srv_cyc=11888029,c2s=955,s2c=13211,c2s_rec=2,s2c_rec=5,iters=2,heap_peak=146432,group=ML_KEM_512,suite=TLS_AES_128_GCM_SHA256
+1798205398.828	T,pq,11,mlkem512+mldsa87@wolfssl_cb,5,kg=0,enc=0,dec=0,sign=0,verify=0,pass=6,cb_cyc=10398,lib_cyc=0
+1798205399.029	T,pqdbg,11,last_type=23,sub=4294967295,lv=0,rc=4294967025
+1798205399.029	T,hs,11,mlkem512+mldsa87@wolfssl_cb,6,rc=0,err_c=0,err_s=0,cli_cyc=15192899,srv_cyc=10862243,c2s=955,s2c=13211,c2s_rec=2,s2c_rec=5,iters=2,heap_peak=146432,group=ML_KEM_512,suite=TLS_AES_128_GCM_SHA256
+1798205399.232	T,pq,11,mlkem512+mldsa87@wolfssl_cb,6,kg=0,enc=0,dec=0,sign=0,verify=0,pass=6,cb_cyc=10398,lib_cyc=0
+1798205399.232	T,pqdbg,11,last_type=23,sub=4294967295,lv=0,rc=4294967025
+1798205399.437	T,hs,11,mlkem512+mldsa87@wolfssl_cb,7,rc=0,err_c=0,err_s=0,cli_cyc=15192314,srv_cyc=12043501,c2s=955,s2c=13211,c2s_rec=2,s2c_rec=5,iters=2,heap_peak=146432,group=ML_KEM_512,suite=TLS_AES_128_GCM_SHA256
+1798205399.437	T,pq,11,mlkem512+mldsa87@wolfssl_cb,7,kg=0,enc=0,dec=0,sign=0,verify=0,pass=6,cb_cyc=10398,lib_cyc=0
+1798205399.437	T,pqdbg,11,last_type=23,sub=4294967295,lv=0,rc=4294967025
+1798205399.638	T,hs,11,mlkem512+mldsa87@wolfssl_cb,8,rc=0,err_c=0,err_s=0,cli_cyc=15192612,srv_cyc=18892931,c2s=955,s2c=13211,c2s_rec=2,s2c_rec=5,iters=2,heap_peak=146432,group=ML_KEM_512,suite=TLS_AES_128_GCM_SHA256
+1798205399.638	T,pq,11,mlkem512+mldsa87@wolfssl_cb,8,kg=0,enc=0,dec=0,sign=0,verify=0,pass=6,cb_cyc=10398,lib_cyc=0
+1798205399.638	T,pqdbg,11,last_type=23,sub=4294967295,lv=0,rc=4294967025
+1798205399.839	T,hs,11,mlkem512+mldsa87@wolfssl_cb,9,rc=0,err_c=0,err_s=0,cli_cyc=15192934,srv_cyc=14241778,c2s=955,s2c=13211,c2s_rec=2,s2c_rec=5,iters=2,heap_peak=146432,group=ML_KEM_512,suite=TLS_AES_128_GCM_SHA256
+1798205399.839	T,pq,11,mlkem512+mldsa87@wolfssl_cb,9,kg=0,enc=0,dec=0,sign=0,verify=0,pass=6,cb_cyc=10398,lib_cyc=0
+1798205399.839	T,pqdbg,11,last_type=23,sub=4294967295,lv=0,rc=4294967025
+1798205399.839	T,cfg,11,mlkem512+mldsa87@wolfssl_cb,stack_peak=1880
+1798205399.839	T,ctx,12,mlkem512+mldsa87@pqclean,rc=0,heap_after_ctx=17088
+1798205400.043	T,hs,12,mlkem512+mldsa87@pqclean,0,rc=0,err_c=0,err_s=0,cli_cyc=21671457,srv_cyc=13739191,c2s=955,s2c=13211,c2s_rec=2,s2c_rec=5,iters=2,heap_peak=151600,group=ML_KEM_512,suite=TLS_AES_128_GCM_SHA256
+1798205400.043	T,pq,12,mlkem512+mldsa87@pqclean,0,kg=1,enc=1,dec=1,sign=1,verify=2,pass=0,cb_cyc=29563749,lib_cyc=29394212
+1798205400.043	T,pqdbg,12,last_type=23,sub=4294967295,lv=1632,rc=0
+1798205400.449	T,hs,12,mlkem512+mldsa87@pqclean,1,rc=0,err_c=0,err_s=0,cli_cyc=21671781,srv_cyc=32563355,c2s=955,s2c=13211,c2s_rec=2,s2c_rec=5,iters=2,heap_peak=151600,group=ML_KEM_512,suite=TLS_AES_128_GCM_SHA256
+1798205400.450	T,pq,12,mlkem512+mldsa87@pqclean,1,kg=1,enc=1,dec=1,sign=1,verify=2,pass=0,cb_cyc=48388350,lib_cyc=48218813
+1798205400.450	T,pqdbg,12,last_type=23,sub=4294967295,lv=1632,rc=0
+1798205400.856	T,pqlib,init_rc=0
+1798205400.856	T,boot,core_hz=150000000,wolfssl=5.9.2,math=pq_ref+sp_ecc,energy=0,n_cfg=38,reps=10,pool=188416,init_rc=1
+1798205400.856	T,ctx,0,x25519+ecdsa_p256@wolfssl,rc=0,heap_after_ctx=2864
+1798205405.103	M,boot,core_hz=150000000,n_ops=60,wolf_asm=0,set=0,burst_s=2,rng_rc=0
+1798205405.305	M,xcheck,mlkem512_wolf_self,fail=0/20,rc=0
+1798205405.714	M,xcheck,mlkem512_wolf_kp_pqclean_enc,fail=0/20,rc=0
+1798205405.918	M,xcheck,mlkem512_pqclean_kp_wolf_enc,fail=0/20,rc=0
+1798205406.119	M,xcheck,mlkem512_pqm4_kp_wolf_enc,fail=0/20,rc=0
+1798205406.522	M,xcheck,mlkem512_wolf_kp_pqm4_enc,fail=0/20,rc=0
+1798205406.726	M,xcheck,mlkem512_pqm4_kp_pqclean_enc,fail=0/20,rc=0
+1798205407.134	M,xcheck,mlkem512_pqclean_kp_pqm4_enc,fail=0/20,rc=0
+1798205407.537	M,xcheck,mlkem768_wolf_self,fail=0/20,rc=0
+1798205407.945	M,xcheck,mlkem768_wolf_kp_pqclean_enc,fail=0/20,rc=0
+1798205408.550	M,xcheck,mlkem768_pqclean_kp_wolf_enc,fail=0/20,rc=0
+1798205408.957	M,xcheck,mlkem768_pqm4_kp_wolf_enc,fail=0/20,rc=0
+1798205409.364	M,xcheck,mlkem768_wolf_kp_pqm4_enc,fail=0/20,rc=0
+1798205409.783	M,xcheck,mlkem768_pqm4_kp_pqclean_enc,fail=0/20,rc=0
+1798205410.393	M,xcheck,mlkem768_pqclean_kp_pqm4_enc,fail=0/20,rc=0
+1798205411.000	M,xcheck,mlkem1024_wolf_self,fail=0/20,rc=0
+1798205411.813	M,xcheck,mlkem1024_wolf_kp_pqclean_enc,fail=0/20,rc=0
+1798205412.623	M,xcheck,mlkem1024_pqclean_kp_wolf_enc,fail=0/20,rc=0
+1798205413.231	M,xcheck,mlkem1024_pqm4_kp_wolf_enc,fail=0/20,rc=0
+1798205413.851	M,xcheck,mlkem1024_wolf_kp_pqm4_enc,fail=0/20,rc=0
+1798205414.460	M,xcheck,mlkem1024_pqm4_kp_pqclean_enc,fail=0/20,rc=0
+1798205415.275	M,xcheck,mlkem1024_pqclean_kp_pqm4_enc,fail=0/20,rc=0
+1798205416.690	M,xcheck,mldsa44_wolf_sign_pqclean_verify,fail=0/20,rc=0
+1798205418.712	M,xcheck,mldsa44_pqclean_sign_wolf_verify,fail=0/20,rc=0
+1798205419.724	M,xcheck,mldsa44_pqm4_sign_wolf_verify,fail=0/20,rc=0
+1798205420.937	M,xcheck,mldsa44_pqm4_sign_pqclean_verify,fail=0/20,rc=0
+1798205422.569	M,xcheck,mldsa44_pqclean_sign_pqm4_verify,fail=0/20,rc=0
+1798205424.797	M,xcheck,mldsa65_wolf_sign_pqclean_verify,fail=0/20,rc=0
+1798205427.833	M,xcheck,mldsa65_pqclean_sign_wolf_verify,fail=0/20,rc=0
+1798205429.652	M,xcheck,mldsa65_pqm4_sign_wolf_verify,fail=0/20,rc=0
+1798205431.472	M,xcheck,mldsa65_pqm4_sign_pqclean_verify,fail=0/20,rc=0
+1798205434.309	M,xcheck,mldsa65_pqclean_sign_pqm4_verify,fail=0/20,rc=0
+1798205437.759	M,xcheck,mldsa87_wolf_sign_pqclean_verify,fail=0/20,rc=0
+1798205441.826	M,xcheck,mldsa87_pqclean_sign_wolf_verify,fail=0/20,rc=0
+1798205444.267	M,xcheck,mldsa87_pqm4_sign_wolf_verify,fail=0/20,rc=0
+1798205447.511	M,xcheck,mldsa87_pqm4_sign_pqclean_verify,fail=0/20,rc=0
+1798205451.772	M,xcheck,mldsa87_pqclean_sign_pqm4_verify,fail=0/20,rc=0
+1798205454.228	M,op,1,0,wolf_mlkem512_keypair,ops=450,cycles=300367428,min=666506,max=685323,sd=2527,stack=5864,heap=3616,rc=0,chk=f62b7a5e
+1798205457.888	M,op,1,1,wolf_mlkem512_encaps,ops=520,cycles=300325837,min=577518,max=577839,sd=14,stack=1024,heap=7200,rc=0,chk=4d75d4f7
+1798205461.332	M,op,1,2,wolf_mlkem512_decaps,ops=394,cycles=300383038,min=762361,max=762935,sd=28,stack=1000,heap=7984,rc=0,chk=46f4f718
+1798205464.984	M,op,1,3,wolf_mlkem768_keypair,ops=281,cycles=301007928,min=1068944,max=1105552,sd=5151,stack=6032,heap=6688,rc=0,chk=8ccd2bbc
+1798205468.435	M,op,1,4,wolf_mlkem768_encaps,ops=310,cycles=300319055,min=968739,max=969068,sd=18,stack=1024,heap=11296,rc=0,chk=e0b8c3ed
+1798205472.089	M,op,1,5,wolf_mlkem768_decaps,ops=243,cycles=300406178,min=1236206,max=1236777,sd=36,stack=1000,heap=12400,rc=0,chk=49cf048a
+1798205475.552	M,op,1,6,wolf_mlkem1024_keypair,ops=179,cycles=300709654,min=1676590,max=1713712,sd=6190,stack=6032,heap=10784,rc=0,chk=1f32e1ea
+1798205479.196	M,op,1,7,wolf_mlkem1024_encaps,ops=191,cycles=300010374,min=1570667,max=1570714,sd=2,stack=1024,heap=16416,rc=0,chk=6a522a03
+1798205482.644	M,op,1,8,wolf_mlkem1024_decaps,ops=157,cycles=301666845,min=1921412,max=1921690,sd=22,stack=1000,heap=18000,rc=0,chk=a920e6e5
+1798205486.286	M,op,1,9,wolf_mldsa44_keygen,ops=137,cycles=300719970,min=2194642,max=2195974,sd=155,stack=8656,heap=29552,rc=0,chk=cf2efa8b
+1798205489.733	M,op,1,10,wolf_mldsa44_sign,ops=49,cycles=302783131,min=2802377,max=16397999,sd=3004986,stack=872,heap=51392,rc=0,chk=c6a13f4f
+1798205493.385	M,op,1,11,wolf_mldsa44_verify,ops=140,cycles=300214910,min=2144351,max=2145765,sd=119,stack=784,heap=30576,rc=0,chk=       0
+1798205496.852	M,op,1,12,wolf_mldsa65_keygen,ops=80,cycles=303090058,min=3787411,max=3790043,sd=546,stack=8656,heap=49008,rc=0,chk=d45ac362
+1798205500.524	M,op,1,13,wolf_mldsa65_sign,ops=35,cycles=305530328,min=4500984,max=24089959,sd=4988186,stack=872,heap=79040,rc=0,chk=9f2f0aa9
+1798205504.172	M,op,1,14,wolf_mldsa65_verify,ops=83,cycles=302897706,min=3649324,max=3650549,sd=133,stack=784,heap=50032,rc=0,chk=       0
+1798205507.622	M,op,1,15,wolf_mldsa87_keygen,ops=47,cycles=305747077,min=6504791,max=6506103,sd=222,stack=8656,heap=81776,rc=0,chk=65ddcf74
+1798205511.279	M,op,1,16,wolf_mldsa87_sign,ops=28,cycles=300263633,min=7491123,max=18328843,sd=2958119,stack=872,heap=122048,rc=0,chk=a44c68fd
+1798205514.926	M,op,1,17,wolf_mldsa87_verify,ops=48,cycles=303666250,min=6326319,max=6327753,sd=204,stack=784,heap=82800,rc=0,chk=       0
+1798205518.380	M,op,1,18,pqclean_mlkem512_keypair,ops=377,cycles=300494170,min=795744,max=815668,sd=3473,stack=6184,heap=224,rc=0,chk=8d8e963b
+1798205522.045	M,op,1,19,pqclean_mlkem512_encaps,ops=328,cycles=300475841,min=916063,max=916657,sd=32,stack=8816,heap=224,rc=0,chk=64d33d07
+1798205525.505	M,op,1,20,pqclean_mlkem512_decaps,ops=273,cycles=300612926,min=1101113,max=1101716,sd=36,stack=9568,heap=224,rc=0,chk=85268ab0
+1798205529.159	M,op,1,21,pqclean_mlkem768_keypair,ops=228,cycles=300242078,min=1315048,max=1335286,sd=4422,stack=10288,heap=224,rc=0,chk=ccc807bd
+1798205532.601	M,op,1,22,pqclean_mlkem768_encaps,ops=200,cycles=300694949,min=1503452,max=1503978,sd=37,stack=13424,heap=224,rc=0,chk=b68ec683
+1798205536.251	M,op,1,23,pqclean_mlkem768_decaps,ops=172,cycles=300601438,min=1747649,max=1748116,sd=35,stack=14496,heap=224,rc=0,chk=70a9fb28
+1798205539.693	M,op,1,24,pqclean_mlkem1024_keypair,ops=145,cycles=301003617,min=2072445,max=2093476,sd=6136,stack=15416,heap=224,rc=0,chk=9300fe74
+1798205543.329	M,op,1,25,pqclean_mlkem1024_encaps,ops=131,cycles=300577798,min=2294463,max=2294965,sd=43,stack=19064,heap=224,rc=0,chk=bc780b3a
+1798205546.803	M,op,1,26,pqclean_mlkem1024_decaps,ops=116,cycles=302254390,min=2605606,max=2606093,sd=45,stack=20616,heap=224,rc=0,chk=4cf33a28
+1798205550.471	M,op,1,27,pqclean_mldsa44_keygen,ops=113,cycles=300150353,min=2573078,max=2707850,sd=25483,stack=38336,heap=224,rc=0,chk=ce9c1287
+1798205553.918	M,op,1,28,pqclean_mldsa44_sign,ops=38,cycles=300246572,min=3875044,max=16634010,sd=3501192,stack=51808,heap=224,rc=0,chk=4a794f33
+1798205557.568	M,op,1,29,pqclean_mldsa44_verify,ops=110,cycles=301412923,min=2740074,max=2741436,sd=129,stack=36024,heap=224,rc=0,chk=       0
+1798205561.232	M,op,1,30,pqclean_mldsa65_keygen,ops=65,cycles=303913142,min=4674434,max=4677103,sd=497,stack=60864,heap=224,rc=0,chk=2d514092
+1798205564.699	M,op,1,31,pqclean_mldsa65_sign,ops=23,cycles=306351876,min=6138582,max=31373851,sd=7360765,stack=79456,heap=224,rc=0,chk=4b246e8b
+1798205568.351	M,op,1,32,pqclean_mldsa65_verify,ops=65,cycles=300627821,min=4624992,max=4626307,sd=161,stack=57560,heap=224,rc=0,chk=       0
+1798205572.013	M,op,1,33,pqclean_mldsa87_keygen,ops=38,cycles=300965240,min=7852087,max=7986914,sd=32981,stack=97728,heap=224,rc=0,chk=90aea257
+1798205575.468	M,op,1,34,pqclean_mldsa87_sign,ops=19,cycles=304016147,min=10019214,max=27960351,sd=5100754,stack=122464,heap=224,rc=0,chk=20514648
+1798205579.341	M,op,1,35,pqclean_mldsa87_verify,ops=38,cycles=302003040,min=7947393,max=7948716,sd=211,stack=92664,heap=224,rc=0,chk=       0
+1798205582.785	M,op,1,36,pqm4_mlkem512_keypair,ops=662,cycles=300243185,min=452657,max=466502,sd=2109,stack=4392,heap=0,rc=0,chk=b869b1f6
+1798205586.442	M,op,1,37,pqm4_mlkem512_encaps,ops=659,cycles=300251815,min=455585,max=456440,sd=33,stack=5456,heap=0,rc=0,chk=6625c789
+1798205589.884	M,op,1,38,pqm4_mlkem512_decaps,ops=600,cycles=300355852,min=500561,max=501197,sd=25,stack=5424,heap=0,rc=0,chk=eebfc710
+1798205593.552	M,op,1,39,pqm4_mlkem768_keypair,ops=408,cycles=300013884,min=733217,max=760145,sd=4064,stack=5416,heap=0,rc=0,chk=9e0d7eb2
+1798205596.988	M,op,1,40,pqm4_mlkem768_encaps,ops=397,cycles=300179568,min=756087,max=756793,sd=35,stack=6488,heap=0,rc=0,chk=b65cd2f4
+1798205600.636	M,op,1,41,pqm4_mlkem768_decaps,ops=370,cycles=300533416,min=812220,max=812750,sd=27,stack=6464,heap=0,rc=0,chk=f70e0c38
+1798205604.094	M,op,1,42,pqm4_mlkem1024_keypair,ops=259,cycles=300790864,min=1158391,max=1185596,sd=4661,stack=6456,heap=0,rc=0,chk=75bffea0
+1798205607.733	M,op,1,43,pqm4_mlkem1024_encaps,ops=255,cycles=300215021,min=1177281,max=1177726,sd=27,stack=7520,heap=0,rc=0,chk=3f08f364
+1798205611.184	M,op,1,44,pqm4_mlkem1024_decaps,ops=241,cycles=300544139,min=1247038,max=1247532,sd=31,stack=7496,heap=0,rc=0,chk=61c8c5a7
+1798205614.828	M,op,1,45,pqm4_mldsa44_keygen,ops=188,cycles=301494020,min=1562389,max=1650105,sd=18501,stack=38304,heap=0,rc=0,chk=1329f047
+1798205618.466	M,op,1,46,pqm4_mldsa44_sign,ops=69,cycles=306036475,min=2037449,max=12111035,sd=2571402,stack=44824,heap=0,rc=0,chk=3391454d
+1798205621.912	M,op,1,47,pqm4_mldsa44_verify,ops=184,cycles=300629084,min=1633812,max=1635768,sd=143,stack=8904,heap=0,rc=0,chk=       0
+1798205625.563	M,op,1,48,pqm4_mldsa65_keygen,ops=106,cycles=301438477,min=2842766,max=2845425,sd=401,stack=60832,heap=0,rc=0,chk=43ad4880
+1798205629.022	M,op,1,49,pqm4_mldsa65_sign,ops=45,cycles=305468557,min=3284022,max=22227256,sd=4802260,stack=68888,heap=0,rc=0,chk=a09ad2a1
+1798205632.672	M,op,1,50,pqm4_mldsa65_verify,ops=108,cycles=302623404,min=2802020,max=2803900,sd=180,stack=9880,heap=0,rc=0,chk=       0
+1798205636.330	M,op,1,51,pqm4_mldsa87_keygen,ops=63,cycles=303782953,min=4763764,max=4863902,sd=23931,stack=97696,heap=0,rc=0,chk=73c6a50e
+1798205639.772	M,op,1,52,pqm4_mldsa87_sign,ops=34,cycles=303700862,min=5505932,max=23583234,sd=3829855,stack=107800,heap=0,rc=0,chk=a8762cd8
+1798205643.448	M,op,1,53,pqm4_mldsa87_verify,ops=62,cycles=301836048,min=4868261,max=4870189,sd=242,stack=11952,heap=0,rc=0,chk=       0
+1798205647.112	M,op,1,54,wolf_x25519_keygen,ops=188,cycles=300521484,min=1598488,max=1600419,sd=140,stack=1136,heap=448,rc=0,chk=       0
+1798205650.550	M,op,1,55,wolf_x25519_shared,ops=190,cycles=301217429,min=1585329,max=1586405,sd=77,stack=1112,heap=448,rc=0,chk=68defe88
+1798205654.201	M,op,1,56,wolf_p256_keygen,ops=164,cycles=300513055,min=1832365,max=1832460,sd=7,stack=3824,heap=1216,rc=0,chk=       0
+1798205657.846	M,op,1,57,wolf_p256_ecdh,ops=83,cycles=301714707,min=3635064,max=3636870,sd=197,stack=672,heap=8624,rc=0,chk=e727a91e
+1798205661.298	M,op,1,58,wolf_p256_ecdsa_sign,ops=118,cycles=300121675,min=2543358,max=2543527,sd=23,stack=856,heap=1872,rc=0,chk=8e49728e
+1798205664.757	M,op,1,59,wolf_p256_ecdsa_verify,ops=76,cycles=301491960,min=3966963,max=3967363,sd=45,stack=768,heap=9648,rc=0,chk=       0
+1798205665.773	M,end,1
+1798205668.411	M,op,2,0,wolf_mlkem512_keypair,ops=450,cycles=300360407,min=666587,max=685363,sd=2370,stack=5864,heap=3616,rc=0,chk=a709e14d
+1798205671.884	M,op,2,1,wolf_mlkem512_encaps,ops=520,cycles=300423577,min=577706,max=578027,sd=14,stack=1024,heap=7200,rc=0,chk=b0486730
+1798205675.529	M,op,2,2,wolf_mlkem512_decaps,ops=394,cycles=300457896,min=762551,max=763123,sd=28,stack=1000,heap=7984,rc=0,chk=d6e0fdf0
+1798205678.991	M,op,2,3,wolf_mlkem768_keypair,ops=281,cycles=300977904,min=1068879,max=1105596,sd=5268,stack=6032,heap=6688,rc=0,chk=8ccaa963
+1798205682.640	M,op,2,4,wolf_mlkem768_encaps,ops=310,cycles=300349435,min=968837,max=969166,sd=18,stack=1024,heap=11296,rc=0,chk=d22ea72a
+1798205686.089	M,op,2,5,wolf_mlkem768_decaps,ops=243,cycles=300429508,min=1236302,max=1236875,sd=36,stack=1000,heap=12400,rc=0,chk=46d3a32c
+1798205689.730	M,op,2,6,wolf_mlkem1024_keypair,ops=179,cycles=300945138,min=1676694,max=1714048,sd=7827,stack=6032,heap=10784,rc=0,chk=deed2418
+1798205693.204	M,op,2,7,wolf_mlkem1024_encaps,ops=196,cycles=300851943,min=1534891,max=1534928,sd=2,stack=1024,heap=16416,rc=0,chk= f92ec48
+1798205696.868	M,op,2,8,wolf_mlkem1024_decaps,ops=160,cycles=301706696,min=1885634,max=1885914,sd=22,stack=1000,heap=18000,rc=0,chk=a0eac940
+1798205700.318	M,op,2,9,wolf_mldsa44_keygen,ops=137,cycles=300720300,min=2194711,max=2195873,sd=156,stack=8656,heap=29552,rc=0,chk=4c895595
+1798205703.966	M,op,2,10,wolf_mldsa44_sign,ops=57,cycles=301377714,min=2802301,max=12939041,sd=2484640,stack=872,heap=51392,rc=0,chk=56904a3d
+1798205707.420	M,op,2,11,wolf_mldsa44_verify,ops=140,cycles=300217991,min=2144373,max=2145788,sd=119,stack=784,heap=30576,rc=0,chk=       0
+1798205711.069	M,op,2,12,wolf_mldsa65_keygen,ops=80,cycles=303078647,min=3787054,max=3790171,sd=683,stack=8656,heap=49008,rc=0,chk=b84b8e74
+1798205714.725	M,op,2,13,wolf_mldsa65_sign,ops=37,cycles=307390104,min=4500849,max=19247770,sd=4167468,stack=872,heap=79040,rc=0,chk= 642f1a9
+1798205718.182	M,op,2,14,wolf_mldsa65_verify,ops=83,cycles=302909832,min=3649470,max=3650703,sd=134,stack=784,heap=50032,rc=0,chk=       0
+1798205721.848	M,op,2,15,wolf_mldsa87_keygen,ops=47,cycles=305741220,min=6504691,max=6505918,sd=192,stack=8656,heap=81776,rc=0,chk= d65a7ea
+1798205725.493	M,op,2,16,wolf_mldsa87_sign,ops=27,cycles=312128825,min=7490971,max=23052411,sd=3618376,stack=872,heap=122048,rc=0,chk=515cb51e
+1798205729.140	M,op,2,17,wolf_mldsa87_verify,ops=48,cycles=303722020,min=6327481,max=6328909,sd=203,stack=784,heap=82800,rc=0,chk=       0
+1798205732.800	M,op,2,18,pqclean_mlkem512_keypair,ops=377,cycles=300592846,min=795839,max=815746,sd=4073,stack=6184,heap=224,rc=0,chk=b29b921b
+1798205736.242	M,op,2,19,pqclean_mlkem512_encaps,ops=328,cycles=300412209,min=915869,max=916463,sd=32,stack=8816,heap=224,rc=0,chk=5a2c9931
+1798205739.910	M,op,2,20,pqclean_mlkem512_decaps,ops=273,cycles=300559964,min=1100919,max=1101522,sd=36,stack=9568,heap=224,rc=0,chk=3f1316b6
+1798205743.349	M,op,2,21,pqclean_mlkem768_keypair,ops=228,cycles=300330121,min=1315011,max=1335550,sd=5011,stack=10288,heap=224,rc=0,chk=64e9ad4d
+1798205747.016	M,op,2,22,pqclean_mlkem768_encaps,ops=200,cycles=300631149,min=1503133,max=1503659,sd=37,stack=13424,heap=224,rc=0,chk=6e5d6836
+1798205750.461	M,op,2,23,pqclean_mlkem768_decaps,ops=172,cycles=300546570,min=1747330,max=1747797,sd=35,stack=14496,heap=224,rc=0,chk=ef8d6a20
+1798205754.108	M,op,2,24,pqclean_mlkem1024_keypair,ops=145,cycles=301091344,min=2072486,max=2112151,sd=7836,stack=15416,heap=224,rc=0,chk=46468c44
+1798205757.554	M,op,2,25,pqclean_mlkem1024_encaps,ops=131,cycles=300437104,min=2293389,max=2293891,sd=43,stack=19064,heap=224,rc=0,chk=2abbce09
+1798205761.206	M,op,2,26,pqclean_mlkem1024_decaps,ops=116,cycles=302129806,min=2604532,max=2605019,sd=45,stack=20616,heap=224,rc=0,chk=65d98be0
+1798205764.651	M,op,2,27,pqclean_mldsa44_keygen,ops=113,cycles=300093181,min=2592241,max=2726941,sd=28125,stack=38336,heap=224,rc=0,chk=5a465d12
+1798205768.299	M,op,2,28,pqclean_mldsa44_sign,ops=40,cycles=302240951,min=3874972,max=23015065,sd=3996681,stack=51808,heap=224,rc=0,chk=655b7fe1
+1798205771.962	M,op,2,29,pqclean_mldsa44_verify,ops=110,cycles=301403243,min=2739986,max=2741348,sd=129,stack=36024,heap=224,rc=0,chk=       0
+1798205775.421	M,op,2,30,pqclean_mldsa65_keygen,ops=65,cycles=303912634,min=4674630,max=4676514,sd=400,stack=60864,heap=224,rc=0,chk=c4730c83
+1798205779.081	M,op,2,31,pqclean_mldsa65_sign,ops=20,cycles=318481501,min=6138564,max=48640403,sd=10650671,stack=79456,heap=224,rc=0,chk=ed5e1682
+1798205782.940	M,op,2,32,pqclean_mldsa65_verify,ops=65,cycles=300637376,min=4625139,max=4626454,sd=161,stack=57560,heap=224,rc=0,chk=       0
+1798205786.395	M,op,2,33,pqclean_mldsa87_keygen,ops=38,cycles=300503558,min=7852117,max=7986877,sd=31163,stack=97728,heap=224,rc=0,chk=200228db
+1798205790.037	M,op,2,34,pqclean_mldsa87_sign,ops=19,cycles=308414212,min=10019156,max=29174306,sd=6391696,stack=122464,heap=224,rc=0,chk=184c5c98
+1798205793.695	M,op,2,35,pqclean_mldsa87_verify,ops=38,cycles=301990272,min=7947057,max=7948380,sd=211,stack=92664,heap=224,rc=0,chk=       0
+1798205797.141	M,op,2,36,pqm4_mlkem512_keypair,ops=661,cycles=300034575,min=452537,max=479202,sd=3066,stack=4392,heap=0,rc=0,chk=732ed3d3
+1798205800.792	M,op,2,37,pqm4_mlkem512_encaps,ops=659,cycles=300338803,min=455717,max=456572,sd=33,stack=5456,heap=0,rc=0,chk=5df71a53
+1798205804.257	M,op,2,38,pqm4_mlkem512_decaps,ops=600,cycles=300435052,min=500693,max=501329,sd=25,stack=5424,heap=0,rc=0,chk=e74483e0
+1798205807.933	M,op,2,39,pqm4_mlkem768_keypair,ops=409,cycles=300651024,min=733280,max=760007,sd=3617,stack=5416,heap=0,rc=0,chk=2744c009
+1798205811.393	M,op,2,40,pqm4_mlkem768_encaps,ops=397,cycles=300231178,min=756217,max=756923,sd=35,stack=6488,heap=0,rc=0,chk=992b74e6
+1798205815.040	M,op,2,41,pqm4_mlkem768_decaps,ops=370,cycles=300580406,min=812347,max=812877,sd=27,stack=6464,heap=0,rc=0,chk=d88e94f8
+1798205818.478	M,op,2,42,pqm4_mlkem1024_keypair,ops=259,cycles=300837743,min=1158449,max=1185360,sd=4939,stack=6456,heap=0,rc=0,chk=93cf1aa6
+1798205822.136	M,op,2,43,pqm4_mlkem1024_encaps,ops=255,cycles=300474866,min=1178300,max=1178745,sd=27,stack=7520,heap=0,rc=0,chk=12e07448
+1798205825.587	M,op,2,44,pqm4_mlkem1024_decaps,ops=241,cycles=300788754,min=1248053,max=1248547,sd=31,stack=7496,heap=0,rc=0,chk=1d3a1c88
+1798205829.231	M,op,2,45,pqm4_mldsa44_keygen,ops=187,cycles=300117774,min=1549864,max=1650060,sd=17827,stack=38304,heap=0,rc=0,chk= 10b8a0d
+1798205832.698	M,op,2,46,pqm4_mldsa44_sign,ops=72,cycles=302020507,min=2038018,max=15064121,sd=2381280,stack=44824,heap=0,rc=0,chk=60e4960b
+1798205836.347	M,op,2,47,pqm4_mldsa44_verify,ops=184,cycles=300535426,min=1633303,max=1635257,sd=143,stack=8904,heap=0,rc=0,chk=       0
+1798205839.802	M,op,2,48,pqm4_mldsa65_keygen,ops=106,cycles=301446129,min=2842771,max=2845525,sd=452,stack=60832,heap=0,rc=0,chk=82fb32d1
+1798205843.455	M,op,2,49,pqm4_mldsa65_sign,ops=38,cycles=303158778,min=3284044,max=21924156,sd=4646076,stack=68888,heap=0,rc=0,chk=e75715f3
+1798205847.126	M,op,2,50,pqm4_mldsa65_verify,ops=108,cycles=302630856,min=2802089,max=2803969,sd=180,stack=9880,heap=0,rc=0,chk=       0
+1798205850.574	M,op,2,51,pqm4_mldsa87_keygen,ops=63,cycles=303920892,min=4763711,max=4876405,sd=22591,stack=97696,heap=0,rc=0,chk=4c346ac4
+1798205854.216	M,op,2,52,pqm4_mldsa87_sign,ops=29,cycles=301167062,min=5505897,max=42436607,sd=7516759,stack=107800,heap=0,rc=0,chk=ecf5ee90
+1798205857.859	M,op,2,53,pqm4_mldsa87_verify,ops=62,cycles=301802878,min=4867726,max=4869654,sd=242,stack=11952,heap=0,rc=0,chk=       0
+1798205861.310	M,op,2,54,wolf_x25519_keygen,ops=188,cycles=300521470,min=1598488,max=1600419,sd=140,stack=1136,heap=448,rc=0,chk=       0
+1798205864.961	M,op,2,55,wolf_x25519_shared,ops=190,cycles=301217436,min=1585329,max=1586405,sd=77,stack=1112,heap=448,rc=0,chk=d20bf508
+1798205868.421	M,op,2,56,wolf_p256_keygen,ops=164,cycles=300513065,min=1832365,max=1832460,sd=7,stack=3824,heap=1216,rc=0,chk=       0
+1798205872.068	M,op,2,57,wolf_p256_ecdh,ops=83,cycles=301714702,min=3635064,max=3636865,sd=196,stack=672,heap=8624,rc=0,chk=31162dae
+1798205875.512	M,op,2,58,wolf_p256_ecdsa_sign,ops=118,cycles=300121821,min=2543358,max=2543503,sd=24,stack=856,heap=1872,rc=0,chk=95afb9ee
+1798205879.188	M,op,2,59,wolf_p256_ecdsa_verify,ops=76,cycles=301603379,min=3968429,max=3968832,sd=45,stack=768,heap=9648,rc=0,chk=       0
+1798205880.201	M,end,2
+1798205882.632	M,op,3,0,wolf_mlkem512_keypair,ops=450,cycles=300480988,min=666488,max=685167,sd=3199,stack=5864,heap=3616,rc=0,chk=4e1e2416
+1798205886.293	M,op,3,1,wolf_mlkem512_encaps,ops=520,cycles=300284237,min=577438,max=577759,sd=14,stack=1024,heap=7200,rc=0,chk=cc630455
+1798205889.746	M,op,3,2,wolf_mlkem512_decaps,ops=394,cycles=300351518,min=762281,max=762855,sd=28,stack=1000,heap=7984,rc=0,chk=5c3dfcc0
+1798205893.410	M,op,3,3,wolf_mlkem768_keypair,ops=281,cycles=300921823,min=1068624,max=1105054,sd=4760,stack=6032,heap=6688,rc=0,chk= 132d4ab
+1798205896.863	M,op,3,4,wolf_mlkem768_encaps,ops=310,cycles=300350375,min=968840,max=969169,sd=18,stack=1024,heap=11296,rc=0,chk=95e29138
+1798205900.525	M,op,3,5,wolf_mlkem768_decaps,ops=243,cycles=300430237,min=1236305,max=1236878,sd=36,stack=1000,heap=12400,rc=0,chk=87e0551a
+1798205903.965	M,op,3,6,wolf_mlkem1024_keypair,ops=179,cycles=300780749,min=1676704,max=1713612,sd=6637,stack=6032,heap=10784,rc=0,chk=90fb499f
+1798205907.613	M,op,3,7,wolf_mlkem1024_encaps,ops=196,cycles=300853325,min=1534898,max=1534945,sd=2,stack=1024,heap=16416,rc=0,chk=bff5fb8f
+1798205911.070	M,op,3,8,wolf_mlkem1024_decaps,ops=160,cycles=301708134,min=1885643,max=1885921,sd=21,stack=1000,heap=18000,rc=0,chk= 2329c00
+1798205914.718	M,op,3,9,wolf_mldsa44_keygen,ops=137,cycles=300721870,min=2194731,max=2196014,sd=158,stack=8656,heap=29552,rc=0,chk=5888d5ed
+1798205918.362	M,op,3,10,wolf_mldsa44_sign,ops=53,cycles=305566146,min=2802309,max=22512236,sd=3667543,stack=872,heap=51392,rc=0,chk=af6151c8
+1798205921.826	M,op,3,11,wolf_mldsa44_verify,ops=140,cycles=300223311,min=2144411,max=2145826,sd=119,stack=784,heap=30576,rc=0,chk=       0
+1798205925.479	M,op,3,12,wolf_mldsa65_keygen,ops=80,cycles=303081562,min=3787053,max=3790162,sd=681,stack=8656,heap=49008,rc=0,chk=d72a13a9
+1798205928.925	M,op,3,13,wolf_mldsa65_sign,ops=36,cycles=308708410,min=4500988,max=17445437,sd=3657733,stack=872,heap=79040,rc=0,chk=1c8c6172
+1798205932.589	M,op,3,14,wolf_mldsa65_verify,ops=83,cycles=302977229,min=3650282,max=3651516,sd=134,stack=784,heap=50032,rc=0,chk=       0
+1798205936.239	M,op,3,15,wolf_mldsa87_keygen,ops=47,cycles=305742091,min=6504786,max=6505826,sd=211,stack=8656,heap=81776,rc=0,chk=8b199816
+1798205939.900	M,op,3,16,wolf_mldsa87_sign,ops=28,cycles=300305386,min=7490972,max=19464321,sd=3789745,stack=872,heap=122048,rc=0,chk=9443e2ec
+1798205943.561	M,op,3,17,wolf_mldsa87_verify,ops=48,cycles=303684434,min=6326698,max=6328124,sd=203,stack=784,heap=82800,rc=0,chk=       0
+1798205947.003	M,op,3,18,pqclean_mlkem512_keypair,ops=377,cycles=300624551,min=795714,max=815809,sd=4273,stack=6184,heap=224,rc=0,chk= 789fc0a
+1798205950.665	M,op,3,19,pqclean_mlkem512_encaps,ops=328,cycles=300489617,min=916105,max=916699,sd=32,stack=8816,heap=224,rc=0,chk=591e9346
+1798205954.108	M,op,3,20,pqclean_mlkem512_decaps,ops=273,cycles=300624392,min=1101155,max=1101758,sd=36,stack=9568,heap=224,rc=0,chk=c374beba
+1798205957.766	M,op,3,21,pqclean_mlkem768_keypair,ops=228,cycles=300223158,min=1314827,max=1353746,sd=4959,stack=10288,heap=224,rc=0,chk=84c5fc78
+1798205961.222	M,op,3,22,pqclean_mlkem768_encaps,ops=200,cycles=300793549,min=1503945,max=1504471,sd=37,stack=13424,heap=224,rc=0,chk=a3318093
+1798205964.866	M,op,3,23,pqclean_mlkem768_decaps,ops=172,cycles=300686234,min=1748142,max=1748609,sd=35,stack=14496,heap=224,rc=0,chk=23fb7fe8
+1798205968.318	M,op,3,24,pqclean_mlkem1024_keypair,ops=145,cycles=301075645,min=2072751,max=2111018,sd=7049,stack=15416,heap=224,rc=0,chk=d4872ff0
+1798205971.976	M,op,3,25,pqclean_mlkem1024_encaps,ops=131,cycles=300616443,min=2294758,max=2295260,sd=43,stack=19064,heap=224,rc=0,chk=53400f62
+1798205975.416	M,op,3,26,pqclean_mlkem1024_decaps,ops=116,cycles=302288610,min=2605901,max=2606388,sd=45,stack=20616,heap=224,rc=0,chk=bf63ae60
+1798205979.071	M,op,3,27,pqclean_mldsa44_keygen,ops=114,cycles=302587427,min=2573030,max=2727021,sd=29581,stack=38336,heap=224,rc=0,chk=1fa10a54
+1798205982.523	M,op,3,28,pqclean_mldsa44_sign,ops=40,cycles=301028539,min=3875029,max=17490507,sd=3633455,stack=51808,heap=224,rc=0,chk=d3831bcb
+1798205986.188	M,op,3,29,pqclean_mldsa44_verify,ops=110,cycles=301412153,min=2740067,max=2741429,sd=129,stack=36024,heap=224,rc=0,chk=       0
+1798205989.832	M,op,3,30,pqclean_mldsa65_keygen,ops=65,cycles=303912859,min=4674577,max=4676838,sd=399,stack=60864,heap=224,rc=0,chk=30157ea3
+1798205993.284	M,op,3,31,pqclean_mldsa65_sign,ops=20,cycles=306532636,min=6138504,max=48265023,sd=8434141,stack=79456,heap=224,rc=0,chk=cfeb5e49
+1798205997.138	M,op,3,32,pqclean_mldsa65_verify,ops=65,cycles=300629056,min=4625011,max=4626326,sd=161,stack=57560,heap=224,rc=0,chk=       0
+1798206000.580	M,op,3,33,pqclean_mldsa87_keygen,ops=38,cycles=300561192,min=7813759,max=8025542,sd=41716,stack=97728,heap=224,rc=0,chk= 4a7c77b
+1798206004.224	M,op,3,34,pqclean_mldsa87_sign,ops=16,cycles=317460110,min=10019160,max=41963950,sd=9613983,stack=122464,heap=224,rc=0,chk=b849262e
+1798206007.868	M,op,3,35,pqclean_mldsa87_verify,ops=38,cycles=302006840,min=7947493,max=7948816,sd=211,stack=92664,heap=224,rc=0,chk=       0
+1798206011.521	M,op,3,36,pqm4_mlkem512_keypair,ops=662,cycles=300242361,min=452648,max=466524,sd=2070,stack=4392,heap=0,rc=0,chk=a7a820b8
+1798206014.972	M,op,3,37,pqm4_mlkem512_encaps,ops=658,cycles=300085719,min=456025,max=456880,sd=33,stack=5456,heap=0,rc=0,chk=3a6e8e7a
+1798206018.616	M,op,3,38,pqm4_mlkem512_decaps,ops=599,cycles=300118820,min=501001,max=501637,sd=25,stack=5424,heap=0,rc=0,chk=91f692e2
+1798206022.057	M,op,3,39,pqm4_mlkem768_keypair,ops=409,cycles=300579673,min=733250,max=760016,sd=3345,stack=5416,heap=0,rc=0,chk=18f68037
+1798206025.708	M,op,3,40,pqm4_mlkem768_encaps,ops=397,cycles=300054910,min=755773,max=756479,sd=35,stack=6488,heap=0,rc=0,chk= 3d7a475
+1798206029.160	M,op,3,41,pqm4_mlkem768_decaps,ops=370,cycles=300417236,min=811906,max=812436,sd=27,stack=6464,heap=0,rc=0,chk=fc17051c
+1798206032.805	M,op,3,42,pqm4_mlkem1024_keypair,ops=259,cycles=300824480,min=1158158,max=1186529,sd=4756,stack=6456,heap=0,rc=0,chk=6992a773
+1798206036.256	M,op,3,43,pqm4_mlkem1024_encaps,ops=255,cycles=300438656,min=1178158,max=1178603,sd=27,stack=7520,heap=0,rc=0,chk=cee5ac6d
+1798206039.908	M,op,3,44,pqm4_mlkem1024_decaps,ops=241,cycles=300755496,min=1247915,max=1248409,sd=31,stack=7496,heap=0,rc=0,chk=e28f208d
+1798206043.354	M,op,3,45,pqm4_mldsa44_keygen,ops=187,cycles=300118958,min=1562373,max=1650162,sd=17428,stack=38304,heap=0,rc=0,chk=b036b0bc
+1798206047.025	M,op,3,46,pqm4_mldsa44_sign,ops=78,cycles=302694045,min=2037393,max=12021916,sd=2202460,stack=44824,heap=0,rc=0,chk=c1b86f20
+1798206050.472	M,op,3,47,pqm4_mldsa44_verify,ops=184,cycles=300567997,min=1633480,max=1635437,sd=143,stack=8904,heap=0,rc=0,chk=       0
+1798206054.119	M,op,3,48,pqm4_mldsa65_keygen,ops=106,cycles=301441020,min=2842809,max=2845978,sd=399,stack=60832,heap=0,rc=0,chk=16bd89b3
+1798206057.774	M,op,3,49,pqm4_mldsa65_sign,ops=38,cycles=306821868,min=3284686,max=19042939,sd=3573613,stack=68888,heap=0,rc=0,chk=94c36923
+1798206061.227	M,op,3,50,pqm4_mldsa65_verify,ops=108,cycles=302627832,min=2802061,max=2803941,sd=180,stack=9880,heap=0,rc=0,chk=       0
+1798206064.876	M,op,3,51,pqm4_mldsa87_keygen,ops=63,cycles=303896604,min=4751325,max=4876227,sd=24763,stack=97696,heap=0,rc=0,chk=47ed43fd
+1798206068.524	M,op,3,52,pqm4_mldsa87_sign,ops=35,cycles=310920085,min=5505988,max=26425979,sd=4345504,stack=107800,heap=0,rc=0,chk= b5e69fd
+1798206072.170	M,op,3,53,pqm4_mldsa87_verify,ops=62,cycles=301812302,min=4867878,max=4869806,sd=242,stack=11952,heap=0,rc=0,chk=       0
+1798206075.637	M,op,3,54,wolf_x25519_keygen,ops=188,cycles=300521481,min=1598488,max=1600419,sd=140,stack=1136,heap=448,rc=0,chk=       0
+1798206079.286	M,op,3,55,wolf_x25519_shared,ops=190,cycles=301217419,min=1585329,max=1586405,sd=77,stack=1112,heap=448,rc=0,chk=b8345104
+1798206082.733	M,op,3,56,wolf_p256_keygen,ops=164,cycles=300513075,min=1832365,max=1832460,sd=7,stack=3824,heap=1216,rc=0,chk=       0
+1798206086.390	M,op,3,57,wolf_p256_ecdh,ops=83,cycles=301714706,min=3635064,max=3636869,sd=196,stack=672,heap=8624,rc=0,chk=33031dff
+1798206089.862	M,op,3,58,wolf_p256_ecdsa_sign,ops=118,cycles=300121427,min=2543358,max=2543503,sd=20,stack=856,heap=1872,rc=0,chk=7799ba78
+1798206093.509	M,op,3,59,wolf_p256_ecdsa_verify,ops=76,cycles=301738960,min=3970213,max=3970613,sd=45,stack=768,heap=9648,rc=0,chk=       0
+1798206094.526	M,end,3
+1798206096.961	M,op,4,0,wolf_mlkem512_keypair,ops=450,cycles=300539483,min=666574,max=702823,sd=3710,stack=5864,heap=3616,rc=0,chk=52a62477
+1798206100.630	M,op,4,1,wolf_mlkem512_encaps,ops=520,cycles=300297247,min=577463,max=577784,sd=14,stack=1024,heap=7200,rc=0,chk=cb9b89e6
+1798206104.087	M,op,4,2,wolf_mlkem512_decaps,ops=394,cycles=300361368,min=762306,max=762880,sd=28,stack=1000,heap=7984,rc=0,chk=1eec69b4
+1798206107.538	M,op,4,3,wolf_mlkem768_keypair,ops=281,cycles=301034697,min=1068720,max=1105423,sd=5333,stack=6032,heap=6688,rc=0,chk=1a335da3
+1798206111.204	M,op,4,4,wolf_mlkem768_encaps,ops=310,cycles=300188875,min=968319,max=968648,sd=18,stack=1024,heap=11296,rc=0,chk= 66721f4
+1798206114.656	M,op,4,5,wolf_mlkem768_decaps,ops=243,cycles=300304118,min=1235786,max=1236357,sd=36,stack=1000,heap=12400,rc=0,chk=2672c7fe
+1798206118.314	M,op,4,6,wolf_mlkem1024_keypair,ops=179,cycles=300797711,min=1676899,max=1731271,sd=7165,stack=6032,heap=10784,rc=0,chk=4b2fb2eb
+1798206121.761	M,op,4,7,wolf_mlkem1024_encaps,ops=194,cycles=301269369,min=1552867,max=1552904,sd=2,stack=1024,heap=16416,rc=0,chk=e3ca1489
+1798206125.415	M,op,4,8,wolf_mlkem1024_decaps,ops=158,cycles=300775574,min=1903610,max=1903890,sd=22,stack=1000,heap=18000,rc=0,chk=a99a04e0
+1798206128.878	M,op,4,9,wolf_mldsa44_keygen,ops=137,cycles=300722008,min=2194659,max=2195779,sd=151,stack=8656,heap=29552,rc=0,chk=9ee5ce6c
+1798206132.535	M,op,4,10,wolf_mldsa44_sign,ops=56,cycles=302274376,min=2802350,max=21730292,sd=3136881,stack=872,heap=51392,rc=0,chk=264b0edd
+1798206136.187	M,op,4,11,wolf_mldsa44_verify,ops=140,cycles=300225963,min=2144430,max=2145837,sd=118,stack=784,heap=30576,rc=0,chk=       0
+1798206139.634	M,op,4,12,wolf_mldsa65_keygen,ops=80,cycles=303080756,min=3787127,max=3789612,sd=601,stack=8656,heap=49008,rc=0,chk=280f4bdf
+1798206143.306	M,op,4,13,wolf_mldsa65_sign,ops=35,cycles=304067849,min=4501078,max=27937729,sd=4895243,stack=872,heap=79040,rc=0,chk=1d0f5bcc
+1798206146.945	M,op,4,14,wolf_mldsa65_verify,ops=83,cycles=302974987,min=3650255,max=3651488,sd=134,stack=784,heap=50032,rc=0,chk=       0
+1798206150.390	M,op,4,15,wolf_mldsa87_keygen,ops=47,cycles=305745335,min=6504759,max=6506063,sd=215,stack=8656,heap=81776,rc=0,chk=85658a1c
+1798206154.229	M,op,4,16,wolf_mldsa87_sign,ops=27,cycles=315370506,min=7490979,max=25345498,sd=3826428,stack=872,heap=122048,rc=0,chk=c4078969
+1798206157.899	M,op,4,17,wolf_mldsa87_verify,ops=48,cycles=303732196,min=6327693,max=6329121,sd=203,stack=784,heap=82800,rc=0,chk=       0
+1798206161.338	M,op,4,18,pqclean_mlkem512_keypair,ops=377,cycles=300450716,min=795839,max=815610,sd=3207,stack=6184,heap=224,rc=0,chk=122c304f
+1798206165.000	M,op,4,19,pqclean_mlkem512_encaps,ops=321,cycles=300195002,min=935165,max=935759,sd=33,stack=8816,heap=224,rc=0,chk= 88e4316
+1798206168.446	M,op,4,20,pqclean_mlkem512_decaps,ops=268,cycles=300226542,min=1120215,max=1120818,sd=36,stack=9568,heap=224,rc=0,chk=eebabf70
+1798206172.107	M,op,4,21,pqclean_mlkem768_keypair,ops=228,cycles=300327703,min=1314875,max=1336164,sd=5030,stack=10288,heap=224,rc=0,chk=c180416a
+1798206175.550	M,op,4,22,pqclean_mlkem768_encaps,ops=200,cycles=300735349,min=1503654,max=1504180,sd=37,stack=13424,heap=224,rc=0,chk=84a4b2a3
+1798206179.195	M,op,4,23,pqclean_mlkem768_decaps,ops=172,cycles=300636182,min=1747851,max=1748318,sd=35,stack=14496,heap=224,rc=0,chk=422e21d0
+1798206182.643	M,op,4,24,pqclean_mlkem1024_keypair,ops=145,cycles=301116153,min=2072787,max=2112215,sd=7363,stack=15416,heap=224,rc=0,chk=c22bb897
+1798206186.292	M,op,4,25,pqclean_mlkem1024_encaps,ops=131,cycles=300561554,min=2294339,max=2294841,sd=43,stack=19064,heap=224,rc=0,chk=6f3d970e
+1798206189.946	M,op,4,26,pqclean_mlkem1024_decaps,ops=116,cycles=302240006,min=2605482,max=2605969,sd=45,stack=20616,heap=224,rc=0,chk=d9c81130
+1798206193.388	M,op,4,27,pqclean_mldsa44_keygen,ops=113,cycles=300533886,min=2592248,max=2726957,sd=27945,stack=38336,heap=224,rc=0,chk=8ad6a04e
+1798206197.030	M,op,4,28,pqclean_mldsa44_sign,ops=41,cycles=302715475,min=3874937,max=20262406,sd=3727635,stack=51808,heap=224,rc=0,chk=c6f33421
+1798206200.685	M,op,4,29,pqclean_mldsa44_verify,ops=110,cycles=301404233,min=2739995,max=2741357,sd=129,stack=36024,heap=224,rc=0,chk=       0
+1798206204.334	M,op,4,30,pqclean_mldsa65_keygen,ops=65,cycles=303908622,min=4674228,max=4677054,sd=419,stack=60864,heap=224,rc=0,chk=5c542570
+1798206207.785	M,op,4,31,pqclean_mldsa65_sign,ops=17,cycles=301244230,min=6138534,max=41614314,sd=11420606,stack=79456,heap=224,rc=0,chk=66d756eb
+1798206211.444	M,op,4,32,pqclean_mldsa65_verify,ops=65,cycles=300637766,min=4625145,max=4626460,sd=161,stack=57560,heap=224,rc=0,chk=       0
+1798206214.909	M,op,4,33,pqclean_mldsa87_keygen,ops=38,cycles=300657322,min=7832974,max=8006065,sd=43465,stack=97728,heap=224,rc=0,chk=87de025a
+1798206218.562	M,op,4,34,pqclean_mldsa87_sign,ops=17,cycles=308645666,min=10019188,max=36759382,sd=7490166,stack=122464,heap=224,rc=0,chk=412aa4fa
+1798206222.220	M,op,4,35,pqclean_mldsa87_verify,ops=38,cycles=301995326,min=7947190,max=7948513,sd=211,stack=92664,heap=224,rc=0,chk=       0
+1798206225.872	M,op,4,36,pqm4_mlkem512_keypair,ops=662,cycles=300282303,min=452545,max=466396,sd=2261,stack=4392,heap=0,rc=0,chk=74cc70e5
+1798206229.320	M,op,4,37,pqm4_mlkem512_encaps,ops=658,cycles=300101511,min=456049,max=456904,sd=33,stack=5456,heap=0,rc=0,chk=a4a5eb46
+1798206232.962	M,op,4,38,pqm4_mlkem512_decaps,ops=599,cycles=300133196,min=501025,max=501661,sd=25,stack=5424,heap=0,rc=0,chk=57267a2a
+1798206236.416	M,op,4,39,pqm4_mlkem768_keypair,ops=408,cycles=300095292,min=733326,max=759822,sd=4229,stack=5416,heap=0,rc=0,chk=f4004c09
+1798206240.079	M,op,4,40,pqm4_mlkem768_encaps,ops=397,cycles=300234751,min=756226,max=756932,sd=35,stack=6488,heap=0,rc=0,chk= 54e0cc0
+1798206243.524	M,op,4,41,pqm4_mlkem768_decaps,ops=370,cycles=300582626,min=812353,max=812883,sd=27,stack=6464,heap=0,rc=0,chk=87a0e238
+1798206247.169	M,op,4,42,pqm4_mlkem1024_keypair,ops=259,cycles=300839828,min=1158611,max=1186189,sd=4747,stack=6456,heap=0,rc=0,chk=9dd3b052
+1798206250.615	M,op,4,43,pqm4_mlkem1024_encaps,ops=255,cycles=300538106,min=1178548,max=1178993,sd=27,stack=7520,heap=0,rc=0,chk=3ccc063e
