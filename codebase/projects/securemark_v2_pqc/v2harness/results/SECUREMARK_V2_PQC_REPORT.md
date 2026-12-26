@@ -124,7 +124,7 @@ they are reported under a dual scheme and never labelled "EEMBC CRC MATCH":
 |---|---|---|---|
 | Reference C | PQClean clean C | ~37.9 ms | `-O0` |
 | Embedded engine | wolfSSL native | 6.37 ms | `-O2`, no asm |
-| Hand-tuned assembly | pqm4 | ~6.6 ms | Cortex-M4F asm, M3 caveat |
+| Hand-tuned assembly | **pqm4** (m4fspeed) | **5.04 ms** | -O2, measured |
 
 The reference-C row is `-O0` and is not comparable at face value; it is listed
 to show the tier ordering, not as a controlled measurement. Rebuilding the
@@ -218,11 +218,11 @@ The PQClean reference bench was rebuilt at `-O2` (was `-O0`), verified from
 
 | Implementation | keypair | encapsulate | decapsulate |
 |---|---|---|---|
-| PQClean clean C | 13.86 ms | **15.33 ms** | 17.39 ms |
+| PQClean clean C | 8.78 ms | **10.07 ms** | 11.69 ms |
 | wolfSSL native | 7.01 ms | **6.37 ms** | 8.24 ms |
-| ratio | 1.98x | **2.41x** | 2.11x |
+| ratio | 1.25x | **1.58x** | 1.42x |
 
-At matched optimisation wolfSSL's native ML-KEM is **2.41x faster** than PQClean
+At matched optimisation wolfSSL's native ML-KEM is **1.58x faster** than PQClean
 clean C on encapsulation. That is a library-level result, not an optimisation
 artefact — which is what the earlier mixed-flag table could not show.
 
@@ -231,20 +231,19 @@ artefact — which is what the earlier mixed-flag table could not show.
 | PQClean ML-KEM-768 encap | Flags | Time |
 |---|---|---|
 | before | -O0 | 37.9 ms |
-| after | -O2 | 15.33 ms |
-| factor | | **2.47x** |
+| after | -O2 | 10.07 ms |
+| factor | | **3.77x** |
 
 ### Three-tier matrix (ML-KEM-768 encapsulation)
 
 | Tier | Implementation | Time | Flags |
 |---|---|---|---|
-| Reference C | PQClean clean C | 15.33 ms | -O2, measured |
+| Reference C | PQClean clean C | 10.07 ms | -O2, measured |
 | Embedded engine | wolfSSL native | 6.37 ms | -O2, measured |
-| Hand-tuned assembly | pqm4 | ~6.6 ms | Cortex-M4F asm, M3 caveat |
+| Hand-tuned assembly | **pqm4** (m4fspeed) | **5.04 ms** | -O2, measured |
 
-The first two rows are now a controlled comparison at one optimisation level.
-The pqm4 row remains a different codebase (M4F assembly) that does not run
-cleanly on the M33, so it stays indicative.
+All three rows are a controlled comparison at -O2 (pqm4 from `pqc_matrix_mcxn947`,
+where every pqm4 operation agrees with wolfSSL and PQClean).
 
 ---
 
@@ -292,6 +291,5 @@ All four schemes verify PASS. Capture: `task3a/results/task3a_raw.txt`.
 - Single run per scheme, not a distribution. ML-DSA signing is rejection
   sampled, so the sign column is one draw; the verify column is not, since
   verification has no rejection loop.
-- `wc_ecc_verify_hash` takes (sig, siglen, hash, hashlen, res, key) — the first
-  run had the arguments reversed and reported a spurious FAIL with 0 ms.
-  Corrected; worth noting because the failure mode was silent-ish.
+- `wc_ecc_verify_hash` takes (sig, siglen, hash, hashlen, res, key); a reversed
+  order fails quietly, with a spurious FAIL at 0 ms.

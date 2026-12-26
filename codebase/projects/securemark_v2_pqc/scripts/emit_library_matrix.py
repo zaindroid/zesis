@@ -13,11 +13,20 @@ def cyc(ms):
 
 rows = []
 
-# ---- PQClean clean C, ML-KEM-768, -O2 (measured this session) ----
-# mlkem_bench, o2 build, mean of 174 iterations
+# ---- PQClean clean C, ML-KEM-768, -O2 ----
+# pqc_energy_mcxn947 (b_suite), DWT cycles summed over three 2 s bursts per op.
+# Corrected 2026-12-24: these rows previously held 13.86/15.33/17.39 ms, which
+# was the mlkem_bench/o2 build -- that build is ML-KEM-1024 (see the rows below).
+for op, c, n in (("keypair", 1317003, 684), ("encapsulate", 1509807, 598),
+                 ("decapsulate", 1753460, 514)):
+    rows.append(["PQClean (clean C)", "ML-KEM-768 " + op, "-O2", c, f"{c / CPU_HZ * 1000:.2f}",
+                 "", "", "", f"pqc_energy_mcxn947 suite, mean over {n} ops"])
+
+# ---- PQClean clean C, ML-KEM-1024, -O2 ----
+# mlkem_bench, o2 build, mean of 174 iterations (build holds PQCLEAN_MLKEM1024 only)
 for op, ms in (("keypair", 13.86), ("encapsulate", 15.33), ("decapsulate", 17.39)):
-    rows.append(["PQClean (clean C)", "ML-KEM-768", "-O2", cyc(ms), f"{ms:.2f}",
-                 "", "20680", "", "mlkem_bench/o2, n=174 mean"])
+    rows.append(["PQClean (clean C)", "ML-KEM-1024 " + op, "-O2", cyc(ms), f"{ms:.2f}",
+                 "", "20680", "", "mlkem_bench/o2, n=174 mean; relabelled from ML-KEM-768 on 2026-12-24"])
 
 # ---- PQClean clean C, ML-KEM-768, -O0 (earlier) ----
 for op, ms in (("keypair", 32.6), ("encapsulate", 37.9), ("decapsulate", 45.4)):
@@ -68,16 +77,21 @@ for alg, ms in (("ECDH P-256", 19.68), ("ECDSA P-256 sign", 34.03),
                  "", "", "", "securemark_tls_mcxn947"])
 
 # ---- pqm4 (Cortex-M4F hand assembly) ----
-# pqm4 measured on hardware (reset-loop, one op per boot) - absolute numbers
-for op, ms in (("ML-KEM-768 keypair", 22.51), ("ML-KEM-768 encapsulate", 23.99)):
-    rows.append(["pqm4 (M4F asm)", op, "-O3", cyc(ms), f"{ms:.2f}",
-                 "", "", "", "measured; decap/ML-DSA fault on M33"])
-rows.append(["pqm4 (M4F asm)", "ML-KEM-768 decapsulate", "-O3", "", "",
-             "", "", "", "FAULTS on M33 (m4f asm)"])
-rows.append(["pqm4 (M4F asm)", "ML-DSA-44/65/87", "-O3", "", "",
-             "", "", "", "FAULTS on M33 (m4f asm)"])
-rows.append(["pqm4 (M4F asm)", "ML-KEM-512 keypair", "-O3", "", "",
-             "", "", "", "measured speedup 1.39x vs PQClean, absolute not captured"])
+# Measured 25 Dec 2026 in pqc_matrix_mcxn947 (-O2, upstream mupq fips202 with the
+# asm Keccak, DWT mean over 450-3,000 ops, stack by painting). Replaces the old
+# rows (22.51 / 23.99 ms, "decap/ML-DSA fault on M33"), which came from a -O0
+# build linked against a replaced, heap-leaking SHA-3 file and a 32 KB stack.
+_MATRIX = os.path.join(HERE, "..", "..", "..", "..", "results", "energy", "matrix_ops_c.csv")
+_NAMES = {"keypair": "keypair", "encaps": "encapsulate", "decaps": "decapsulate",
+          "keygen": "keygen", "sign": "sign", "verify": "verify"}
+for r in csv.DictReader(open(_MATRIX)):
+    if r["lib"] != "pqm4":
+        continue
+    alg = r["alg"].replace("mlkem", "ML-KEM-").replace("mldsa", "ML-DSA-")
+    ms = float(r["ms_mean"])
+    rows.append(["pqm4 (M4F asm)", "%s %s" % (alg, _NAMES[r["op"]]), "-O2", cyc(ms),
+                 f"{ms:.2f}", r["stack_B"], "", "",
+                 "pqc_matrix_mcxn947, %s ops; cross-checked vs wolfSSL and PQClean" % r["ops"]])
 
 with open(OUT, "w", newline="") as f:
     wr = csv.writer(f)

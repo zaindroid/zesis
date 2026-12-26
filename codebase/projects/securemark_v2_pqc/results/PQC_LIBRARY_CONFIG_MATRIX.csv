@@ -1,7 +1,10 @@
 Library,Algorithm,Compile Flags,Cycles,Latency (ms),Stack HWM (Bytes),Flash Text (Bytes),Static Data (Bytes),Source / note
-PQClean (clean C),ML-KEM-768,-O2,2079000,13.86,,20680,,"mlkem_bench/o2, n=174 mean"
-PQClean (clean C),ML-KEM-768,-O2,2299500,15.33,,20680,,"mlkem_bench/o2, n=174 mean"
-PQClean (clean C),ML-KEM-768,-O2,2608500,17.39,,20680,,"mlkem_bench/o2, n=174 mean"
+PQClean (clean C),ML-KEM-768 keypair,-O2,1317003,8.78,,,,"pqc_energy_mcxn947 suite, mean over 684 ops"
+PQClean (clean C),ML-KEM-768 encapsulate,-O2,1509807,10.07,,,,"pqc_energy_mcxn947 suite, mean over 598 ops"
+PQClean (clean C),ML-KEM-768 decapsulate,-O2,1753460,11.69,,,,"pqc_energy_mcxn947 suite, mean over 514 ops"
+PQClean (clean C),ML-KEM-1024 keypair,-O2,2079000,13.86,,20680,,"mlkem_bench/o2, n=174 mean; relabelled from ML-KEM-768 on 2026-12-24"
+PQClean (clean C),ML-KEM-1024 encapsulate,-O2,2299500,15.33,,20680,,"mlkem_bench/o2, n=174 mean; relabelled from ML-KEM-768 on 2026-12-24"
+PQClean (clean C),ML-KEM-1024 decapsulate,-O2,2608500,17.39,,20680,,"mlkem_bench/o2, n=174 mean; relabelled from ML-KEM-768 on 2026-12-24"
 PQClean (clean C),ML-KEM-768,-O0,4890000,32.60,,20680,,"mlkem_bench, single run"
 PQClean (clean C),ML-KEM-768,-O0,5685000,37.90,,20680,,"mlkem_bench, single run"
 PQClean (clean C),ML-KEM-768,-O0,6810000,45.40,,20680,,"mlkem_bench, single run"
@@ -36,8 +39,21 @@ mbedTLS 3.6.3 (classical),ECDSA P-256 sign,-O2,5104500,34.03,,,,securemark_tls_m
 mbedTLS 3.6.3 (classical),ECDSA P-256 verify,-O2,8430000,56.20,,,,securemark_tls_mcxn947
 mbedTLS 3.6.3 (classical),AES-128 CCM,-O2,12472,0.08,,,,securemark_tls_mcxn947
 mbedTLS 3.6.3 (classical),SHA-256,-O2,3737,0.02,,,,securemark_tls_mcxn947
-pqm4 (M4F asm),ML-KEM-768 keypair,-O3,3376500,22.51,,,,measured; decap/ML-DSA fault on M33
-pqm4 (M4F asm),ML-KEM-768 encapsulate,-O3,3598500,23.99,,,,measured; decap/ML-DSA fault on M33
-pqm4 (M4F asm),ML-KEM-768 decapsulate,-O3,,,,,,FAULTS on M33 (m4f asm)
-pqm4 (M4F asm),ML-DSA-44/65/87,-O3,,,,,,FAULTS on M33 (m4f asm)
-pqm4 (M4F asm),ML-KEM-512 keypair,-O3,,,,,,"measured speedup 1.39x vs PQClean, absolute not captured"
+pqm4 (M4F asm),ML-KEM-512 keypair,-O2,453645,3.02,4392,,,"pqc_matrix_mcxn947, 2647 ops; cross-checked vs wolfSSL and PQClean"
+pqm4 (M4F asm),ML-KEM-512 encapsulate,-O2,455880,3.04,5456,,,"pqc_matrix_mcxn947, 2634 ops; cross-checked vs wolfSSL and PQClean"
+pqm4 (M4F asm),ML-KEM-512 decapsulate,-O2,500850,3.34,5424,,,"pqc_matrix_mcxn947, 2398 ops; cross-checked vs wolfSSL and PQClean"
+pqm4 (M4F asm),ML-KEM-768 keypair,-O2,735210,4.90,5416,,,"pqc_matrix_mcxn947, 1634 ops; cross-checked vs wolfSSL and PQClean"
+pqm4 (M4F asm),ML-KEM-768 encapsulate,-O2,756105,5.04,6488,,,"pqc_matrix_mcxn947, 1588 ops; cross-checked vs wolfSSL and PQClean"
+pqm4 (M4F asm),ML-KEM-768 decapsulate,-O2,812235,5.41,6464,,,"pqc_matrix_mcxn947, 1480 ops; cross-checked vs wolfSSL and PQClean"
+pqm4 (M4F asm),ML-KEM-1024 keypair,-O2,1161480,7.74,6456,,,"pqc_matrix_mcxn947, 1036 ops; cross-checked vs wolfSSL and PQClean"
+pqm4 (M4F asm),ML-KEM-1024 encapsulate,-O2,1178100,7.85,7520,,,"pqc_matrix_mcxn947, 1020 ops; cross-checked vs wolfSSL and PQClean"
+pqm4 (M4F asm),ML-KEM-1024 decapsulate,-O2,1247700,8.32,7496,,,"pqc_matrix_mcxn947, 723 ops; cross-checked vs wolfSSL and PQClean"
+pqm4 (M4F asm),ML-DSA-44 keygen,-O2,1604505,10.70,38304,,,"pqc_matrix_mcxn947, 562 ops; cross-checked vs wolfSSL and PQClean"
+pqm4 (M4F asm),ML-DSA-44 sign,-O2,4158675,27.72,44824,,,"pqc_matrix_mcxn947, 219 ops; cross-checked vs wolfSSL and PQClean"
+pqm4 (M4F asm),ML-DSA-44 verify,-O2,1633575,10.89,8904,,,"pqc_matrix_mcxn947, 552 ops; cross-checked vs wolfSSL and PQClean"
+pqm4 (M4F asm),ML-DSA-65 keygen,-O2,2843790,18.96,60832,,,"pqc_matrix_mcxn947, 318 ops; cross-checked vs wolfSSL and PQClean"
+pqm4 (M4F asm),ML-DSA-65 sign,-O2,7565700,50.44,68888,,,"pqc_matrix_mcxn947, 121 ops; cross-checked vs wolfSSL and PQClean"
+pqm4 (M4F asm),ML-DSA-65 verify,-O2,2802105,18.68,9880,,,"pqc_matrix_mcxn947, 324 ops; cross-checked vs wolfSSL and PQClean"
+pqm4 (M4F asm),ML-DSA-87 keygen,-O2,4823280,32.16,97696,,,"pqc_matrix_mcxn947, 189 ops; cross-checked vs wolfSSL and PQClean"
+pqm4 (M4F asm),ML-DSA-87 sign,-O2,9344775,62.30,107800,,,"pqc_matrix_mcxn947, 98 ops; cross-checked vs wolfSSL and PQClean"
+pqm4 (M4F asm),ML-DSA-87 verify,-O2,4868010,32.45,11952,,,"pqc_matrix_mcxn947, 186 ops; cross-checked vs wolfSSL and PQClean"

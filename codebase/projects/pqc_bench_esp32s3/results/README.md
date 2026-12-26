@@ -10,8 +10,8 @@ of the library, or of the core?
 
 | Board | CPU | Clock | Implementation | keypair | encapsulate | decapsulate | encaps cycles | n | ratio |
 |---|---|---|---:|---:|---:|---:|---:|---:|
-| FRDM-MCXN947 | Cortex-M33 | 150 MHz | wolfSSL native | 7.01 ms | **6.37 ms** | — | 955,000 | 30 | **2.41x** |
-| FRDM-MCXN947 | Cortex-M33 | 150 MHz | PQClean clean C | 13.86 ms | 15.33 ms | — | 2,299,500 | 100 | 1.00x |
+| FRDM-MCXN947 | Cortex-M33 | 150 MHz | wolfSSL native | 7.01 ms | **6.37 ms** | 8.24 ms | 955,000 | 30 | **1.58x** |
+| FRDM-MCXN947 | Cortex-M33 | 150 MHz | PQClean clean C | 8.78 ms | 10.07 ms | 11.69 ms | 1,509,807 | 598 | 1.00x |
 | ESP32-S3 | Xtensa LX7 | 240 MHz | wolfSSL native | 4.87 ms | **6.38 ms** | 7.26 ms | 1,530,237 | 50 | **1.36x** |
 | ESP32-S3 | Xtensa LX7 | 240 MHz | PQClean clean C | 7.68 ms | 8.68 ms | 9.95 ms | 2,083,436 | 50 | 1.00x |
 
@@ -23,17 +23,15 @@ the encapsulated secret exactly, checked per iteration).
 **The ranking holds: wolfSSL is faster than PQClean on both cores.** That part is
 robust and reproducible.
 
-**The magnitude does not hold: 2.41x on the Cortex-M33, 1.36x on the Xtensa.**
-So the earlier two-library comparison was partly measuring the core, not just the
-library. Quoting 2.41x as "the wolfSSL advantage" without a board attached would
-overstate it.
+**The magnitude moves somewhat: 1.58x on the Cortex-M33, 1.36x on the Xtensa.**
+The core changes the library ratio by about 16%, so a ratio should still be
+quoted with its board, but most of the wolfSSL advantage is the library itself.
 
-The cycle counts explain where the difference comes from. PQClean's encapsulate
-costs *fewer* cycles on the Xtensa (2.08M) than on the M33 (2.30M), while
-wolfSSL's costs considerably more (1.53M against 955K). The gap narrows because
-the reference implementation is relatively better on this core and the optimised
-one is relatively worse — which is what one would expect if wolfSSL's advantage
-comes from Cortex-M-specific work.
+The cycle counts show where the difference comes from. Both implementations need
+more cycles on the Xtensa than on the M33, but not equally: PQClean 2.08M against
+1.51M (1.38x more), wolfSSL 1.53M against 955K (1.60x more). wolfSSL loses more
+on the Xtensa, which fits some of its advantage being Cortex-M-specific, but the
+effect is modest.
 
 The wall-clock figures invert for the same reason: 6.38 ms on the Xtensa against
 6.37 ms on the M33, despite a 1.6x clock advantage, because the Xtensa needs 60%

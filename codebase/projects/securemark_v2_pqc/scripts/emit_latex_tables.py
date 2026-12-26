@@ -33,9 +33,9 @@ PQC = [
 ]
 
 LIB = [
-    ("Reference clean C", "PQClean", "\\texttt{-O2}", "15.33", "2,299,500"),
+    ("Reference clean C", "PQClean", "\\texttt{-O2}", "10.07", "1,509,807"),
     ("Embedded engine", "wolfSSL native", "\\texttt{-O2}", "6.37", "955,000"),
-    ("Hand-tuned asm", "pqm4 (Cortex-M4F)", "\\texttt{-O3}", "23.99", "3,598,500"),
+    ("Hand-tuned asm", "pqm4 m4fspeed (Cortex-M4F)", "\\texttt{-O2}", "5.04", "756,105"),
 ]
 
 T3A = [
@@ -49,7 +49,7 @@ SENS = [
     ("PQC\\_All", "414.746", "2042.526", "4.9"),
     ("PQC\\_TLS1.3", "8525.134", "40177.367", "4.7"),
     ("wolfSSL ML-KEM-768 encapsulate", "25.21", "6.37", "4.0"),
-    ("PQClean ML-KEM-768 encapsulate", "37.9 (\\texttt{-O0})", "15.33", "2.47"),
+    ("PQClean ML-KEM-768 encapsulate", "37.9 (\\texttt{-O0})", "10.07", "3.77"),
     ("PQClean ML-DSA-65 sign (median)", "73.72", "74.77", "1.01"),
 ]
 
@@ -100,13 +100,12 @@ files["tab_scores.tex"] = wrap(
 
 files["tab_library.tex"] = wrap(
     "ML-KEM-768 encapsulation across implementation tiers, all measured on the "
-    "same board. The first two rows are a controlled comparison at one "
-    "optimisation level.",
+    "same board, all at \\texttt{-O2}.",
     "tab:library", "llrrr",
     ["Tier", "Implementation", "Flags", "Time (ms)", "Cycles"],
     [(a, b, c, d, e) for a, b, c, d, e in LIB],
-    note="pqm4's Cortex-M4F assembly does not run cleanly on ARMv8-M: "
-         "decapsulation and all of ML-DSA fault on this core.",
+    note="pqm4 built with its own SHA-3 code and assembly Keccak; every "
+         "operation runs on this core and agrees with wolfSSL and PQClean.",
     )
 
 files["tab_task3a.tex"] = wrap(

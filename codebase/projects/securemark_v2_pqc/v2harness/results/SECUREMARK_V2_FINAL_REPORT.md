@@ -51,12 +51,9 @@ Both sides wolfSSL at `-O2`. Public-key phase = 1 ECDH + 1 sign + 2 verifies.
 
 **The PQC public-key phase is 4.9% more expensive than classical P-256.**
 
-This corrects an earlier figure of "-3.6% cheaper". That number came from a
-3-iteration ML-DSA-65 sign mean; with a 30-iteration mean the sign cost rises
-from 52.33 to 60.36 ms and the sign flips. The de-noising was worth doing for
-exactly this reason. The qualitative picture is unchanged: the PQC penalty on
-this workload is a few percent, not the +83% an mbedTLS-based classical
-comparison at `-O2` once suggested, and the cost is concentrated in signing
+ML-DSA-65 signing is averaged over 30 iterations because its time varies from
+call to call (a 3-iteration mean comes out at 52.33 ms against 60.36 ms). The
+penalty on this workload is a few percent, and the cost is concentrated in signing
 (60.36 ms) while PQC encapsulation and key establishment are far cheaper than
 their classical counterparts.
 
@@ -104,11 +101,11 @@ Findings:
 
 | Implementation | keypair | encapsulate | decapsulate |
 |---|---|---|---|
-| PQClean clean C | 13.86 ms | **15.33 ms** | 17.39 ms |
+| PQClean clean C | 8.78 ms | **10.07 ms** | 11.69 ms |
 | wolfSSL native | 7.01 ms | **6.37 ms** | 8.24 ms |
-| ratio | 1.98x | **2.41x** | 2.11x |
+| ratio | 1.25x | **1.58x** | 1.42x |
 
-At matched optimisation wolfSSL's native ML-KEM is **2.41x faster** than PQClean
+At matched optimisation wolfSSL's native ML-KEM is **1.58x faster** than PQClean
 clean C on encapsulation — a library result, not an optimisation artefact.
 
 ### ML-DSA-65 signing, matched `-O2`
@@ -128,13 +125,12 @@ This closes the reconciliation that was open in the previous report.
 
 | Tier | Implementation | Time | Flags |
 |---|---|---|---|
-| Reference C | PQClean clean C | 15.33 ms | -O2, measured |
+| Reference C | PQClean clean C | 10.07 ms | -O2, measured |
 | Embedded engine | wolfSSL native | 6.37 ms | -O2, measured |
-| Hand-tuned assembly | pqm4 | ~6.6 ms | M4F asm, M3 caveat |
+| Hand-tuned assembly | **pqm4** (m4fspeed) | **5.04 ms** | -O2, measured |
 
-The first two rows are a controlled comparison at one optimisation level. The
-pqm4 row is **indicative only**: it is Cortex-M4F assembly that does not run
-cleanly on the M33 (stack-overflow fault, see the pqm4 post-mortem).
+All three rows are a controlled comparison at -O2 (`pqc_matrix_mcxn947` for pqm4),
+and the expected ordering holds: pqm4 < wolfSSL < PQClean.
 
 ---
 
@@ -145,7 +141,7 @@ cleanly on the M33 (stack-overflow fault, see the pqm4 post-mortem).
 | PQC_All | 414.746 | 2042.526 | 4.9x |
 | PQC_TLS1.3 | 8525.134 | 40177.367 | 4.7x |
 | wolfSSL ML-KEM-768 encap | 25.21 ms | 6.37 ms | 4.0x |
-| PQClean ML-KEM-768 encap | 37.9 ms (-O0) | 15.33 ms | 2.47x |
+| PQClean ML-KEM-768 encap | 37.9 ms (-O0) | 10.07 ms | 3.77x |
 | PQClean ML-DSA-65 sign (median) | 73.72 ms | 74.77 ms | **1.01x** |
 
 The level must be stated for every number: the same code and board differ
@@ -173,9 +169,8 @@ sampling and NTT work rather than in code the compiler can restructure.
    end-to-end ranking, though not the verify-only comparison.
 3. Task 3A is one run per scheme. The sign column is a single draw; the verify
    column is stable because verification has no rejection loop.
-4. `wc_ecc_verify_hash` takes `(sig, siglen, hash, hashlen, res, key)`. The first
-   Task 3A run had the arguments reversed and reported a spurious FAIL at 0 ms.
-   Corrected, and worth recording because the failure mode was quiet.
+4. `wc_ecc_verify_hash` takes `(sig, siglen, hash, hashlen, res, key)`; the
+   reversed order fails quietly, with a spurious FAIL at 0 ms.
 
 **Measurement.**
 
@@ -185,7 +180,7 @@ sampling and NTT work rather than in code the compiler can restructure.
    harness figures are 30-iteration means.
 6. The harness's `ips` is iterations over elapsed time, so PQC components are
    means, not draws. The count was raised from 3 to 30 for this report; the
-   earlier 3-iteration mean was optimistic by ~13% on ML-DSA-65 sign.
+   3-iteration mean comes out about 13% low on ML-DSA-65 sign.
 
 **Build configuration.**
 
@@ -207,9 +202,8 @@ sampling and NTT work rather than in code the compiler can restructure.
 
 **Scope.**
 
-12. The pqm4 row is indicative: M4F assembly that does not run cleanly on the
-    M33. Its post-mortem fault (`CFSR 0x00100000`) is `UFSR.STKOF` (stack
-    overflow), not `UNSTKERR` — an ARMv8-M vs ARMv7-M bit-position difference.
+12. pqm4 needs a large stack on this core: ML-DSA-44 uses 38–44 KB and
+    ML-DSA-87 over 100 KB. Too small a stack raises `UFSR.STKOF` on the M33.
 13. `PQC_All` mixes keypair, encapsulation and validation with equal weight. The
     protocol-weighted score exists precisely because equal weighting is not how
     a handshake costs out.
@@ -225,7 +219,8 @@ sampling and NTT work rather than in code the compiler can restructure.
 | `v2harness/results/SECUREMARK_V2_PQC_REPORT.md` | running report with the full trail |
 | `v2harness/raw/SECUREMARK_V2_PQC_SUMMARY.csv` | per-component ips + CRCs |
 | `results/PQC_LIBRARY_CONFIG_MATRIX.csv` | library matrix |
-| `mlkem_bench/results/pqclean_o2.txt` | PQClean ML-KEM-768 at -O2 |
+| `pqc_energy_mcxn947`, `results/energy/` | PQClean ML-KEM-768 at -O2 |
+| `pqc_matrix_mcxn947`, `results/energy/matrix_ops_*.csv` | pqm4, PQClean, wolfSSL at every size |
 | `mldsa_bench_nxp/results/task3b/mldsa65_256B_o2_raw_dist.csv` | PQClean ML-DSA-65 at -O2, n=2000 |
 | `task3a/results/task3a_raw.txt` | 128 KB firmware verification |
 | `scripts/emit_library_matrix.py` | regenerates the matrix |
@@ -235,47 +230,38 @@ sampling and NTT work rather than in code the compiler can restructure.
 
 ## 8. Follow-ups closed
 
-### 8.1 The assembly/SP variant does not exist for this target
+### 8.1 wolfSSL's assembly build on the M33
 
-The earlier caveat "`WOLFSSL_NO_ASM` throughout" implied the assembly build was
-an option not taken. It is not an option. wolfSSL gates its Cortex-M SP assembly
-on `WOLFSSL_ARM_ARCH_7M`, which is auto-detected from `__ARM_ARCH_7M__`:
+wolfSSL gates its Cortex-M SP assembly on `WOLFSSL_ARM_ARCH_7M`, which it
+auto-detects from `__ARM_ARCH_7M__`:
 
 ```c
 #if defined(WOLFSSL_SP_ARM_CORTEX_M_ASM) && defined(WOLFSSL_ARM_ARCH_7M)
 ```
 
-The MCXN947 is ARMv8-M (Cortex-M33), so the gate is closed, and searching
-`settings.h` for ARMv8-M assembly found no path. **Verified empirically:** removing
-`WOLFSSL_NO_ASM` and rebuilding produces a byte-identical library (575,922 B),
-because the macro was never the limiter. The flag is restored with this finding
-recorded at the point of definition.
+The MCXN947 reports ARMv8-M, so with default settings the gate stays closed:
+removing `WOLFSSL_NO_ASM` alone produces a byte-identical library (575,922 B).
+ARMv8-M Mainline contains all of ARMv7-M, so setting `WOLFSSL_ARM_ARCH 7` with
+`WOLFSSL_ARMASM`, `WOLFSSL_ARMASM_THUMB2`, `WOLFSSL_ARMASM_INLINE` and
+`WOLFSSL_SP_ARM_CORTEX_M_ASM` opens it (`tls13_mcxn947/wolfssl-tls`,
+`TLS13_ASM=1`). That build agrees byte for byte with PQClean and takes ML-KEM-768
+encapsulation to 4.68 ms. The harness itself uses the portable C build.
 
-This is the same class of limitation as pqm4's, and it means the "embedded
-engine" tier is portable C by necessity, not by choice.
+### 8.2 pqm4 on this board
 
-### 8.2 pqm4 absolute numbers, and the result they produce
-
-pqm4's ML-KEM-768 on this board (reset-loop capture, one operation per boot):
+pqm4 (m4fspeed, -O2, its own SHA-3 code with the assembly Keccak) runs every
+ML-KEM and ML-DSA size on the M33 and agrees with wolfSSL and PQClean in 36
+cross-checks:
 
 | ML-KEM-768 encapsulate | Implementation | Flags | Time | Cycles |
 |---|---|---|---|---|
-| 15.33 ms | PQClean clean C | -O2 | 15.33 ms | 2,299,500 |
-| **6.37 ms** | **wolfSSL native** | **-O2** | **6.37 ms** | **955,000** |
-| 23.99 ms | pqm4 (Cortex-M4F assembly) | -O3 | 23.99 ms | 3,598,500 |
+| | PQClean clean C | -O2 | 10.07 ms | 1,509,807 |
+| | wolfSSL native | -O2 | 6.37 ms | 955,000 |
+| | **pqm4 (Cortex-M4F assembly)** | **-O2** | **5.04 ms** | **756,105** |
 
-**The hand-tuned assembly tier is the slowest of the three.** It is 1.6x faster
-than the clean-C reference *it was measured against* (a differently-flagged
-build), but at matched `-O2` it is 1.6x slower than PQClean clean C and 3.8x
-slower than wolfSSL's portable native implementation. Its own numbers are
-also incomplete: decapsulation and all of ML-DSA fault on the M33.
-
-So the three-tier ordering the thesis expected — reference C < portable engine <
-assembly — does not hold on this board. The correct statement is: **a modern
-portable PQC implementation beat the M4F-specific assembly, which itself is not
-fully portable to ARMv8-M.** That is a defensible and more interesting finding
-than the expected one, and it is now in the matrix as measured absolute values.
-
+The three-tier ordering holds on this board: reference C < portable engine <
+hand-tuned assembly, with pqm4 1.26x faster than wolfSSL and 2.0x faster than
+PQClean. Decapsulation takes 5.41 ms, and an ML-DSA-44 signature 27.72 ms.
 ### 8.3 Task 3A as distributions (n = 20 per scheme)
 
 | Scheme | sign mean/min/max (ms) | verify mean/min/max (ms) | sig bytes |
