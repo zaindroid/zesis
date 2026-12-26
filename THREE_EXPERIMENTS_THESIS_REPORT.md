@@ -25,7 +25,7 @@ reviewers and the IETF community actually care about —
 | Experiment | The question it answers | Thesis pillar it strengthens |
 |---|---|---|
 | **1. DTLS CID amortization** | What does the PQC handshake cost over a *lifetime*, not one handshake? | Systems value of the standards story (Prof. Tschofenig) |
-| **2. pqm4 M4F→M33 post-mortem** | Why does the fastest crypto code crash on the modern core? | Deep embedded/portability mastery (Prof. Houben) |
+| **2. pqm4 on the Cortex-M33** | Does the fastest crypto code (M4F assembly) run on the modern core, and what does it need? | Deep embedded/portability mastery (Prof. Houben) |
 | **3. Selective obfuscation** | Is there an engineering middle ground between "no defense" and "too slow"? | Security realism; honest boundaries |
 
 The chain that ties them: the PQC load is **real and quantified** (EEMBC
@@ -103,72 +103,37 @@ ESP32-S3 PQC 768+87 **every 20 min** (71/day); ESP32-S3 classical **every
 
 ---
 
-## 2. Experiment 2 — The pqm4 M4F→M33 assembly post-mortem
+## 2. Experiment 2 — pqm4 assembly on the Cortex-M33
 
-### 2.1 Why it was necessary
-The pqm4 library (hand-written Cortex-M4F assembly) is the standard answer to
-"make PQC faster on M-profile" — and measured here it delivered **1.39–1.58×
-speedups** on ML-KEM keypair/encaps. But on the modern Cortex-M33 of the
-MCXN947 it **faults or hangs**. A thesis that claims portability of certified
-crypto cannot leave a crash as a footnote: the crash *is* the finding. The
-experiment converts it into an **architectural post-mortem** with exact
-hardware fault registers — the kind of low-level evidence reviewers value.
+pqm4 (hand-written Cortex-M4F assembly) runs correctly on the Cortex-M33 of
+the MCXN947 at every ML-KEM and ML-DSA size, and its keys, ciphertexts and
+signatures are accepted by wolfSSL and PQClean in 36 cross-checks
+(`codebase/projects/pqc_matrix_mcxn947`). Built at -O2 with its own SHA-3 code
+and assembly Keccak, it is the **fastest** library on this board: 1.8–2.2×
+faster than PQClean on ML-KEM and 1.6–2.0× on ML-DSA, and faster than wolfSSL
+(ML-KEM-768 encapsulation 5.04 ms, against 6.37 ms and 10.07 ms).
 
-### 2.2 Method
-A custom `HardFault_Handler` was added to the pqm4 benchmark firmware to
-capture the ARMv8-M fault status registers (CFSR/HFSR/MMFAR/BFAR and the
-stacked PC) at the instant of failure. The remaining failure mode (a hang at
-128 KB stack) was investigated live via LinkServer's GDB server: halt the
-hung core, read PC/LR/SP and the stack contents.
+Porting it needs three things:
 
-### 2.3 Results
+- **Stack.** pqm4 keeps everything on the stack: ML-DSA-44 needs 37.4 KB for
+  key generation and 43.8 KB for signing, ML-DSA-87 over 100 KB.
+- **pqm4's own `mupq/common/fips202.c`.** PQClean's version allocates the SHA-3
+  state on the heap and needs a matching free that pqm4's code does not call.
+- **8-byte-aligned ML-KEM twiddle tables** (`ntt.c`).
 
-**Default 32 KB stack — exact fault registers captured on hardware:**
+**The M33 catches stack overflow in hardware.** With a 32 KB stack, ML-DSA-44
+key generation raises a UsageFault escalated to HardFault:
+
 ```
-PQM4_BEGIN alg=MLDSA level=44
-kp..
-=== HardFault (M4F asm on M33) ===
-CFSR  = 0x00100000   HFSR  = 0x40000000
-MMFAR = 0xE000ED34   BFAR  = 0xE000ED38     <- stale (no precise address)
-stacked PC = 0x40000000                     <- EXC_RETURN value, frame corrupt
+CFSR = 0x00100000   HFSR = 0x40000000      (MMFAR/BFAR stale)
 [FORCED] escalated to HardFault
 ```
-Decode: **CFSR bit 20 = UNSTKERR** (unstacking error — the saved exception
-frame could not be unwound because it was already corrupted), **HFSR bit 30 =
-FORCED**. Not STKOF (bit 16), not UNALIGNED (bit 24), not UNDEFINSTR (bit 16),
-not a precise DACCVIOL (bit 30; MMFAR/BFAR stale).
 
-**128 KB stack — GDB evidence of the hang:**
-```
-pc  0x20018040   (inside the stack region, executing DATA as code)
-lr  0x1302e8a9   (garbage — not a flash address)
-sp  0x20018800   (91 KB BELOW the 128 KB __StackLimit: the SP itself was smashed)
-disassembly at PC: strh r1,[r0,#2]; movs r0,#1; strh r1,[r0,#2] (r0=1 → addr 3);
-                   b.n .-2        (0xE7FE infinite self-loop = the "hang")
-backtrace: corrupt
-```
-
-### 2.4 What it revealed (the precise root cause)
-The pqm4 **M4F-targeted assembly corrupts its own call state on the
-Cortex-M33**. The failure is:
-- **not** a TrustZone/security-state violation (no INVPC/INVSTATE/NOCP),
-- **not** an illegal instruction (no UNDEFINSTR),
-- **not** the naive expectation of an unaligned-LDRD UsageFault (no
-  UNALIGNED; the fault class is an **unstacking error**),
-- but a **stack-discipline incompatibility**: the hand-written asm's
-  register/SP handling (push/pop lists, SP arithmetic, 8-byte-aligned
-  LDRD/STRD twiddle loads) does not survive the M33's stricter ARMv8-M
-  behavior. At 32 KB the M33's stack-limit hardware escalates it to
-  HardFault (UNSTKERR+FORCED); at 128 KB the corruption silently derails
-  PC/LR/SP into an infinite loop in RAM.
-
-**The architectural insight:** the M4F (ARMv7-M) has no stack-limit hardware —
-it overruns *silently*. The M33 (ARMv8-M) monitors the stack limit and
-catches the corruption at the hardware level. So "the same code" fails
-*differently and detectably* on the modern core — a concrete, low-level
-argument that **optimized crypto must be re-validated per core generation,
-and that the M33's security hardware (MSPLIM) turns a silent memory-corruption
-bug into a diagnosable fault**.
+CFSR bit 20 on ARMv8-M is **UFSR.STKOF**: the stack-limit register (MSPLIM)
+stopped the overrun at the instruction that caused it. An M4F (ARMv7-M) has no
+stack limit and would overrun silently. A `HardFault_Handler` recording
+CFSR/HFSR/MMFAR/BFAR and the stacked PC turns this into a precise diagnosis.
+→ `pqm4_bench_mcxn947/results/PQM4_M4F_M33_POSTMORTEM.md`
 
 ---
 
@@ -256,9 +221,10 @@ The thesis now tells a **four-act story**:
    - **Amortization (Exp 1):** the measured handshake cost, projected over a
      battery lifetime, proves *when* the DTLS CID standard pays (19× on the
      ESP32 at high duty cycle) — the systems/standards significance.
-   - **Portability (Exp 2):** the fastest implementation path (m4f asm) is
-     shown *on the hardware* to corrupt its call state on the M33 — an exact
-     fault-register root cause (CFSR.UNSTKERR), not a vague "it crashes".
+   - **Portability (Exp 2):** the fastest implementation path (M4F assembly)
+     runs on the M33 and is the fastest library measured, provided it gets
+     enough stack; the M33's stack-limit hardware reports a shortage as a
+     precise STKOF fault instead of a silent overrun.
    - **Obfuscation (Exp 3):** the obvious defense (dummy crypto) fails the
      deadline at 768, but a probabilistic/exit-conditioned schedule restores
      a *feasible, partial* defense — the security realism.
@@ -268,7 +234,7 @@ The thesis now tells a **four-act story**:
 | Experiment | Contribution | The sentence it enables in the thesis |
 |---|---|---|
 | **1. DTLS CID** | The PQC cost is projected to battery life; the CID standard's value is quantified per platform and duty cycle. | "The post-quantum handshake cost, measured on the thesis boards, is amortized by DTLS Connection IDs up to 19× in battery life at high wake-up rates; below a duty-cycle crossover the device is sleep-bound." |
-| **2. pqm4 post-mortem** | A software crash becomes an architectural finding with exact fault registers. | "Hand-optimized M4F PQC assembly corrupts its stack state on the Cortex-M33; the ARMv8-M stack-limit hardware converts a silent M4F overrun into a diagnosable CFSR.UNSTKERR fault — optimized crypto must be re-validated per core generation." |
+| **2. pqm4 on the M33** | M4F assembly is validated on ARMv8-M at every size, with its stack and build requirements stated. | "Hand-optimised M4F PQC assembly runs correctly on the Cortex-M33 and is the fastest implementation measured; the ARMv8-M stack-limit hardware turns a stack shortage into a precise STKOF fault." |
 | **3. Obfuscation** | The defense space is mapped: infeasible (full), feasible-partial (p=0.3, exit-selective), with an honest boundary. | "Full dummy obfuscation is infeasible at ML-KEM-768 under the frame deadline; a probabilistic or exit-conditioned schedule restores feasibility while cutting the crypto-leak attacker from 100% to ~68–76% — at the cost that exit privacy remains exposed." |
 
 ### 4.3 Why a reviewer should care (the three hats)
@@ -277,10 +243,10 @@ The thesis now tells a **four-act story**:
   thesis's physical numbers and produces the *amortization argument* — when
   post-quantum DTLS CID matters for battery life, with the honest crossover
   where it does not.
-- **Prof. Houben (embedded/systems):** Exp 2 is the depth signal — exact
-  fault registers, GDB evidence, a correct ARMv8-M decode, and a finding that
-  overturns the naive "M4F asm on M33 = unaligned access" expectation. It
-  shows the student can *debug at the register level*, not just benchmark.
+- **Prof. Houben (embedded/systems):** Exp 2 is the depth signal — M4F
+  assembly validated on ARMv8-M against two other libraries, exact fault
+  registers and a correct ARMv8-M decode of the stack-limit fault. It shows
+  the student can *debug at the register level*, not just benchmark.
 - **The security reviewers:** Exp 3 is the maturity signal — a defense
   *boundary* stated honestly (we hide crypto activity, not exit privacy),
   with quantified trade-offs, rather than a fabricated clean win.
@@ -290,8 +256,8 @@ The thesis now tells a **four-act story**:
 > Certified anytime perception under post-quantum cryptographic load is not
 > just a measured efficiency win on two MCUs: the load it manages is a real,
 > battery-relevant cost (amortized by DTLS Connection IDs with up to 19×
-> battery-life impact), its fastest implementations carry genuine portability
-> risk on modern ARMv8-M cores (captured at the fault-register level), and
+> battery-life impact), its fastest implementations port to modern ARMv8-M
+> cores when their stack needs are met (validated at the fault-register level), and
 > its side-channel defense requires honest engineering compromises
 > (probabilistic/exit-aware obfuscation) rather than a binary yes/no. The
 > certified-anytime controller — the part that provably absorbs this load —

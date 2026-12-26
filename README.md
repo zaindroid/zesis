@@ -20,18 +20,21 @@ Boards: FRDM-MCXN947 (Cortex-M33 @ 150 MHz, eIQ Neutron NPU) and ESP32-S3 (Xtens
 | Three-exit model, validation accuracy | exit1 73.3% · exit2 92.3% · exit3 93.1% (single-exit control 94.5%) | `TRAINING_EVIDENCE.pdf` |
 | Certified risk tiers | **6 of 9** pass the frozen protocol (safety-critical miss ≤ α on a single test touch) | `data/splits/` + `coverage_validation_table.csv` |
 | Conformal coverage under distribution shift | static collapses 95.8% → 48.6%; adaptive (ACI) holds 93.9–94.9% at +3.3% compute | `results/ttca/` |
-| PQC handshake vs classical (same library, `-O2`) | **+4.9%** — 99.5 ms vs 94.9 ms | `SECUREMARK_V2_TSCHOFENIG_REPORT.pdf` |
-| Library choice vs algorithm choice | **2.41x** spread at identical flags (wolfSSL 6.37 ms vs PQClean 15.33 ms, ML-KEM-768 encaps) | `results/PQC_LIBRARY_CONFIG_MATRIX.csv` |
+| PQC handshake vs classical (same library, `-O2`) | **+4.9%** — 99.5 ms vs 94.9 ms (sum of the separately timed operations, C build) | `SECUREMARK_V2_TSCHOFENIG_REPORT.pdf` |
+| Full TLS 1.3 handshake, pure PQ vs classical | ML-KEM-768 + ML-DSA-44 **91–95 ms** (pqm4 / wolfSSL) vs X25519 + ECDSA **58 ms**; ratio 0.97x–1.95x depending on the wolfSSL build | `results/tls13/`, `PQC_REPORT_HANNES.pdf` |
+| Library ranking, all ML-KEM / ML-DSA sizes | pqm4 fastest, PQClean slowest (ML-KEM-768 encaps 5.04 / 6.46 / 10.02 ms) | `results/energy/matrix_ops_c.csv` |
+| Library choice vs algorithm choice | **1.58x** spread at identical flags (wolfSSL 6.37 ms vs PQClean 10.07 ms, ML-KEM-768 encaps) | `results/PQC_LIBRARY_CONFIG_MATRIX.csv` |
 | 128 KB firmware verification | HashML-DSA-65 **24.45 ms** beats ECDSA P-256 **26.70 ms** | `task3a/results/` |
 | ML-DSA signing tail | worst/median up to **6.9x** — median fits a 10 Hz budget, worst case does not | `results/task3b/` |
 | Joint exit + crypto scheduling | −41% time, −39% energy, 0 deadline misses vs naive (simulation on measured costs) | `results/learned_policy/` |
 
 ## Start here
 
-Three PDFs, written to be read in this order:
+Four PDFs, written to be read in this order:
 
 | File | What it covers |
 |---|---|
+| `PQC_REPORT_HANNES.pdf` | current PQC results: every ML-KEM / ML-DSA size in wolfSSL, PQClean and pqm4 (time, energy, memory), TLS 1.3 handshakes, wolfSSL build settings, SecureMark-V2 |
 | `SECUREMARK_V2_TSCHOFENIG_REPORT.pdf` | the PQC benchmarking brief: harness, scores, PQC vs classical, library matrix, and a status table of what is done and open |
 | `AI_EVIDENCE_HOUBEN.pdf` | the perception side: model, training, conformal certification, adaptive conformal, and the LTC no-go decision |
 | `TRAINING_EVIDENCE.pdf` | the trained model in detail: architecture, config, curves, checkpoints |
@@ -46,6 +49,11 @@ Three PDFs, written to be read in this order:
 | `codebase/projects/gtsrb_policy_freerun/` | on-device multi-exit firmware, energy captures |
 | `codebase/projects/gtsrb_multiexit_esp32s3/` | ESP32-S3 port of the perception benchmark |
 | `codebase/projects/pqc_bench_zephyr/` | the same PQC primitives under Zephyr, both boards |
+| `codebase/projects/pqc_matrix_mcxn947/` | every ML-KEM / ML-DSA size in wolfSSL, PQClean and pqm4: time, energy, stack |
+| `codebase/projects/pqc_energy_mcxn947/` | PPK2 energy per operation (ML-KEM-768 burst images and the 19-operation suite) |
+| `codebase/projects/tls13_mcxn947/` | TLS 1.3 handshakes with ML-KEM / ML-DSA, client and server on one board |
+| `results/energy/`, `results/tls13/` | tables derived from those runs, each with a README naming its source log |
+| `tools/` | PPK2 and serial capture, analysis and report scripts (`tools/README.md`) |
 | `MODEL_FILES/` | the trained model: `.tflite` (self-contained), weights, architecture diagram |
 | `energy resulkts/` | raw PPK2 power traces (not committed — 300 MB+) |
 
@@ -65,6 +73,10 @@ The PQC benchmark has its own recipe with the exact toolchain paths:
 ```bash
 cat codebase/projects/securemark_v2_pqc/REPRODUCE.md
 ```
+
+The operation matrix, energy and TLS 1.3 projects each have a README with the
+build commands, the firmware variants, the capture steps and the analysis
+commands that regenerate the tables in `results/`.
 
 ## What was actually trained, and what was not
 

@@ -651,30 +651,37 @@ sleep-bound (CID ≈ 3% on the MCX); at 1/min wake-ups the CID is a **19×
 battery-life feature on the ESP32**. The standards argument now has physical
 numbers and a quantified crossover. → `results/DTLS_CID_REPORT.md`
 
-### 6.2 Experiment 2 — pqm4 M4F→M33 assembly portability post-mortem (hardware-verified)
+### 6.2 Experiment 2 — pqm4 assembly on the Cortex-M33 (hardware-verified)
 
-The pqm4 hand-written M4F assembly gives 1.39–1.58× ML-KEM speedups but
-faults on the Cortex-M33. A custom HardFault handler captured the exact
-ARMv8-M fault registers; the 128 KB-stack hang was investigated live via GDB.
+pqm4 (hand-written Cortex-M4F assembly) runs correctly on the Cortex-M33 of
+the MCXN947 at every ML-KEM and ML-DSA size, and its keys, ciphertexts and
+signatures are accepted by wolfSSL and PQClean in 36 cross-checks
+(`codebase/projects/pqc_matrix_mcxn947`). Built at -O2 with its own SHA-3 code
+and assembly Keccak, it is the **fastest** library on this board: 1.8–2.2×
+faster than PQClean on ML-KEM and 1.6–2.0× on ML-DSA, and faster than wolfSSL
+(ML-KEM-768 encapsulation 5.04 ms, against 6.37 ms and 10.07 ms).
 
-**32 KB stack (default):**
+Porting it needs three things:
+
+- **Stack.** pqm4 keeps everything on the stack: ML-DSA-44 needs 37.4 KB for
+  key generation and 43.8 KB for signing, ML-DSA-87 over 100 KB.
+- **pqm4's own `mupq/common/fips202.c`.** PQClean's version allocates the SHA-3
+  state on the heap and needs a matching free that pqm4's code does not call.
+- **8-byte-aligned ML-KEM twiddle tables** (`ntt.c`).
+
+**The M33 catches stack overflow in hardware.** With a 32 KB stack, ML-DSA-44
+key generation raises a UsageFault escalated to HardFault:
+
 ```
 CFSR = 0x00100000   HFSR = 0x40000000      (MMFAR/BFAR stale)
 [FORCED] escalated to HardFault
 ```
-Decode: **CFSR bit 20 = UNSTKERR** (unstacking error — the saved exception
-frame was already corrupted), HFSR FORCED. Not TrustZone, not an illegal
-instruction, not the naive unaligned-LDRD UsageFault.
 
-**128 KB stack (GDB halt):** PC 0x20018040 **inside the stack region
-executing data** (0xE7FE infinite self-loop), LR garbage, SP 91 KB below the
-128 KB stack limit, backtrace corrupt.
-
-**Root cause:** the M4F-targeted asm corrupts its own call state on the M33 —
-a stack-discipline incompatibility. The architectural insight: the M4F
-(ARMv7-M) overruns *silently*; the M33's stack-limit hardware (MSPLIM) turns
-the corruption into a **diagnosable fault (UNSTKERR)** — so optimized crypto
-must be re-validated per core generation. → `results/PQM4_M4F_M33_POSTMORTEM.md`
+CFSR bit 20 on ARMv8-M is **UFSR.STKOF**: the stack-limit register (MSPLIM)
+stopped the overrun at the instruction that caused it. An M4F (ARMv7-M) has no
+stack limit and would overrun silently. A `HardFault_Handler` recording
+CFSR/HFSR/MMFAR/BFAR and the stacked PC turns this into a precise diagnosis.
+→ `pqm4_bench_mcxn947/results/PQM4_M4F_M33_POSTMORTEM.md`
 
 ### 6.3 Experiment 3 — selective / probabilistic side-channel obfuscation
 
