@@ -1,0 +1,52 @@
+{
+  "label": "pqclean_mlkem768",
+  "file": "ppk_pqclean_mlkem768_20261224T105109.csv",
+  "burst_source": "current-level (no trigger edge found)",
+  "fs_hz": 100000,
+  "ops": 500,
+  "voltage_v": 3.3,
+  "burst_ms": 9436.83,
+  "per_op_ms": 18.874,
+  "burst_mean_ma": 15.83,
+  "burst_peak_ma": 19.082,
+  "busy_idle_150mhz_ma": 13.785,
+  "low_gap_12mhz_ma": 2.501,
+  "bursts_used": 3,
+  "burst_energy_mj": 493.077,
+  "energy_per_op_uj": 986.15,
+  "energy_per_op_uj_sd": 0.32,
+  "net_energy_per_op_uj": 127.59,
+  "net_energy_per_op_uj_sd": 14.15,
+  "spectral_peak_hz": 106.0,
+  "spectral_period_ms": 9.434,
+  "windows_found": 8,
+  "per_burst": [
+    {
+      "start_s": 140.88,
+      "burst_ms": 9435.49,
+      "energy_j": 0.4929,
+      "net_j": 0.0719,
+      "mean_ua": 15830.1665,
+      "busy_ua": 13520.501,
+      "low_ua": 2489.365
+    },
+    {
+      "start_s": 152.846,
+      "burst_ms": 9437.42,
+      "energy_j": 0.4932,
+      "net_j": 0.0605,
+      "mean_ua": 15837.0587,
+      "busy_ua": 13893.604,
+      "low_ua": 2507.259
+    },
+    {
+      "start_s": 164.814,
+      "burst_ms": 9437.57,
+      "energy_j": 0.4931,
+      "net_j": 0.0589,
+      "mean_ua": 15833.0703,
+      "busy_ua": 13940.283,
+      "low_ua": 2507.259
+    }
+  ]
+}

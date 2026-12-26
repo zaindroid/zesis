@@ -1,0 +1,64 @@
+1798106573.401	[open]
+1798106591.014	[lost]
+1798106851.577	[open]
+1798106861.134	E,done,cycle=1,ops_done=500,cycles=1411992750,ms=9413,rc_rng=0,rc_init=0,rc_kp=0,rc_enc=0,ss0=f057464b
+1798106870.083	E,boot,core_hz=150000000,ops=500
+1798106874.995	S,boot,core_hz=150000000,n_ops=19,burst_s=2,rng_rc=0
+1798106877.434	S,op,1,0,wolf_mlkem768_keypair,ops=352,cycles=300165594,rc=0,chk=       0
+1798106880.890	S,op,1,1,wolf_mlkem768_encaps,ops=314,cycles=300111265,rc=0,chk=da8c1b56
+1798106884.548	S,op,1,2,wolf_mlkem768_decaps,ops=243,cycles=300534294,rc=0,chk=e096b30c
+1798106887.994	S,op,1,3,pqclean_mlkem768_keypair,ops=228,cycles=300322821,rc=0,chk=7f93c0d4
+1798106891.695	S,op,1,4,pqclean_mlkem768_encaps,ops=198,cycles=301420988,rc=0,chk=36d8d261
+1798106895.149	S,op,1,5,pqclean_mlkem768_decaps,ops=170,cycles=300239756,rc=0,chk=71bbaec8
+1798106898.609	S,op,1,6,wolf_mldsa44_keygen,ops=138,cycles=300572447,rc=0,chk=       0
+1798106902.253	S,op,1,7,wolf_mldsa44_sign,ops=55,cycles=301718533,rc=0,chk= 93de9fe
+1798106905.898	S,op,1,8,wolf_mldsa44_verify,ops=140,cycles=300190541,rc=0,chk=       0
+1798106909.349	S,op,1,9,wolf_mldsa65_keygen,ops=80,cycles=301663788,rc=0,chk=       0
+1798106913.002	S,op,1,10,wolf_mldsa65_sign,ops=31,cycles=304003635,rc=0,chk=1d31bfa1
+1798106916.459	S,op,1,11,wolf_mldsa65_verify,ops=83,cycles=302945017,rc=0,chk=       0
+1798106920.122	S,op,1,12,wolf_mldsa87_keygen,ops=47,cycles=304811247,rc=0,chk=       0
+1798106923.783	S,op,1,13,wolf_mldsa87_sign,ops=24,cycles=308236388,rc=0,chk=63c15064
+1798106927.427	S,op,1,14,wolf_mldsa87_verify,ops=48,cycles=303721010,rc=0,chk=       0
+1798106930.879	S,op,1,15,wolf_p256_keygen,ops=165,cycles=301773119,rc=0,chk=       0
+1798106934.528	S,op,1,16,wolf_p256_ecdh,ops=83,cycles=301814326,rc=0,chk=ce110db0
+1798106937.977	S,op,1,17,wolf_p256_ecdsa_sign,ops=119,cycles=301536549,rc=0,chk=aa7fbc7d
+1798106941.634	S,op,1,18,wolf_p256_ecdsa_verify,ops=76,cycles=301422542,rc=0,chk=       0
+1798106942.647	S,end,1
+1798106945.082	S,op,2,0,wolf_mlkem768_keypair,ops=352,cycles=300167578,rc=0,chk=       0
+1798106948.737	S,op,2,1,wolf_mlkem768_encaps,ops=314,cycles=300102473,rc=0,chk=38b0e363
+1798106952.190	S,op,2,2,wolf_mlkem768_decaps,ops=243,cycles=300527490,rc=0,chk=10b73c7c
+1798106955.652	S,op,2,3,pqclean_mlkem768_keypair,ops=228,cycles=300214926,rc=0,chk=4709cb6c
+1798106959.314	S,op,2,4,pqclean_mlkem768_encaps,ops=200,cycles=300726042,rc=0,chk=6bef031d
+1798106962.767	S,op,2,5,pqclean_mlkem768_decaps,ops=172,cycles=300522986,rc=0,chk=5d7be280
+1798106966.430	S,op,2,6,wolf_mldsa44_keygen,ops=138,cycles=300573196,rc=0,chk=       0
+1798106969.880	S,op,2,7,wolf_mldsa44_sign,ops=56,cycles=300035740,rc=0,chk=e1413d2e
+1798106973.526	S,op,2,8,wolf_mldsa44_verify,ops=140,cycles=300159601,rc=0,chk=       0
+1798106976.975	S,op,2,9,wolf_mldsa65_keygen,ops=80,cycles=301661105,rc=0,chk=       0
+1798106980.656	S,op,2,10,wolf_mldsa65_sign,ops=32,cycles=308525099,rc=0,chk=290a231b
+1798106984.139	S,op,2,11,wolf_mldsa65_verify,ops=83,cycles=302932484,rc=0,chk=       0
+1798106987.835	S,op,2,12,wolf_mldsa87_keygen,ops=47,cycles=304812462,rc=0,chk=       0
+1798106991.478	S,op,2,13,wolf_mldsa87_sign,ops=28,cycles=300206382,rc=0,chk=80d7fc26
+1798106994.930	S,op,2,14,wolf_mldsa87_verify,ops=48,cycles=303664797,rc=0,chk=       0
+1798106998.607	S,op,2,15,wolf_p256_keygen,ops=165,cycles=301773119,rc=0,chk=       0
+1798107002.064	S,op,2,16,wolf_p256_ecdh,ops=83,cycles=301814240,rc=0,chk=115e34e8
+1798107005.721	S,op,2,17,wolf_p256_ecdsa_sign,ops=119,cycles=301536561,rc=0,chk=e0e66551
+1798107009.184	S,op,2,18,wolf_p256_ecdsa_verify,ops=76,cycles=301658467,rc=0,chk=       0
+1798107010.200	S,end,2
+1798107012.829	S,op,3,0,wolf_mlkem768_keypair,ops=352,cycles=300266355,rc=0,chk=       0
+1798107016.277	S,op,3,1,wolf_mlkem768_encaps,ops=314,cycles=300054745,rc=0,chk=c3bc6533
+1798107019.930	S,op,3,2,wolf_mlkem768_decaps,ops=243,cycles=300490554,rc=0,chk=13f5b4a3
+1798107023.394	S,op,3,3,pqclean_mlkem768_keypair,ops=228,cycles=300292590,rc=0,chk=f5206104
+1798107027.032	S,op,3,4,pqclean_mlkem768_encaps,ops=200,cycles=300717642,rc=0,chk=c437765e
+1798107030.483	S,op,3,5,pqclean_mlkem768_decaps,ops=172,cycles=300515764,rc=0,chk=d8735880
+1798107033.939	S,op,3,6,wolf_mldsa44_keygen,ops=138,cycles=300570016,rc=0,chk=       0
+1798107037.604	S,op,3,7,wolf_mldsa44_sign,ops=57,cycles=301025053,rc=0,chk=21e0ff1e
+1798107041.050	S,op,3,8,wolf_mldsa44_verify,ops=140,cycles=300117878,rc=0,chk=       0
+1798107044.700	S,op,3,9,wolf_mldsa65_keygen,ops=80,cycles=301662250,rc=0,chk=       0
+1798107048.346	S,op,3,10,wolf_mldsa65_sign,ops=43,cycles=305855319,rc=0,chk=548e814c
+1798107051.799	S,op,3,11,wolf_mldsa65_verify,ops=83,cycles=302984110,rc=0,chk=       0
+1798107055.442	S,op,3,12,wolf_mldsa87_keygen,ops=47,cycles=304811565,rc=0,chk=       0
+1798107059.294	S,op,3,13,wolf_mldsa87_sign,ops=25,cycles=318143603,rc=0,chk=aca7533a
+1798107062.733	S,op,3,14,wolf_mldsa87_verify,ops=48,cycles=303628944,rc=0,chk=       0
+1798107066.383	S,op,3,15,wolf_p256_keygen,ops=165,cycles=301773119,rc=0,chk=       0
+1798107069.852	S,op,3,16,wolf_p256_ecdh,ops=83,cycles=301814323,rc=0,chk=aeb425ec
+1798107073.507	S,op,3,17,wolf_p256_ecdsa_sign,ops=119,cycles=301536920,rc=0,chk= 7497258

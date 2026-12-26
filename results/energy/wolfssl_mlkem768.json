@@ -1,0 +1,106 @@
+{
+  "label": "wolfssl_mlkem768",
+  "file": "ppk_wolfssl_mlkem768_20261224T103801.csv",
+  "burst_source": "current-level (no trigger edge found)",
+  "fs_hz": 100000,
+  "ops": 500,
+  "voltage_v": 3.3,
+  "burst_ms": 6638.4,
+  "per_op_ms": 13.277,
+  "burst_mean_ma": 16.449,
+  "burst_peak_ma": 19.369,
+  "busy_idle_150mhz_ma": 13.982,
+  "low_gap_12mhz_ma": 2.582,
+  "bursts_used": 9,
+  "burst_energy_mj": 360.695,
+  "energy_per_op_uj": 721.39,
+  "energy_per_op_uj_sd": 0.52,
+  "net_energy_per_op_uj": 108.8,
+  "net_energy_per_op_uj_sd": 5.05,
+  "spectral_peak_hz": 150.5,
+  "spectral_period_ms": 6.644,
+  "windows_found": 10,
+  "per_burst": [
+    {
+      "start_s": 34.209,
+      "burst_ms": 6635.37,
+      "energy_j": 0.3602,
+      "net_j": 0.0611,
+      "mean_ua": 16449.3988,
+      "busy_ua": 13660.347,
+      "low_ua": 2574.448
+    },
+    {
+      "start_s": 43.375,
+      "burst_ms": 6636.53,
+      "energy_j": 0.3604,
+      "net_j": 0.0541,
+      "mean_ua": 16455.878,
+      "busy_ua": 13986.971,
+      "low_ua": 2574.448
+    },
+    {
+      "start_s": 52.543,
+      "burst_ms": 6638.92,
+      "energy_j": 0.3607,
+      "net_j": 0.0542,
+      "mean_ua": 16462.6922,
+      "busy_ua": 13986.971,
+      "low_ua": 2578.932
+    },
+    {
+      "start_s": 61.714,
+      "burst_ms": 6639.01,
+      "energy_j": 0.3608,
+      "net_j": 0.0533,
+      "mean_ua": 16467.4773,
+      "busy_ua": 14033.668,
+      "low_ua": 2578.932
+    },
+    {
+      "start_s": 70.884,
+      "burst_ms": 6637.9,
+      "energy_j": 0.3607,
+      "net_j": 0.0533,
+      "mean_ua": 16465.1148,
+      "busy_ua": 14033.668,
+      "low_ua": 2583.417
+    },
+    {
+      "start_s": 80.053,
+      "burst_ms": 6640.04,
+      "energy_j": 0.361,
+      "net_j": 0.0535,
+      "mean_ua": 16474.673,
+      "busy_ua": 14033.668,
+      "low_ua": 2587.902
+    },
+    {
+      "start_s": 89.223,
+      "burst_ms": 6639.51,
+      "energy_j": 0.361,
+      "net_j": 0.0535,
+      "mean_ua": 16474.9598,
+      "busy_ua": 14033.668,
+      "low_ua": 2583.417
+    },
+    {
+      "start_s": 98.394,
+      "burst_ms": 6637.77,
+      "energy_j": 0.3608,
+      "net_j": 0.0534,
+      "mean_ua": 16470.7473,
+      "busy_ua": 14033.668,
+      "low_ua": 2587.902
+    },
+    {
+      "start_s": 107.563,
+      "burst_ms": 6640.54,
+      "energy_j": 0.3608,
+      "net_j": 0.0533,
+      "mean_ua": 16464.2285,
+      "busy_ua": 14033.668,
+      "low_ua": 2587.902
+    }
+  ]
+}
