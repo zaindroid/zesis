@@ -189,6 +189,28 @@ static void RunIter(int i)
 #endif
 }
 
+
+/* GPIO trigger for PPK2 capture: P0_29 (Arduino D2) high during the op. */
+#include "fsl_gpio.h"
+#include "fsl_port.h"
+static void TrigInit(void)
+{
+    port_pin_config_t muxCfg = {
+        .pullSelect = kPORT_PullDisable,
+        .slewRate = kPORT_FastSlewRate,
+        .passiveFilterEnable = kPORT_PassiveFilterDisable,
+        .openDrainEnable = kPORT_OpenDrainDisable,
+        .driveStrength = kPORT_LowDriveStrength,
+        .mux = kPORT_MuxAsGpio,
+    };
+    CLOCK_EnableClock(kCLOCK_Port0);
+    PORT_SetPinConfig(PORT0, 29U, &muxCfg);
+    gpio_pin_config_t cfg = {kGPIO_DigitalOutput, 0};
+    GPIO_PinInit(GPIO0, 29U, &cfg);
+}
+static inline void TrigHigh(void) { GPIO_PinWrite(GPIO0, 29U, 1); }
+static inline void TrigLow(void)  { GPIO_PinWrite(GPIO0, 29U, 0); }
+
 int main(void)
 {
     BOARD_InitHardware();
@@ -209,6 +231,7 @@ int main(void)
        the first pair, so repeating inside one boot is impossible; rebooting
        gives an independent sample each time. */
     {
+        TrigInit(); TrigHigh();
         PRINTF("[paint]"); StackPaint(); PRINTF("[kp]");
         dwt_reset(); crypto_kem_keypair(pk, sk); s_cycles[0][0] = dwt_get();
         PRINTF("ok[enc]");
@@ -216,6 +239,7 @@ int main(void)
         PRINTF("ok\r\n");
         PRINTF("S,%u,%u\r\n",
                (unsigned)s_cycles[0][0], (unsigned)s_cycles[0][1]);
+        TrigLow();
         for (volatile uint32_t d = 0; d < 2000000u; d++) { }
         NVIC_SystemReset();
     }

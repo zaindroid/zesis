@@ -1,77 +1,82 @@
 # Cross-Library PQC Benchmark — PQClean (clean) vs pqm4 (M-profile optimized) on Cortex-M33
 
-**Board:** FRDM-MCXN947, Cortex-M33 @ 150 MHz, single core
-**Libraries:** PQClean `clean` (reference C) vs pqm4 `m4fspeed`/`m4f` (M-profile
-optimized, hand-written thumb-2 assembly for NTT/basemul/matacc)
-**Date:** 2026-08-10
-**Method:** DWT cycle counter, single-call free-running benchmark (reset per
-run), 4-6 runs each, deterministic (no OS).
+**Board:** FRDM-MCXN947, Cortex-M33 @ 150 MHz, single core, bare metal
+**Libraries:** PQClean `clean` (reference C, commit 202a8f96) vs pqm4
+`m4fspeed` / `m4f` (hand-written Thumb-2 assembly for NTT, basemul, matacc and
+Keccak, commit cc2c1b9), both at -O2
+**Method:** DWT cycle counter, mean over 450–3,000 operations per entry, stack
+by painting (`codebase/projects/pqc_matrix_mcxn947`,
+`results/energy/matrix_ops_c.csv`)
 
 ## The question
-The professor's brief: how do PQC algorithms perform on **modern IoT hardware**
-(Cortex-M33), and what does **optimization** buy? pqm4 is the canonical
-M-profile-optimized PQC library — designed for M4F. Does it run on the newer
-M33, and how much faster is it than the clean reference?
 
-## Measured results (ML-KEM, Cortex-M33 @ 150 MHz)
+How do PQC algorithms perform on modern IoT hardware (Cortex-M33), and what does
+optimisation buy? pqm4 is the canonical M-profile-optimised PQC library,
+written for the Cortex-M4F. Does it run on the newer M33, and how much faster is
+it than the clean reference?
 
-| level | op | PQClean clean (ms) | pqm4 m4f (ms) | speedup |
+## Measured results (Cortex-M33 @ 150 MHz)
+
+| level | op | PQClean clean (ms) | pqm4 (ms) | speedup |
 |---|---|---|---|---|
-| ML-KEM-512 | keypair | 19.86 | **14.32** | **1.39×** |
-| ML-KEM-512 | encaps | 23.36 | **14.74** | **1.58×** |
-| ML-KEM-512 | decaps | 28.95 | **FAULT** | — |
-| ML-KEM-768 | keypair | 32.63 | **22.51** | **1.45×** |
-| ML-KEM-768 | encaps | 37.95 | **23.99** | **1.58×** |
-| ML-KEM-768 | decaps | 45.39 | **FAULT** | — |
-| ML-KEM-1024 | keypair | 50.96 | **34.43** | **1.48×** |
-| ML-KEM-1024 | encaps | 57.22 | **FAULT** | — |
-| ML-KEM-1024 | decaps | 66.73 | **FAULT** | — |
+| ML-KEM-512 | keypair | 5.31 | **3.02** | **1.76×** |
+| ML-KEM-512 | encaps | 6.14 | **3.04** | **2.02×** |
+| ML-KEM-512 | decaps | 7.37 | **3.34** | **2.21×** |
+| ML-KEM-768 | keypair | 8.78 | **4.90** | **1.79×** |
+| ML-KEM-768 | encaps | 10.02 | **5.04** | **1.99×** |
+| ML-KEM-768 | decaps | 11.65 | **5.41** | **2.15×** |
+| ML-KEM-1024 | keypair | 13.84 | **7.74** | **1.79×** |
+| ML-KEM-1024 | encaps | 15.30 | **7.85** | **1.95×** |
+| ML-KEM-1024 | decaps | 17.37 | **8.32** | **2.09×** |
+| ML-DSA-44 | keygen | 17.71 | **10.70** | **1.66×** |
+| ML-DSA-44 | sign | 50.58 | **27.72** | **1.82×** |
+| ML-DSA-44 | verify | 18.27 | **10.89** | **1.68×** |
+| ML-DSA-65 | keygen | 31.17 | **18.96** | **1.64×** |
+| ML-DSA-65 | sign | 102.72 | **50.44** | **2.04×** |
+| ML-DSA-65 | verify | 30.83 | **18.68** | **1.65×** |
+| ML-DSA-87 | keygen | 52.75 | **32.16** | **1.64×** |
+| ML-DSA-87 | sign | 116.29 | **62.30** | **1.87×** |
+| ML-DSA-87 | verify | 52.98 | **32.45** | **1.63×** |
 
-*(cycles: 512 kp 2,147,838 / enc 2,211,346; 768 kp 3,376,301 / enc 3,598,377;
-1024 kp 5,164,955. Clean cycles from mlkem_bench eembc_style.)*
+ML-DSA signing repeats internally until a candidate signature passes its checks,
+so its time varies from call to call; the sign rows are means.
 
-## The key findings (honest)
+## Key findings
 
-1. **The M-profile optimization is real: 1.39-1.58× speedup on M33** for the
-   operations that run. The hand-written thumb-2 NTT/basemul/matacc assembly
-   in pqm4 gives a consistent ~1.5× over the clean reference, directly on the
-   professor's "modern IoT hardware."
+1. **pqm4 runs correctly on the M33 at every size.** Its keys, ciphertexts and
+   signatures are accepted by wolfSSL and PQClean, and theirs by pqm4 (36
+   cross-checks, 20 runs each, no failure).
+2. **The M-profile optimisation is worth about 2×:** 1.8–2.2× over the clean
+   reference on ML-KEM and 1.6–2.0× on ML-DSA.
+3. **pqm4 is also faster than wolfSSL's C build:** ML-KEM-768 encapsulation
+   5.04 ms against 6.46 ms. wolfSSL's Thumb-2 assembly build (4.68 ms) is the
+   only contender in the same range.
+4. **pqm4 needs a lot of stack.** It keeps all state on the stack: ML-DSA-44
+   keygen 37.4 KB and sign 43.8 KB, ML-DSA-87 sign 105.3 KB (the matrix firmware
+   reserves 136 KB). On the M33 a shortage is caught by the stack-limit register
+   as a `UFSR.STKOF` fault (see `results/PQM4_M4F_M33_POSTMORTEM.md`).
 
-2. **BUT the M4F-optimized code is NOT fully M33-portable.** Measured runtime
-   faults:
-   - **ML-KEM decaps: FAULTS on all levels** (fault in the inverse-NTT path)
-   - **ML-KEM-1024 encaps: FAULTS**
-   - **ML-KEM second call: HANGS** (first kp+enc works, then state corruption)
-   - **ML-DSA (44/65/87): keypair FAULTS immediately** — the NTT asm is
-     M4F-specific in a way M33 cannot execute
+## Build requirements
 
-3. **The assembly compiles clean for M33** (it IS in the M33's thumb-2
-   instruction set) — **but the runtime behavior differs**: M4F tolerates
-   misaligned `ldrd` and specific DSP sequences; M33 faults on them. This is a
-   genuine architectural portability gap, not a build error.
+- **pqm4's own `mupq/common/fips202.c`** with its assembly Keccak
+  (`pqm4/common/keccakf1600.S`). PQClean's version of `fips202.c` allocates the
+  SHA-3 state on the heap and needs a matching free that pqm4's code does not
+  call, so the two must not be mixed. A copy of the upstream file is kept in
+  `pqc_matrix_mcxn947/pqm4_upstream_common/`.
+- **8-byte-aligned ML-KEM twiddle tables** (`ntt.c`).
+- **Enough stack** for the largest operation used (see above).
 
-## Scientific contribution
+## Practical takeaway
 
-- **First measured pqm4-on-M33 data**: ~1.5× speedup for the working ops.
-- **Documented portability limitation**: M4F-optimized PQC assembly does not
-  reliably run on Cortex-M33 — decap/ML-DSA fault. This answers a real
-  question: "can I use the M4F-optimized libraries on my newer M33 board?"
-  Answer: **partially, with porting work** (the faulting assembly paths must
-  be rewritten for M33 semantics).
-
-## The complete picture (why this matters)
-
-For the professor's "optimize performance on modern IoT" ask, this shows:
-- **Optimization headroom exists**: ~1.5× is achievable on M33
-- **But the M-profile ecosystem is fragmented**: M4F-optimized crypto does not
-  just "work" on M33 — the claim "M-profile = portable" is false for PQC asm
-- **The practical takeaway**: on M33, either use the clean implementation
-  (safe, 32-67ms) or invest in M33-specific assembly (potential ~1.5×)
+On the M33, pqm4 is the fastest ML-KEM and ML-DSA implementation measured and can
+be used as is, provided the stack budget is planned for it. Inside a TLS 1.3
+handshake its lead shrinks, because the rest of the handshake (hashing, record
+protection, memory management) is the same for every library
+(`PQC_COMPARISON_REPORT.pdf`).
 
 ## Files
-- `results/pqm4_vs_clean_master.json` — master data
-- `results/pqm4_sweep_results.json` — sweep log
-- `results/mlkem768_m4f_measured.json` — 768 detailed
-- `sweep_pqm4.py`, `make_master_table.py` — analysis
-- pqm4 sources: `codebase/pqm4/` (resolved symlinks + aligned twiddles + M33
-  build tested)
+
+- `codebase/projects/pqc_matrix_mcxn947/` — firmware for all sizes and libraries
+- `results/energy/matrix_ops_c.csv`, `matrix_ops_asm.csv` — measurements
+- `results/energy/matrix_energy_*` — energy per operation
+- pqm4 sources: `codebase/pqm4/` (resolved symlinks, aligned twiddles)
