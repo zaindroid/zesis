@@ -123,3 +123,13 @@ codebase/projects/securemark_v2_pqc/v2harness/results/pqc_o2.txt
 
 # agent/tooling config (not thesis content)
 .agents/
+
+# --- PQC operation matrix, energy suite and TLS 1.3 projects ---
+# CMake build dirs (b_<variant>/) and their configure logs
+codebase/projects/*/b_*/
+# pqm4 objects, rebuilt by pqc_matrix_mcxn947/build_pqm4_blobs.sh
+codebase/projects/pqc_matrix_mcxn947/pqm4_blobs/
+# early 21 MB activity-trace export (raw PPK2 data stays out of git)
+codebase/projects/pqc_energy_mcxn947/results/energy_wolfssl.csv
+# derived per-configuration energy tables (the raw ppk_*.csv captures stay ignored)
+!results/tls13/ppk_*_summary.csv
