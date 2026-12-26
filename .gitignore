@@ -133,3 +133,6 @@ codebase/projects/pqc_matrix_mcxn947/pqm4_blobs/
 codebase/projects/pqc_energy_mcxn947/results/energy_wolfssl.csv
 # derived per-configuration energy tables (the raw ppk_*.csv captures stay ignored)
 !results/tls13/ppk_*_summary.csv
+
+# PDFs are built locally and kept out of the repository
+*.pdf
